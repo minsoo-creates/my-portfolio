@@ -4,21 +4,21 @@ export const AboutMeSection = () => {
   const skills = [
     {
       icon: <Laptop className="h-8 w-8 text-primary" />,
-      title: "Programming & Development",
+      title: "Backend & Application Development",
       description:
-        "Strong in Java, C, Python, React and other languages. Experienced in building scalable software and web applications.",
+        "Built a FastAPI backend for a real-time multiplayer game and designed PostgreSQL data models for a Flutter app with event RSVPs and chat.",
     },
     {
       icon: <Users className="h-8 w-8 text-primary" />,
-      title: "Leadership & Communication",
+      title: "Technical Support",
       description:
-        "Led teams during United Nations Peacekeeping Operations and extracurricular projects. Skilled in cross-cultural communication and coordination.",
+        "At Terrapin Tech, I help students troubleshoot software and development environments and document fixes for recurring issues.",
     },
     {
       icon: <Handshake className="h-8 w-8 text-primary" />,
-      title: "Project & Management",
+      title: "Leadership & Communication",
       description:
-        "Experienced in planning, organizing, and executing projects in academic, military, startup, and multicultural environments.",
+        "I serve as president of UMD’s Korean Undergraduate Student Association and previously worked as a Korean–English interpreter during UN peacekeeping operations.",
     },
   ];
 
@@ -34,14 +34,12 @@ export const AboutMeSection = () => {
         {/* Subheading and Text */}
         <div className="space-y-6 text-center">
           <h3 className="text-2xl md:text-3xl font-semibold">
-            Structured & Global Minded Problem-Solver
+            Software Engineering at UMD
           </h3>
           <p className="text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            I am a structured and globally minded problem-solver with a strong
-            foundation in computer science and cross-functional team
-            collaboration. Experienced in connecting technical knowledge with
-            real-world execution through leadership roles, international
-            military service, and AI-focused projects.
+            I’m pursuing a B.S. in Computer Science in College Park. My work
+            spans web APIs, real-time systems, and mobile apps. At Sociable AI,
+            I helped build a service that automated Instagram direct messages.
           </p>
           <div className="flex justify-center pt-4">
             <a href="#contact" className="button-design">

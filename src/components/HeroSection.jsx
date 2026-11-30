@@ -10,16 +10,16 @@ export const HeroSection = () => {
           {" "}
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
             {" "}
-            Hi, I'm{" "}
+            Hi, I&apos;m{" "}
             <span className="text-primary ml-1"> Minsoo </span>{" "}
             Ku{" "}
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto md:mx-0">
-            I am a Junior Computer Science student at the University of Maryland, College Park, who previously served in United Nations Peacekeeping Operations.
+            I study computer science at the University of Maryland, College Park, and expect to graduate in May 2027. I build backend services and full-stack applications.
           </p>
           <div className="pt-4 flex flex-wrap justify gap-4">
             <a
-              href="/images/Minsoo_resume(2026:04).pdf"
+              href="/minsoo-ku-resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="button-design bg-transparent text-primary border border-primary hover:bg-primary/10"

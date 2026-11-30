@@ -1,46 +1,42 @@
-import { ExternalLink, Github, PlayCircle } from "lucide-react";
+import { CalendarDays, ExternalLink, Github, PlayCircle } from "lucide-react";
 
 const projects = [
   {
-    id: 1,
-    title: "RouteN",
-    description:
-      "Full-stack Flutter travel app with Firebase backend, combining smart destination search, personalized recommendations, Google Maps integration, and a community platform with reviews, photos, and social features.",
-    image: "/images/routen logo.jpg",
-    tags: ["Flutter", "Firebase", "Travel App"],
-    githubUrl: "https://github.com/minsoo-creates/RouteN",
-  },
-  {
-    id: 2,
-    title: "Sociable AI",
-    description:
-      "A SaaS platform that automates proactive and reactive social media community management across multiple platforms, helping brands increase engagement, track virality, and convert interactions into measurable growth using AI-driven tools.",
-    image: "/images/sociable website.png",
-    tags: ["Python", "Web Dev", "Figma"],
-    demoUrl: "https://sociable.how",
-  },
-  {
-    id: 3,
-    title: "Personal Portfolio Website",
-    description:
-      "My personal developer portfolio showcasing skills, experiences, and projects. Built with React, TailwindCSS, and deployed on Netlify with a clean, responsive design.",
-    image: "/images/minsoo-memoji.png",
-    tags: ["React", "TailwindCSS", "Netlify"],
-    githubUrl: "https://github.com/minsoo-creates/my-portfolio",
-    demoUrl: "https://minsooku.netlify.app",
-  },
-  {
-    id: 4,
+    id: "ghostdiedie",
     title: "GhostDieDie",
     description:
-      "A real-time multiplayer browser game controlled entirely by webcam, built with MediaPipe pose detection, React Three Fiber, WebSocket, and WebRTC. Reworked the vision pipeline from Python to JavaScript, optimized tracking from 33 to 13 key points for smoother performance, and won Best Razzle Dazzle Hack at Bitcamp 2026.",
+      "Led backend and computer vision development for a two-player, webcam-controlled fighting game. Built FastAPI room and match services and used MediaPipe and WebSocket to process motion input. Won Best Razzle Dazzle Hack at Bitcamp 2026.",
     image: "/images/GhostDieDie.png",
-    tags: ["React Three Fiber", "MediaPipe", "WebRTC", "Bitcamp 2026"],
+    tags: ["Python", "FastAPI", "MediaPipe", "WebSocket", "React Three Fiber"],
     demoUrl: "https://ghostdiedie.surf/",
     videoUrl: "https://youtu.be/Ay273uz5BpE",
   },
+  {
+    id: "pop",
+    title: "Pop",
+    description:
+      "Led backend development for a Flutter app that helps people discover events and coordinate plans. Designed PostgreSQL access policies and built an RSVP workflow that joins attendees to one shared event chat with real-time updates.",
+    tags: ["Flutter", "Supabase", "PostgreSQL", "Realtime"],
+  },
+  {
+    id: "routen",
+    title: "RouteN",
+    description:
+      "Built a Flutter travel app with Firebase for destination search, personalized recommendations, and Google Maps integration. Travelers can share reviews and photos.",
+    image: "/images/routen logo.jpg",
+    tags: ["Flutter", "Firebase", "Google Maps"],
+    githubUrl: "https://github.com/minsoo-creates/RouteN",
+  },
+  {
+    id: "portfolio",
+    title: "Personal Portfolio Website",
+    description:
+      "Built this site to share my engineering projects and experience. It runs on Netlify and uses EmailJS for the contact form.",
+    image: "/images/minsoo-memoji.png",
+    tags: ["React", "Vite", "Tailwind CSS", "Netlify"],
+    githubUrl: "https://github.com/minsoo-creates/my-portfolio",
+  },
 ];
-
 
 export const ProjectsSection = () => {
   return (
@@ -51,9 +47,7 @@ export const ProjectsSection = () => {
         </h2>
 
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Here are some of my personal and collaborative projects, showcasing
-          skills in software development, real-time systems, and AI-driven
-          applications.
+          Selected work in real-time multiplayer games, mobile apps, and web development.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -62,19 +56,24 @@ export const ProjectsSection = () => {
               key={project.id}
               className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover flex flex-col"
             >
-              <div className="h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 flex items-center justify-center">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                />
+              <div className="h-48 w-full overflow-hidden rounded-t-lg bg-primary/10 flex items-center justify-center">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt=""
+                    loading="lazy"
+                    className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <CalendarDays aria-hidden="true" className="h-16 w-16 text-primary" />
+                )}
               </div>
 
               <div className="p-6 flex flex-col flex-1">
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag, idx) => (
+                  {project.tags.map((tag) => (
                     <span
-                      key={idx}
+                      key={tag}
                       className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground"
                     >
                       {tag}
@@ -90,6 +89,7 @@ export const ProjectsSection = () => {
                   {project.demoUrl && (
                     <a
                       href={project.demoUrl}
+                      aria-label={`Open website for ${project.title}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-foreground/80 hover:text-primary transition-colors duration-300"
@@ -100,6 +100,7 @@ export const ProjectsSection = () => {
                   {project.videoUrl && (
                     <a
                       href={project.videoUrl}
+                      aria-label={`Watch demo for ${project.title}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-foreground/80 hover:text-primary transition-colors duration-300"
@@ -110,6 +111,7 @@ export const ProjectsSection = () => {
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
+                      aria-label={`View source code for ${project.title}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-foreground/80 hover:text-primary transition-colors duration-300"

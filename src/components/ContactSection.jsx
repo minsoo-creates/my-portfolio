@@ -3,7 +3,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Phone,
   Send,
   Github,
 } from "lucide-react";
@@ -87,8 +86,7 @@ export const ContactSection = () => {
           Get In <span className="text-primary">Touch</span>
         </h2>
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Have a project in mind or want to collaborate? Feel free to reach out.
-          I'm always open to discussing new opportunities.
+          Reach out about software engineering roles or project collaborations.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -119,11 +117,7 @@ export const ContactSection = () => {
                 <div className="text-left">
                   <h4 className="font-medium">Location</h4>
                   <span className="text-muted-foreground">
-                    🇺🇸 College Park, MD, USA
-                  </span>
-                  <br />
-                  <span className="text-muted-foreground">
-                    🇰🇷 Seoul, South Korea
+                    College Park, Maryland, USA
                   </span>
                 </div>
               </div>
@@ -134,6 +128,7 @@ export const ContactSection = () => {
               <div className="flex space-x-4 justify-center">
                 <a
                   href="https://linkedin.com/in/minsooku"
+                  aria-label="Minsoo Ku on LinkedIn"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -141,6 +136,7 @@ export const ContactSection = () => {
                 </a>
                 <a
                   href="https://github.com/minsoo-creates"
+                  aria-label="Minsoo Ku on GitHub"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -148,6 +144,7 @@ export const ContactSection = () => {
                 </a>
                 <a
                   href="https://instagram.com/minsoo.ku"
+                  aria-label="Minsoo Ku on Instagram"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
