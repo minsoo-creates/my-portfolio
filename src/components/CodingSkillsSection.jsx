@@ -1,6 +1,7 @@
 import { Cable, Database, Network } from "lucide-react";
 import { useState } from "react";
 import { ClassName } from "@/lib/utils";
+import { useLocale } from "../lib/locale";
 
 const skillsByCategory = {
   Languages: [
@@ -42,7 +43,39 @@ const skills = Object.entries(skillsByCategory).flatMap(([category, entries]) =>
   entries.map((skill) => ({ ...skill, category }))
 );
 
+const koreanCategories = {
+  "All Skills": "전체",
+  "Languages": "프로그래밍 언어",
+  "Backend": "백엔드",
+  "Frontend": "프런트엔드",
+  "Tools": "도구",
+};
+
+const koreanDescriptions = {
+  "Programming Language": "프로그래밍 언어",
+  "Systems Programming": "시스템 프로그래밍",
+  "Query Language": "쿼리 언어",
+  "Python Web Framework": "Python 웹 프레임워크",
+  "Relational Database": "관계형 데이터베이스",
+  "Backend Platform": "백엔드 플랫폼",
+  "Web APIs": "웹 API",
+  "Real-Time Messaging": "실시간 메시징",
+  "Real-Time Media": "실시간 미디어",
+  "UI Library": "UI 라이브러리",
+  "App Framework": "앱 프레임워크",
+  "CSS Framework": "CSS 프레임워크",
+  "Web Markup": "웹 마크업",
+  "Web Styling": "웹 스타일링",
+  "Motion Tracking": "동작 인식",
+  "Computer Vision": "컴퓨터 비전",
+  "Cloud Infrastructure": "클라우드 인프라",
+  "Cloud Deployment": "클라우드 배포",
+  "Containers": "컨테이너",
+  "Version Control": "버전 관리",
+};
+
 export const SkillsSection = () => {
+  const { copy: { skills: copy }, locale } = useLocale();
   const [activeCategory, setActiveCategory] = useState("All Skills");
 
   const filteredSkills = skills.filter(
@@ -52,7 +85,7 @@ export const SkillsSection = () => {
   return (
     <section id="skills" className="portfolio-section skills-section">
       <div className="panel skills-panel">
-        <h2 className="section-title">Technical skills</h2>
+        <h2 className="section-title">{copy.heading}</h2>
         <div className="skill-filters">
           {categories.map((category) => (
             <button
@@ -65,7 +98,7 @@ export const SkillsSection = () => {
                 activeCategory === category && "skill-filter-active"
               )}
             >
-              {category}
+              {locale === "ko" ? koreanCategories[category] : category}
             </button>
           ))}
         </div>
@@ -89,7 +122,7 @@ export const SkillsSection = () => {
                 <h3 className="skill-name">{name}</h3>
               </div>
 
-              <p className="skill-description">{description}</p>
+              <p className="skill-description">{locale === "ko" ? koreanDescriptions[description] : description}</p>
             </div>
           ))}
         </div>

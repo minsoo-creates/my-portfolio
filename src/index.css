@@ -186,6 +186,13 @@
 }
 
 .icon-button:hover, .site-button-outline:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.language-toggle {
+  width: auto;
+  padding-inline: 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
 .menu-toggle { display: none; }
 
 .hero-panel {
@@ -356,13 +363,19 @@
   background: var(--profile-icon);
   color: var(--profile-icon-fg);
 }
-.instagram-handle { margin-top: 0.15rem; color: var(--muted); overflow-wrap: anywhere; font-size: 0.9rem; }
+.instagram-handle { color: var(--muted); overflow-wrap: anywhere; font-size: 0.875rem; font-weight: 650; }
+.instagram-title { margin-top: 0.85rem; }
+.instagram-intro { margin-top: 0.4rem; color: var(--muted); line-height: 1.6; }
+.instagram-results, .instagram-videos { margin-top: 1rem; }
+.instagram-results h3, .instagram-videos h3 { color: var(--muted); font-size: 0.875rem; font-weight: 650; }
+:lang(ko) #hero h1 { font-size: clamp(3.25rem, 7.5vw, 5.9rem); letter-spacing: -0.045em; }
+:lang(ko) :is(.hero-intro, .instagram-intro, .experience-description, .project-body p) { word-break: keep-all; overflow-wrap: break-word; }
 .instagram-link { margin-top: 1.15rem; }
 .instagram-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.65rem;
-  margin-top: 1.05rem;
+  margin-top: 0.5rem;
 }
 .instagram-stats div {
   display: flex;
@@ -370,12 +383,46 @@
   align-items: flex-start;
   gap: 0.15rem;
   min-width: 0;
-  padding: 0.65rem 0.8rem;
-  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
   background: var(--surface-soft);
 }
 .instagram-stats dt { color: var(--muted); font-size: 0.875rem; }
-.instagram-stats dd { color: var(--heading); font-size: 1.35rem; font-weight: 720; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.instagram-stats dd { color: var(--heading); font-size: 1.3rem; font-weight: 720; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.instagram-video-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+.instagram-preview {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 96px;
+  aspect-ratio: 4 / 5;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  cursor: pointer;
+}
+.instagram-preview:hover, .instagram-preview[aria-pressed="true"] { border-color: var(--color-primary); }
+.instagram-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.instagram-video-icon {
+  z-index: 1;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #16233cdb;
+  color: white;
+}
+.instagram-player { display: grid; gap: 0.5rem; margin-top: 0.75rem; color: var(--muted); }
+.instagram-player video { width: 100%; max-height: min(60vh, 400px); border-radius: 10px; background: #101018; }
+.instagram-player a { justify-self: start; }
 .education-panel p + p { margin-top: 0.25rem; }
 .education-school { margin-top: 0.8rem; font-weight: 700; }
 
@@ -393,10 +440,6 @@
 .project-art img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 .project-art-ghostdiedie { background: #201b36; }
 .project-art-ghostdiedie img { object-fit: contain; }
-.project-art-pop {
-  color: var(--color-primary);
-  background: radial-gradient(ellipse at center, var(--color-card), transparent 76%), var(--surface-soft);
-}
 .project-art-routen img, .project-art-portfolio img { width: auto; max-width: 85%; padding: 0.8rem; object-fit: contain; }
 .project-body { display: flex; flex-direction: column; padding: 1.3rem; }
 .project-body h3 { color: var(--heading); font-size: 1.2rem; font-weight: 700; letter-spacing: -0.03em; }
@@ -446,14 +489,17 @@
   font-size: 0.875rem;
 }
 
+@media (min-width: 1000px) {
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 920px) {
   .experience-label { grid-template-columns: 1fr; }
   .experience-period { grid-row: auto; grid-column: 1; margin-top: 0.15rem; }
   .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 700px) {
-  .portfolio-shell { width: calc(100% - 2rem); }
+@media (max-width: 820px) {
   .header-inner { grid-template-columns: 1fr auto; min-height: 60px; }
   .menu-toggle { display: grid; }
   .site-nav { display: none; }
@@ -471,6 +517,10 @@
     box-shadow: 0 8px 24px #172b5429;
   }
   .site-nav a { padding: 0.75rem; }
+}
+
+@media (max-width: 700px) {
+  .portfolio-shell { width: calc(100% - 2rem); }
   .hero-panel { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1rem; padding: 1.4rem; border-radius: 18px; }
   .hero-portrait { width: min(100%, 250px); justify-self: start; }
   .profile-layout { grid-template-columns: 1fr; }

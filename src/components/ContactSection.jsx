@@ -12,8 +12,10 @@ import "react-toastify/dist/ReactToastify.css";
 import emailjs from "@emailjs/browser";
 import { format } from "date-fns";
 import { instagramProfile } from "../data/instagram.mjs";
+import { useLocale } from "../lib/locale";
 
 export const ContactSection = () => {
+  const { copy: { contact: copy, social, name } } = useLocale();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -54,7 +56,7 @@ export const ContactSection = () => {
       setIsSent(true);
       setFormData({ name: "", email: "", message: "" });
 
-      toast.success("Thank you! Your message has been sent.", {
+      toast.success(copy.success, {
         toastId: "contact-success",
         position: "bottom-right",
         autoClose: 3500,
@@ -63,7 +65,7 @@ export const ContactSection = () => {
       });
     } catch (error) {
       console.error("EmailJS Error:", error);
-      toast.error("Oops, something went wrong. Please try again later.", {
+      toast.error(copy.error, {
         toastId: "contact-error",
         position: "bottom-right",
         autoClose: 3500,
@@ -82,15 +84,15 @@ export const ContactSection = () => {
   return (
     <section id="contact" className="panel contact-panel">
       <div className="contact-inner">
-        <h2 className="section-title">Get in touch</h2>
+        <h2 className="section-title">{copy.heading}</h2>
         <p className="text-muted-foreground mb-8">
-          Reach out about software engineering roles or project collaborations.
+          {copy.intro}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Left Column: Contact Info */}
           <div className="space-y-8">
-            <h3 className="text-lg font-semibold mb-4">Contact Information</h3>
+            <h3 className="text-lg font-semibold mb-4">{copy.information}</h3>
 
             <div className="space-y-6 justify-center">
               <div className="flex items-center space-x-4">
@@ -98,7 +100,7 @@ export const ContactSection = () => {
                   <Mail className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-left">
-                  <h4 className="font-medium">Email</h4>
+                  <h4 className="font-medium">{copy.email}</h4>
                   <a
                     href="mailto:ku.minsoo0314@gmail.com"
                     className="text-muted-foreground hover:text-primary transition-colors"
@@ -113,20 +115,20 @@ export const ContactSection = () => {
                   <MapPin className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-left">
-                  <h4 className="font-medium">Location</h4>
+                  <h4 className="font-medium">{copy.location}</h4>
                   <span className="text-muted-foreground">
-                    College Park, Maryland, USA
+                    {copy.address}
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="pt-8">
-              <h4 className="font-medium mb-4">Connect With Me</h4>
+              <h4 className="font-medium mb-4">{copy.social}</h4>
               <div className="flex gap-4">
                 <a
                   href="https://linkedin.com/in/minsooku"
-                  aria-label="Minsoo Ku on LinkedIn"
+                  aria-label={social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -134,7 +136,7 @@ export const ContactSection = () => {
                 </a>
                 <a
                   href="https://github.com/minsoo-creates"
-                  aria-label="Minsoo Ku on GitHub"
+                  aria-label={social.github}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -142,7 +144,7 @@ export const ContactSection = () => {
                 </a>
                 <a
                   href={instagramProfile}
-                  aria-label="Minsoo on Instagram"
+                  aria-label={social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -156,14 +158,14 @@ export const ContactSection = () => {
           <div className="rounded-xl border bg-secondary/30 p-4 md:p-6 flex items-center justify-center">
             {!isSent ? (
               <form className="space-y-6 w-full" onSubmit={handleSubmit}>
-                <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
+                <h3 className="text-2xl font-semibold mb-6">{copy.form}</h3>
 
                 <div>
                   <label
                     htmlFor="name"
                     className="block text-sm font-medium mb-2"
                   >
-                    Your Name
+                    {copy.name}
                   </label>
                   <input
                     type="text"
@@ -173,7 +175,7 @@ export const ContactSection = () => {
                     value={formData.name}
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-gray-400"
-                    placeholder="Minsoo Ku"
+                    placeholder={name}
                     disabled={isSubmitting}
                   />
                 </div>
@@ -183,7 +185,7 @@ export const ContactSection = () => {
                     htmlFor="email"
                     className="block text-sm font-medium mb-2"
                   >
-                    Your Email
+                    {copy.emailField}
                   </label>
                   <input
                     type="email"
@@ -203,7 +205,7 @@ export const ContactSection = () => {
                     htmlFor="message"
                     className="block text-sm font-medium mb-2"
                   >
-                    Your Message
+                    {copy.message}
                   </label>
                   <textarea
                     id="message"
@@ -212,7 +214,7 @@ export const ContactSection = () => {
                     value={formData.message}
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none placeholder:text-gray-400"
-                    placeholder="Hello, I'd like to talk about..."
+                    placeholder={copy.messageExample}
                     disabled={isSubmitting}
                   />
                 </div>
@@ -222,14 +224,14 @@ export const ContactSection = () => {
                   disabled={isSubmitting}
                   className="site-button site-button-primary w-full disabled:opacity-60"
                 >
-                  {isSubmitting ? "Sending..." : "Send Message"}
+                  {isSubmitting ? copy.sending : copy.form}
                   <Send size={16} />
                 </button>
               </form>
             ) : (
               <div className="text-center">
                 <h3 className="text-2xl font-semibold mb-4 text-primary">
-                  Message Sent!
+                  {copy.sent}
                 </h3>
               </div>
             )}

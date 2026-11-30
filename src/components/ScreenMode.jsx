@@ -1,7 +1,9 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useLocale } from "../lib/locale";
 
 export const ScreenMode = () => {
+  const { copy: { nav } } = useLocale();
   const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem("theme") === "dark");
 
   useEffect(() => {
@@ -11,7 +13,7 @@ export const ScreenMode = () => {
 
   return (
     <button type="button" className="icon-button theme-toggle"
-      aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={isDarkMode ? nav.light : nav.dark}
       onClick={() => setIsDarkMode((dark) => !dark)}>
       {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
     </button>

@@ -1,11 +1,17 @@
-import { Instagram } from "lucide-react";
+import { Instagram, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import { instagramHandle, instagramProfile } from "../data/instagram.mjs";
+import { useLocale } from "../lib/locale";
 
-const formatCount = new Intl.NumberFormat("en-US");
+const numberFormats = { en: new Intl.NumberFormat("en-US"), ko: new Intl.NumberFormat("ko-KR") };
 
 export const InstagramSection = () => {
+  const { copy: { instagram: copy }, locale } = useLocale();
   const [stats, setStats] = useState(null);
+  const [selectedVideo, setSelectedVideo] = useState(null);
+  const [playbackFailed, setPlaybackFailed] = useState(false);
+  const format = numberFormats[locale];
+  const videos = Array.isArray(stats?.videos) ? stats.videos : [];
 
   useEffect(() => {
     const controller = new AbortController();
@@ -20,7 +26,7 @@ export const InstagramSection = () => {
           setStats(data);
         }
       } catch {
-        // The profile link remains available if Instagram metrics are unavailable.
+        // The profile link remains available when Instagram is unavailable.
       }
     }
 
@@ -28,23 +34,75 @@ export const InstagramSection = () => {
     return () => controller.abort();
   }, []);
 
+  function selectVideo(video) {
+    setSelectedVideo(selectedVideo?.id === video.id ? null : video);
+    setPlaybackFailed(false);
+  }
+
   return (
     <section id="instagram" className="panel instagram-panel" aria-labelledby="instagram-title">
       <div className="instagram-heading">
         <span className="instagram-icon"><Instagram size={22} aria-hidden="true" /></span>
-        <div>
-          <h2 id="instagram-title" className="panel-title">Instagram</h2>
-          <p className="instagram-handle">@{instagramHandle}</p>
-        </div>
+        <p className="instagram-handle">@{instagramHandle}</p>
       </div>
+      <h2 id="instagram-title" className="panel-title instagram-title">{copy.heading}</h2>
+      <p className="instagram-intro">{copy.intro}</p>
       {stats && (
-        <dl className="instagram-stats">
-          <div><dt>Followers</dt><dd>{formatCount.format(stats.followers)}</dd></div>
-          <div><dt>Posts</dt><dd>{formatCount.format(stats.posts)}</dd></div>
-        </dl>
+        <div className="instagram-results">
+          <h3>{copy.metrics}</h3>
+          <dl className="instagram-stats">
+            <div><dt>{copy.followers}</dt><dd>{format.format(stats.followers)}{copy.followerUnit}</dd></div>
+            <div><dt>{copy.posts}</dt><dd>{format.format(stats.posts)}{copy.postUnit}</dd></div>
+          </dl>
+        </div>
+      )}
+      {videos.length > 0 && (
+        <div className="instagram-videos">
+          <h3>{copy.videos}</h3>
+          <ul className="instagram-video-list">
+            {videos.map((video, index) => {
+              const selected = selectedVideo?.id === video.id;
+              const preview = (
+                <>
+                  {video.thumbnail && <img src={video.thumbnail} alt="" loading="lazy" />}
+                  <span className="instagram-video-icon">
+                    {video.url ? <Play size={16} aria-hidden="true" /> : <Instagram size={16} aria-hidden="true" />}
+                  </span>
+                </>
+              );
+
+              return (
+                <li key={video.id}>
+                  {video.url ? (
+                    <button type="button" className="instagram-preview" aria-pressed={selected}
+                      aria-label={`${copy.play} ${index + 1}`} onClick={() => selectVideo(video)}>
+                      {preview}
+                    </button>
+                  ) : (
+                    <a className="instagram-preview" href={video.permalink} target="_blank" rel="noreferrer"
+                      aria-label={`${copy.original} (${index + 1})`}>
+                      {preview}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {selectedVideo && (
+            <div className="instagram-player">
+              {playbackFailed ? (
+                <p role="status">{copy.playbackError}</p>
+              ) : (
+                <video key={selectedVideo.id} src={selectedVideo.url} poster={selectedVideo.thumbnail ?? undefined}
+                  controls playsInline autoPlay onError={() => setPlaybackFailed(true)} aria-label={copy.play} />
+              )}
+              <a className="quiet-link" href={selectedVideo.permalink} target="_blank" rel="noreferrer">{copy.original}</a>
+            </div>
+          )}
+        </div>
       )}
       <a className="site-button site-button-outline instagram-link" href={instagramProfile} target="_blank" rel="noreferrer">
-        View profile
+        {copy.profile}
       </a>
     </section>
   );

@@ -11,6 +11,52 @@ const unavailable = () => Response.json({ error: "Instagram metrics are unavaila
   headers: { "Cache-Control": "no-store" },
 });
 
+function mediaLink(value, allowedHost) {
+  if (typeof value !== "string") return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && !url.username && !url.password && !url.port &&
+        allowedHost.test(url.hostname)) return url.href;
+  } catch {
+    // An invalid URL is unusable by the browser.
+  }
+  return null;
+}
+
+async function recentVideos(graphBase, userId, headers) {
+  const url = new URL(`${userId}/media`, graphBase);
+  url.searchParams.set("fields", "id,media_type,media_url,thumbnail_url,permalink,timestamp");
+  url.searchParams.set("limit", "20");
+
+  try {
+    const response = await fetch(url, { headers, signal: AbortSignal.timeout(2500) });
+    if (!response.ok) return null;
+
+    const { data } = await response.json();
+    if (!Array.isArray(data)) return null;
+
+    const videos = [];
+    const newest = [...data].sort((a, b) => Date.parse(b?.timestamp) - Date.parse(a?.timestamp));
+    for (const item of newest) {
+      if (item?.media_type !== "VIDEO" || typeof item.id !== "string") continue;
+      const permalink = mediaLink(item.permalink, /(^|\.)instagram\.com$/);
+      if (!permalink) continue;
+
+      const cdnHost = /(^|\.)(cdninstagram\.com|fbcdn\.net)$/;
+      videos.push({
+        id: item.id,
+        permalink,
+        thumbnail: mediaLink(item.thumbnail_url, cdnHost),
+        url: mediaLink(item.media_url, cdnHost),
+      });
+      if (videos.length === 2) break;
+    }
+    return videos;
+  } catch {
+    return null;
+  }
+}
+
 export const config = { method: "GET" };
 
 export default async function instagram() {
@@ -27,11 +73,13 @@ export default async function instagram() {
   const url = new URL(userId, graphBase);
   url.searchParams.set("fields", "username,followers_count,media_count");
 
+  const headers = { Authorization: `Bearer ${token}` };
+
   try {
-    const response = await fetch(url, {
-      headers: { Authorization: `Bearer ${token}` },
-      signal: AbortSignal.timeout(5000),
-    });
+    const [response, videos] = await Promise.all([
+      fetch(url, { headers, signal: AbortSignal.timeout(5000) }),
+      recentVideos(graphBase, userId, headers),
+    ]);
     if (!response.ok) return unavailable();
 
     const { username, followers_count: followers, media_count: posts } = await response.json();
@@ -39,10 +87,12 @@ export default async function instagram() {
         !Number.isSafeInteger(followers) || followers < 0 ||
         !Number.isSafeInteger(posts) || posts < 0) return unavailable();
 
-    return Response.json({ followers, posts }, {
+    return Response.json({ followers, posts, videos: videos ?? [] }, {
       headers: {
-        "Cache-Control": "public, max-age=300",
-        "Netlify-CDN-Cache-Control": "public, s-maxage=900, stale-while-revalidate=300, durable",
+        "Cache-Control": videos ? "public, max-age=300" : "public, max-age=60",
+        "Netlify-CDN-Cache-Control": videos
+          ? "public, s-maxage=300, stale-while-revalidate=60, durable"
+          : "public, s-maxage=60, durable",
       },
     });
   } catch {

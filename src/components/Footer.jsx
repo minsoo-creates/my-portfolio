@@ -1,6 +1,11 @@
-export const Footer = () => (
-  <footer className="portfolio-shell site-footer">
-    <p>© {new Date().getFullYear()} Minsoo Ku</p>
-    <a href="#hero">Back to top</a>
-  </footer>
-);
+import { useLocale } from "../lib/locale";
+
+export const Footer = () => {
+  const { copy } = useLocale();
+  return (
+    <footer className="portfolio-shell site-footer">
+      <p>© {new Date().getFullYear()} {copy.name}</p>
+      <a href="#hero">{copy.backToTop}</a>
+    </footer>
+  );
+};
