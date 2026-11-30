@@ -421,7 +421,14 @@
   color: white;
 }
 .instagram-player { display: grid; gap: 0.5rem; margin-top: 0.75rem; color: var(--muted); }
-.instagram-player video { width: 100%; max-height: min(60vh, 400px); border-radius: 10px; background: #101018; }
+.instagram-player :is(video, iframe) { width: 100%; border-radius: 10px; }
+.instagram-player video { max-height: min(60vh, 400px); background: #101018; }
+.instagram-player iframe {
+  aspect-ratio: 9 / 17;
+  min-height: 510px;
+  max-height: 680px;
+  background: var(--color-card);
+}
 .instagram-player a { justify-self: start; }
 .education-panel p + p { margin-top: 0.25rem; }
 .education-school { margin-top: 0.8rem; font-weight: 700; }

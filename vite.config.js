@@ -14,5 +14,11 @@ export default defineConfig({
   server: {
     port: 3000,
     open: true, // opens browser automatically
+    proxy: {
+      "/.netlify/functions/instagram": {
+        target: "https://minsooku.netlify.app",
+        changeOrigin: true,
+      },
+    },
   },
 });

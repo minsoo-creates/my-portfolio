@@ -1,6 +1,6 @@
 import { Instagram, Play } from "lucide-react";
 import { useEffect, useState } from "react";
-import { instagramHandle, instagramProfile } from "../data/instagram.mjs";
+import { instagramEmbedUrl, instagramHandle, instagramProfile } from "../data/instagram.mjs";
 import { useLocale } from "../lib/locale";
 
 const numberFormats = { en: new Intl.NumberFormat("en-US"), ko: new Intl.NumberFormat("ko-KR") };
@@ -12,6 +12,7 @@ export const InstagramSection = () => {
   const [playbackFailed, setPlaybackFailed] = useState(false);
   const format = numberFormats[locale];
   const videos = Array.isArray(stats?.videos) ? stats.videos : [];
+  const embedUrl = instagramEmbedUrl(selectedVideo?.permalink);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -62,20 +63,21 @@ export const InstagramSection = () => {
           <ul className="instagram-video-list">
             {videos.map((video, index) => {
               const selected = selectedVideo?.id === video.id;
+              const playable = Boolean(video.url || instagramEmbedUrl(video.permalink));
               const preview = (
                 <>
                   {video.thumbnail && <img src={video.thumbnail} alt="" loading="lazy" />}
                   <span className="instagram-video-icon">
-                    {video.url ? <Play size={16} aria-hidden="true" /> : <Instagram size={16} aria-hidden="true" />}
+                    {playable ? <Play size={16} aria-hidden="true" /> : <Instagram size={16} aria-hidden="true" />}
                   </span>
                 </>
               );
 
               return (
                 <li key={video.id}>
-                  {video.url ? (
+                  {playable ? (
                     <button type="button" className="instagram-preview" aria-pressed={selected}
-                      aria-label={`${copy.play} ${index + 1}`} onClick={() => selectVideo(video)}>
+                      aria-label={`${video.url ? copy.play : copy.preview} ${index + 1}`} onClick={() => selectVideo(video)}>
                       {preview}
                     </button>
                   ) : (
@@ -90,11 +92,13 @@ export const InstagramSection = () => {
           </ul>
           {selectedVideo && (
             <div className="instagram-player">
-              {playbackFailed ? (
-                <p role="status">{copy.playbackError}</p>
-              ) : (
+              {selectedVideo.url && !playbackFailed ? (
                 <video key={selectedVideo.id} src={selectedVideo.url} poster={selectedVideo.thumbnail ?? undefined}
                   controls playsInline autoPlay onError={() => setPlaybackFailed(true)} aria-label={copy.play} />
+              ) : embedUrl ? (
+                <iframe src={embedUrl} title={copy.preview} allow="autoplay; fullscreen" allowFullScreen />
+              ) : (
+                <p role="status">{copy.playbackError}</p>
               )}
               <a className="quiet-link" href={selectedVideo.permalink} target="_blank" rel="noreferrer">{copy.original}</a>
             </div>

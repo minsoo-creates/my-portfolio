@@ -57,6 +57,7 @@ if your Netlify plan allows choosing scopes.
 
 The token belongs in Netlify environment variables. The function returns the
 public counts and up to two recent videos with public Instagram links. It caches
-successful responses for five minutes. Video links can expire or be omitted by
-Meta when a reel contains licensed audio. The original Instagram link remains
-available. If the media request fails, the card still displays the counts.
+successful responses for five minutes. If a direct video URL is missing or
+fails, the card opens Instagram's embedded player and offers the original post
+link. If the media request fails, the card still displays the counts. The Vite
+development server uses the deployed public endpoint for local previews.
