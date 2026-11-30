@@ -1,3 +1,4 @@
+import { Cable, Database, Network } from "lucide-react";
 import { useState } from "react";
 import { ClassName } from "@/lib/utils";
 
@@ -6,18 +7,18 @@ const skillsByCategory = {
     { name: "Python", description: "Programming Language", icon: "/coding logos/python logo.svg" },
     { name: "Java", description: "Programming Language", icon: "/coding logos/java logo.svg" },
     { name: "C", description: "Systems Programming", icon: "/coding logos/c logo.svg" },
-    { name: "JavaScript", description: "Programming Language" },
-    { name: "TypeScript", description: "Programming Language" },
-    { name: "SQL", description: "Query Language" },
+    { name: "JavaScript", description: "Programming Language", icon: "/coding logos/javascript logo.svg" },
+    { name: "TypeScript", description: "Programming Language", icon: "/coding logos/typescript logo.svg" },
+    { name: "SQL", description: "Query Language", Glyph: Database },
   ],
   Backend: [
-    { name: "FastAPI", description: "Python Web Framework" },
-    { name: "PostgreSQL", description: "Relational Database" },
-    { name: "Supabase", description: "Backend Platform" },
-    { name: "Firebase", description: "Backend Platform" },
-    { name: "REST APIs", description: "Web APIs" },
-    { name: "WebSocket", description: "Real-Time Messaging" },
-    { name: "WebRTC", description: "Real-Time Media" },
+    { name: "FastAPI", description: "Python Web Framework", icon: "/coding logos/fastapi logo.svg" },
+    { name: "PostgreSQL", description: "Relational Database", icon: "/coding logos/postgresql logo.svg" },
+    { name: "Supabase", description: "Backend Platform", icon: "/coding logos/supabase logo.svg" },
+    { name: "Firebase", description: "Backend Platform", icon: "/coding logos/firebase logo.svg" },
+    { name: "REST APIs", description: "Web APIs", Glyph: Network },
+    { name: "WebSocket", description: "Real-Time Messaging", Glyph: Cable },
+    { name: "WebRTC", description: "Real-Time Media", icon: "/coding logos/webrtc logo.svg", monochrome: true },
   ],
   Frontend: [
     { name: "React", description: "UI Library", icon: "/coding logos/react logo.svg" },
@@ -27,12 +28,12 @@ const skillsByCategory = {
     { name: "CSS", description: "Web Styling", icon: "/coding logos/css logo.svg" },
   ],
   Tools: [
-    { name: "MediaPipe", description: "Motion Tracking" },
-    { name: "OpenCV", description: "Computer Vision" },
-    { name: "AWS EC2", description: "Cloud Infrastructure" },
-    { name: "Railway", description: "Cloud Deployment" },
-    { name: "Docker", description: "Containers" },
-    { name: "Git", description: "Version Control" },
+    { name: "MediaPipe", description: "Motion Tracking", icon: "/coding logos/mediapipe logo.svg" },
+    { name: "OpenCV", description: "Computer Vision", icon: "/coding logos/opencv logo.svg" },
+    { name: "AWS EC2", description: "Cloud Infrastructure", icon: "/coding logos/aws ec2 logo.svg" },
+    { name: "Railway", description: "Cloud Deployment", icon: "/coding logos/railway logo.svg", monochrome: true },
+    { name: "Docker", description: "Containers", icon: "/coding logos/docker logo.svg" },
+    { name: "Git", description: "Version Control", icon: "/coding logos/git logo.svg" },
   ],
 };
 
@@ -77,27 +78,25 @@ export const SkillsSection = () => {
 
         {/* Skills grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredSkills.map((skill) => (
+          {filteredSkills.map(({ name, description, icon, monochrome, Glyph }) => (
             <div
-              key={skill.name}
-              className="bg-card p-6 rounded-lg shadow-xs card-hover flex items-center justify-between"
+              key={name}
+              className="bg-card p-6 rounded-lg shadow-xs card-hover flex items-center justify-between gap-3"
             >
-              {/* Left: Name + Icon */}
               <div className="flex items-center gap-2">
-                {skill.icon && (
+                {Glyph ? (
+                  <Glyph aria-hidden="true" className="h-6 w-6 shrink-0 text-primary" />
+                ) : (
                   <img
-                    src={skill.icon}
+                    src={icon}
                     alt=""
-                    className="h-6 w-6 object-contain"
+                    className={ClassName("h-6 w-6 shrink-0 object-contain", monochrome && "[.dark_&]:invert")}
                   />
                 )}
-                <h3 className="font-semibold text-lg">{skill.name}</h3>
+                <h3 className="font-semibold text-lg">{name}</h3>
               </div>
 
-              {/* Right: Description */}
-              <div className="text-right">
-                <p className="text-sm text-muted-foreground">{skill.description}</p>
-              </div>
+              <p className="text-right text-sm text-muted-foreground">{description}</p>
             </div>
           ))}
         </div>
