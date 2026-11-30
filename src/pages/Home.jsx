@@ -10,6 +10,8 @@ import { Footer } from "../components/Footer";
 import { copyByLocale } from "../data/copy";
 import { LocaleContext } from "../lib/locale";
 
+const educationGpa = "3.72 / 4.00";
+
 export const Home = () => {
   const [locale, setLocale] = useState(() => (
     localStorage.getItem("portfolio-language") === "ko" ? "ko" : "en"
@@ -30,16 +32,23 @@ export const Home = () => {
       <main className="portfolio-shell">
         <HeroSection />
         <div className="profile-layout">
-          <WorkExperienceSection />
-          <aside className="profile-sidebar" aria-label={copy.aboutLabel}>
-            <InstagramSection />
+          <div className="profile-primary">
             <section className="panel education-panel" aria-labelledby="education-title">
               <h2 id="education-title" className="panel-title">{copy.education.heading}</h2>
-              <p className="education-school">{copy.education.school}</p>
-              <p>{copy.education.degree}</p>
-              <p className="quiet">{copy.education.graduation}</p>
+              <div className="education-summary">
+                <div>
+                  <p className="education-school">{copy.education.school}</p>
+                  <p className="quiet">{copy.education.degree}</p>
+                </div>
+                <div className="education-results">
+                  <p><strong>{copy.education.gpa}</strong> {educationGpa}</p>
+                  <p className="quiet">{copy.education.graduation}</p>
+                </div>
+              </div>
             </section>
-          </aside>
+            <WorkExperienceSection />
+          </div>
+          <InstagramSection />
         </div>
         <ProjectsSection />
         <SkillsSection />

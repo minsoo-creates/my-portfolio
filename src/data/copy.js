@@ -4,7 +4,6 @@ export const copyByLocale = {
     pageTitle: "Minsoo Ku | Software Engineering Portfolio",
     pageDescription: "Minsoo Ku studies computer science at the University of Maryland and builds backend services, real-time systems, and full-stack applications.",
     skip: "Skip to content",
-    aboutLabel: "More about Minsoo",
     resume: "Resume",
     social: {
       github: "Minsoo Ku on GitHub",
@@ -34,6 +33,7 @@ export const copyByLocale = {
       heading: "Education",
       school: "University of Maryland",
       degree: "B.S. in Computer Science",
+      gpa: "GPA",
       graduation: "Expected May 2027",
     },
     projects: {
@@ -84,7 +84,6 @@ export const copyByLocale = {
     pageTitle: "구민수 | 소프트웨어 엔지니어링 포트폴리오",
     pageDescription: "메릴랜드대학교에서 컴퓨터과학을 공부하는 구민수입니다. 백엔드 서비스, 실시간 시스템, 모바일 앱을 개발합니다.",
     skip: "본문으로 건너뛰기",
-    aboutLabel: "구민수 더 알아보기",
     resume: "이력서 (영문 PDF)",
     social: {
       github: "구민수 GitHub",
@@ -114,6 +113,7 @@ export const copyByLocale = {
       heading: "학력",
       school: "메릴랜드대학교",
       degree: "컴퓨터과학 학사 과정",
+      gpa: "학점",
       graduation: "2027년 5월 졸업 예정",
     },
     projects: {
