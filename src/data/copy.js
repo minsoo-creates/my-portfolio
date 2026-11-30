@@ -54,10 +54,7 @@ export const copyByLocale = {
       followerUnit: "",
       postUnit: "",
       videos: "Recent videos",
-      play: "Play video",
-      preview: "Open Instagram preview",
       original: "Watch on Instagram",
-      playbackError: "This video couldn’t play here.",
     },
     contact: {
       heading: "Get in touch",
@@ -134,10 +131,7 @@ export const copyByLocale = {
       followerUnit: "명",
       postUnit: "개",
       videos: "최근 영상",
-      play: "영상 재생",
-      preview: "인스타그램 영상 미리보기",
       original: "인스타그램에서 보기",
-      playbackError: "이 페이지에서 영상을 재생할 수 없어요.",
     },
     contact: {
       heading: "연락처",

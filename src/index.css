@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("/fonts/pretendard/PretendardVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 45 920;
+  font-display: swap;
+}
+
 @theme {
   --color-border: hsl(var(--border));
   --color-background: hsl(var(--background));
@@ -73,6 +81,9 @@
     @apply bg-background text-foreground transition-colors duration-300;
     font-family: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  body:lang(ko) {
+    font-family: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 }
 
@@ -412,7 +423,7 @@
   background: var(--surface-soft);
   cursor: pointer;
 }
-.instagram-preview:hover, .instagram-preview[aria-pressed="true"] { border-color: var(--color-primary); }
+.instagram-preview:hover { border-color: var(--color-primary); }
 .instagram-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .instagram-video-icon {
   z-index: 1;
@@ -424,16 +435,6 @@
   background: #16233cdb;
   color: white;
 }
-.instagram-player { display: grid; gap: 0.5rem; margin-top: 0.75rem; color: var(--muted); }
-.instagram-player :is(video, iframe) { width: 100%; border-radius: 10px; }
-.instagram-player video { max-height: min(60vh, 400px); background: #101018; }
-.instagram-player iframe {
-  aspect-ratio: 9 / 17;
-  min-height: 510px;
-  max-height: 680px;
-  background: var(--color-card);
-}
-.instagram-player a { justify-self: start; }
 .education-summary {
   display: flex;
   justify-content: space-between;

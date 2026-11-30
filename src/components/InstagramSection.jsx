@@ -1,6 +1,6 @@
-import { Instagram, Play } from "lucide-react";
+import { ArrowUpRight, Instagram } from "lucide-react";
 import { useEffect, useState } from "react";
-import { instagramEmbedUrl, instagramHandle, instagramProfile } from "../data/instagram.mjs";
+import { instagramHandle, instagramProfile } from "../data/instagram.mjs";
 import { useLocale } from "../lib/locale";
 
 const numberFormats = { en: new Intl.NumberFormat("en-US"), ko: new Intl.NumberFormat("ko-KR") };
@@ -8,11 +8,8 @@ const numberFormats = { en: new Intl.NumberFormat("en-US"), ko: new Intl.NumberF
 export const InstagramSection = () => {
   const { copy: { instagram: copy }, locale } = useLocale();
   const [stats, setStats] = useState(null);
-  const [selectedVideo, setSelectedVideo] = useState(null);
-  const [playbackFailed, setPlaybackFailed] = useState(false);
   const format = numberFormats[locale];
   const videos = Array.isArray(stats?.videos) ? stats.videos : [];
-  const embedUrl = instagramEmbedUrl(selectedVideo?.permalink);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -35,11 +32,6 @@ export const InstagramSection = () => {
     return () => controller.abort();
   }, []);
 
-  function selectVideo(video) {
-    setSelectedVideo(selectedVideo?.id === video.id ? null : video);
-    setPlaybackFailed(false);
-  }
-
   return (
     <section id="instagram" className="panel instagram-panel" aria-labelledby="instagram-title">
       <div className="instagram-heading">
@@ -61,48 +53,18 @@ export const InstagramSection = () => {
         <div className="instagram-videos">
           <h3>{copy.videos}</h3>
           <ul className="instagram-video-list">
-            {videos.map((video, index) => {
-              const selected = selectedVideo?.id === video.id;
-              const playable = Boolean(video.url || instagramEmbedUrl(video.permalink));
-              const preview = (
-                <>
+            {videos.map((video, index) => (
+              <li key={video.id}>
+                <a className="instagram-preview" href={video.permalink}
+                  aria-label={`${copy.original} (${index + 1})`}>
                   {video.thumbnail && <img src={video.thumbnail} alt="" loading="lazy" />}
                   <span className="instagram-video-icon">
-                    {playable ? <Play size={16} aria-hidden="true" /> : <Instagram size={16} aria-hidden="true" />}
+                    <ArrowUpRight size={17} aria-hidden="true" />
                   </span>
-                </>
-              );
-
-              return (
-                <li key={video.id}>
-                  {playable ? (
-                    <button type="button" className="instagram-preview" aria-pressed={selected}
-                      aria-label={`${video.url ? copy.play : copy.preview} ${index + 1}`} onClick={() => selectVideo(video)}>
-                      {preview}
-                    </button>
-                  ) : (
-                    <a className="instagram-preview" href={video.permalink} target="_blank" rel="noreferrer"
-                      aria-label={`${copy.original} (${index + 1})`}>
-                      {preview}
-                    </a>
-                  )}
-                </li>
-              );
-            })}
+                </a>
+              </li>
+            ))}
           </ul>
-          {selectedVideo && (
-            <div className="instagram-player">
-              {selectedVideo.url && !playbackFailed ? (
-                <video key={selectedVideo.id} src={selectedVideo.url} poster={selectedVideo.thumbnail ?? undefined}
-                  controls playsInline autoPlay onError={() => setPlaybackFailed(true)} aria-label={copy.play} />
-              ) : embedUrl ? (
-                <iframe src={embedUrl} title={copy.preview} allow="autoplay; fullscreen" allowFullScreen />
-              ) : (
-                <p role="status">{copy.playbackError}</p>
-              )}
-              <a className="quiet-link" href={selectedVideo.permalink} target="_blank" rel="noreferrer">{copy.original}</a>
-            </div>
-          )}
         </div>
       )}
       <a className="site-button site-button-outline instagram-link" href={instagramProfile} target="_blank" rel="noreferrer">
