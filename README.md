@@ -35,3 +35,28 @@ and `{{time}}`.
 
 Edit the portfolio sections in `src/components/`. Replace
 `public/minsoo-ku-resume.pdf` to update the downloadable resume at the same URL.
+
+## Instagram metrics on Netlify
+
+The Instagram card links to @minsoo.in.us. To show follower and post counts,
+connect that account to the Meta app. For
+[Unified Login](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started),
+create a configuration with the Instagram account asset and grant `instagram_basic`
+for account data. Add @minsoo.in.us as an Instagram Tester, accept the invitation
+on Instagram, and generate the system-user access token in the app dashboard.
+
+Set these Netlify environment variables and redeploy. Use the Functions scope
+if your Netlify plan allows choosing scopes.
+
+- `INSTAGRAM_LOGIN_MODE`: set to `unified` for a Unified Login token. For an
+  existing Instagram Login setup, use `instagram` or leave it unset.
+- `INSTAGRAM_USER_ID`: the professional Instagram account ID for @minsoo.in.us.
+  For Unified Login, use the ID from
+  [`/me/assigned_instagram_accounts`](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started#instagram-account-ids).
+- `INSTAGRAM_ACCESS_TOKEN`: the system-user access token for Unified Login, or
+  the long-lived Instagram User access token for an Instagram Login setup.
+
+The token belongs in Netlify environment variables. The server function returns
+only the two public counts and caches successful responses on Netlify for 15
+minutes. If credentials are missing or Meta cannot return counts, the profile
+link remains available.

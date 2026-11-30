@@ -50,14 +50,10 @@ export const SkillsSection = () => {
   );
 
   return (
-    <section id="skills" className="py-24 px-4 relative bg-secondary/30">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">
-          My <span className="text-primary"> Skills</span>
-        </h2>
-
-        {/* Category buttons */}
-        <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-12">
+    <section id="skills" className="portfolio-section skills-section">
+      <div className="panel skills-panel">
+        <h2 className="section-title">Technical skills</h2>
+        <div className="skill-filters">
           {categories.map((category) => (
             <button
               key={category}
@@ -65,10 +61,8 @@ export const SkillsSection = () => {
               aria-pressed={activeCategory === category}
               onClick={() => setActiveCategory(category)}
               className={ClassName(
-                "px-3 md:px-5 py-2 rounded-full transition-colors duration-300",
-                activeCategory === category
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary/70 text-foreground hover:bg-secondary/50"
+                "skill-filter",
+                activeCategory === category && "skill-filter-active"
               )}
             >
               {category}
@@ -76,27 +70,26 @@ export const SkillsSection = () => {
           ))}
         </div>
 
-        {/* Skills grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="skill-grid">
           {filteredSkills.map(({ name, description, icon, monochrome, Glyph }) => (
             <div
               key={name}
-              className="bg-card p-6 rounded-lg shadow-xs card-hover flex items-center justify-between gap-3"
+              className="skill-card"
             >
               <div className="flex items-center gap-2">
                 {Glyph ? (
-                  <Glyph aria-hidden="true" className="h-6 w-6 shrink-0 text-primary" />
+                  <Glyph aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
                 ) : (
                   <img
                     src={icon}
                     alt=""
-                    className={ClassName("h-6 w-6 shrink-0 object-contain", monochrome && "[.dark_&]:invert")}
+                    className={ClassName("h-5 w-5 shrink-0 object-contain", monochrome && "[.dark_&]:invert")}
                   />
                 )}
-                <h3 className="font-semibold text-lg">{name}</h3>
+                <h3 className="skill-name">{name}</h3>
               </div>
 
-              <p className="text-right text-sm text-muted-foreground">{description}</p>
+              <p className="skill-description">{description}</p>
             </div>
           ))}
         </div>

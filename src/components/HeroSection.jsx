@@ -1,46 +1,31 @@
-export const HeroSection = () => {
-  return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center px-4"
-    >
-      <div className="container max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-8">
-        {/* Left: Text */}{" "}
-        <div className="text-center md:text-left space-y-6">
-          {" "}
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-            {" "}
-            Hi, I&apos;m{" "}
-            <span className="text-primary ml-1"> Minsoo </span>{" "}
-            Ku{" "}
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto md:mx-0">
-            I study computer science at the University of Maryland, College Park, and expect to graduate in May 2027. I build backend services and full-stack applications.
-          </p>
-          <div className="pt-4 flex flex-wrap justify gap-4">
-            <a
-              href="/minsoo-ku-resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button-design bg-transparent text-primary border border-primary hover:bg-primary/10"
-            >
-              View Resume
-            </a>
+import { Github, Linkedin, MapPin } from "lucide-react";
 
-            <a href="#projects" className="button-design">
-              View My Work
-            </a>
-          </div>
-        </div>
-        {/* Right: Image */}
-        <div className="flex-1 flex justify-center md:justify-end">
-          <img
-            src="/images/4DE3A417-6B52-4182-AA3F-FFC47D807BC3.jpeg"
-            alt="Minsoo Ku"
-            className="block w-[13rem] h-[13rem] md:w-[20rem] md:h-[20rem] lg:w-[28rem] lg:h-[28rem] object-cover shadow-lg rounded-md"
-          />
-        </div>
+export const HeroSection = () => (
+  <section id="hero" className="hero-panel" aria-labelledby="hero-title">
+    <div className="hero-copy" id="about">
+      <p className="hero-location"><MapPin size={15} aria-hidden="true" /> College Park, Maryland</p>
+      <h1 id="hero-title">Minsoo Ku</h1>
+      <p className="hero-role">Computer Science at the University of Maryland</p>
+      <p className="hero-intro">
+        I build backend services, real-time systems, and mobile apps. I work in technical
+        support at Terrapin Tech and previously served as a Korean–English interpreter
+        on a UN peacekeeping mission.
+      </p>
+      <div className="hero-actions">
+        <a className="site-button site-button-primary" href="/minsoo-ku-resume.pdf" target="_blank" rel="noreferrer">
+          resume
+        </a>
+        <a className="site-button site-button-outline" href="#projects">Explore projects</a>
+        <a className="icon-button" href="https://github.com/minsoo-creates" aria-label="Minsoo Ku on GitHub" target="_blank" rel="noreferrer">
+          <Github size={19} />
+        </a>
+        <a className="icon-button" href="https://linkedin.com/in/minsooku" aria-label="Minsoo Ku on LinkedIn" target="_blank" rel="noreferrer">
+          <Linkedin size={19} />
+        </a>
       </div>
-    </section>
-  );
-};
+    </div>
+    <div className="hero-portrait">
+      <img src="/images/4DE3A417-6B52-4182-AA3F-FFC47D807BC3.jpeg" alt="Minsoo Ku" width="1080" height="1440" fetchPriority="high" />
+    </div>
+  </section>
+);

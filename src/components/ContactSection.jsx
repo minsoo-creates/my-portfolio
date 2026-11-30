@@ -6,12 +6,12 @@ import {
   Send,
   Github,
 } from "lucide-react";
-import { ClassName } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { toast, ToastContainer, Slide } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import emailjs from "@emailjs/browser";
 import { format } from "date-fns";
+import { instagramProfile } from "../data/instagram.mjs";
 
 export const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -80,19 +80,17 @@ export const ContactSection = () => {
   }`;
 
   return (
-    <section id="contact" className="py-24 px-4 relative bg-secondary/30">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">
-          Get In <span className="text-primary">Touch</span>
-        </h2>
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+    <section id="contact" className="panel contact-panel">
+      <div className="contact-inner">
+        <h2 className="section-title">Get in touch</h2>
+        <p className="text-muted-foreground mb-8">
           Reach out about software engineering roles or project collaborations.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Left Column: Contact Info */}
           <div className="space-y-8">
-            <h3 className="text-2xl font-semibold mb-12">Contact Information</h3>
+            <h3 className="text-lg font-semibold mb-4">Contact Information</h3>
 
             <div className="space-y-6 justify-center">
               <div className="flex items-center space-x-4">
@@ -125,7 +123,7 @@ export const ContactSection = () => {
 
             <div className="pt-8">
               <h4 className="font-medium mb-4">Connect With Me</h4>
-              <div className="flex space-x-4 justify-center">
+              <div className="flex gap-4">
                 <a
                   href="https://linkedin.com/in/minsooku"
                   aria-label="Minsoo Ku on LinkedIn"
@@ -143,8 +141,8 @@ export const ContactSection = () => {
                   <Github />
                 </a>
                 <a
-                  href="https://instagram.com/minsoo.ku"
-                  aria-label="Minsoo Ku on Instagram"
+                  href={instagramProfile}
+                  aria-label="Minsoo on Instagram"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -155,7 +153,7 @@ export const ContactSection = () => {
           </div>
 
           {/* Right Column: Form */}
-          <div className="bg-card p-8 rounded-lg shadow-xs flex items-center justify-center">
+          <div className="rounded-xl border bg-secondary/30 p-4 md:p-6 flex items-center justify-center">
             {!isSent ? (
               <form className="space-y-6 w-full" onSubmit={handleSubmit}>
                 <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
@@ -174,7 +172,7 @@ export const ContactSection = () => {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-gray-400"
+                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-gray-400"
                     placeholder="Minsoo Ku"
                     disabled={isSubmitting}
                   />
@@ -194,7 +192,7 @@ export const ContactSection = () => {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-gray-400"
+                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-gray-400"
                     placeholder="your@email.com"
                     disabled={isSubmitting}
                   />
@@ -213,7 +211,7 @@ export const ContactSection = () => {
                     required
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none placeholder:text-gray-400"
+                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none placeholder:text-gray-400"
                     placeholder="Hello, I'd like to talk about..."
                     disabled={isSubmitting}
                   />
@@ -222,9 +220,7 @@ export const ContactSection = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className={ClassName(
-                    "button-design w-full flex items-center justify-center gap-2"
-                  )}
+                  className="site-button site-button-primary w-full disabled:opacity-60"
                 >
                   {isSubmitting ? "Sending..." : "Send Message"}
                   <Send size={16} />
