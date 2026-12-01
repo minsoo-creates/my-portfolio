@@ -377,9 +377,28 @@
 .music-track-label { color: var(--muted); font-size: 0.8rem; font-weight: 650; }
 .music-tracks { min-width: 0; }
 .music-tracks li + li { border-top: 1px solid var(--color-border); }
-.music-tracks a { display: grid; gap: 0.15rem; padding-block: 0.55rem; overflow-wrap: anywhere; }
+.music-tracks a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.55rem;
+}
+.music-artwork {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+.music-artwork img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.music-artwork img[hidden] { display: none; }
+.music-track-copy { display: grid; gap: 0.15rem; overflow-wrap: anywhere; }
 .music-tracks a:hover { color: var(--color-primary); }
-.music-tracks a span:first-child { font-size: 0.9rem; font-weight: 650; }
+.music-track-title { font-size: 0.9rem; font-weight: 650; }
 .music-artist { color: var(--muted); font-size: 0.8rem; }
 .music-link { justify-self: start; color: var(--color-primary); font-size: 0.875rem; font-weight: 650; }
 .music-link:hover { text-decoration: underline; }
@@ -668,7 +687,15 @@
 
 :lang(ko) .coursework-card p { word-break: keep-all; overflow-wrap: break-word; }
 
-.reflection-page { max-width: 760px; margin-inline: auto; }
+.reflection-page, .tech-note { max-width: 760px; margin-inline: auto; }
+.tech-note { padding-block: 1rem 2rem; }
+.tech-note-back { color: var(--color-primary); font-size: 0.9rem; font-weight: 650; }
+.tech-note-back:hover { text-decoration: underline; }
+.tech-note .now-intro { margin-top: 0.85rem; }
+.tech-note-section + .tech-note-section { margin-top: 1.5rem; }
+.tech-note-section p { margin-top: 0.6rem; color: var(--muted); line-height: 1.75; }
+:lang(ko) .tech-note-section p { word-break: keep-all; overflow-wrap: anywhere; }
+.tech-note-links { margin-top: 1.6rem; }
 .reflection-list { display: grid; gap: 0.8rem; }
 .reflection-entry, .reflection-empty { padding: clamp(1rem, 3vw, 1.6rem); }
 .reflection-entry time, .reflection-empty { color: var(--muted); }

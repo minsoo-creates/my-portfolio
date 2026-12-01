@@ -9,6 +9,16 @@ const cached = {
 
 export const config = { method: "GET" };
 
+function artworkUrl(thumbnails) {
+  for (const size of ["high", "medium", "default"]) {
+    const candidate = thumbnails?.[size]?.url;
+    if (typeof candidate === "string" && /^https:\/\/i(?:9)?\.ytimg\.com\//.test(candidate)) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
 export default async function playlist() {
   const key = process.env.YOUTUBE_API_KEY?.trim();
   if (!key) return Response.json({ error: "Playlist unavailable." }, { status: 503, headers: uncached });
@@ -17,7 +27,7 @@ export default async function playlist() {
   url.searchParams.set("part", "snippet");
   url.searchParams.set("playlistId", playlistId);
   url.searchParams.set("maxResults", "50");
-  url.searchParams.set("fields", "nextPageToken,items(snippet(publishedAt,title,position,resourceId(videoId),videoOwnerChannelTitle))");
+  url.searchParams.set("fields", "nextPageToken,items(snippet(publishedAt,title,position,resourceId(videoId),videoOwnerChannelTitle,thumbnails(high(url),medium(url),default(url))))");
   url.searchParams.set("key", key);
 
   try {
@@ -40,6 +50,7 @@ export default async function playlist() {
         latest.push({
           id, title, addedAt, position: snippet.position,
           artist: snippet.videoOwnerChannelTitle?.trim() || "",
+          artwork: artworkUrl(snippet.thumbnails),
         });
       }
       latest.sort((a, b) => b.addedAt - a.addedAt || b.position - a.position);
@@ -47,7 +58,7 @@ export default async function playlist() {
       pageToken = page.nextPageToken;
     } while (pageToken);
 
-    const tracks = latest.map(({ id, title, artist }) => ({ id, title, artist }));
+    const tracks = latest.map(({ id, title, artist, artwork }) => ({ id, title, artist, artwork }));
     return Response.json({ tracks }, { headers: cached });
   } catch {
     return Response.json({ error: "Playlist unavailable." }, { status: 503, headers: uncached });

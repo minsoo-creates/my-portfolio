@@ -3,9 +3,11 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes, matchPath, useLocation 
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { copyByLocale } from "./data/copy";
+import { ghostDieDieNote } from "./data/ghostDieDieNote";
 import { LocaleContext } from "./lib/locale";
 import { Coursework } from "./pages/Coursework";
 import { DailyReflection } from "./pages/DailyReflection";
+import { GhostDieDieNote } from "./pages/GhostDieDieNote";
 import { Home } from "./pages/Home";
 import { Now } from "./pages/Now";
 
@@ -15,7 +17,9 @@ function PortfolioLayout() {
     localStorage.getItem("portfolio-language") === "ko" ? "ko" : "en"
   ));
   const copy = copyByLocale[locale];
+  const note = ghostDieDieNote[locale];
   const page = [
+    { path: ghostDieDieNote.path, title: note.title, description: note.description },
     { path: "/now", title: copy.nav.now, description: copy.now.intro },
     { path: "/daily-reflection", title: copy.nav.reflection, description: copy.reflection.intro },
     { path: "/coursework", title: copy.nav.coursework, description: copy.coursework.intro },
@@ -60,6 +64,7 @@ function App() {
           <Route path="now" element={<Now />} />
           <Route path="coursework" element={<Coursework />} />
           <Route path="daily-reflection" element={<DailyReflection />} />
+          <Route path={ghostDieDieNote.path} element={<GhostDieDieNote />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

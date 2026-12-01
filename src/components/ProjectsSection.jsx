@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { ghostDieDieNote } from "../data/ghostDieDieNote";
 import { useLocale } from "../lib/locale";
 
 const projects = [
@@ -14,6 +16,7 @@ const projects = [
     tags: ["Python", "FastAPI", "MediaPipe", "WebSocket", "React Three Fiber"],
     demoUrl: "https://ghostdiedie.surf/",
     videoUrl: "https://youtu.be/Ay273uz5BpE",
+    notePath: ghostDieDieNote.path,
   },
   {
     id: "routen",
@@ -50,10 +53,10 @@ export const ProjectsSection = () => {
       <h2 id="projects-title" className="section-title">{copy.heading}</h2>
       <div className="project-grid">
         {projects.map((project) => {
-          const { id, image, tags, demoUrl, videoUrl, githubUrl } = project;
+          const { id, image, tags, demoUrl, videoUrl, githubUrl, notePath } = project;
           const { title, description } = locale === "ko" ? project.ko : project;
           return (
-            <article className="panel project-card" key={id}>
+            <article className="panel project-card" id={`project-${id}`} key={id}>
               <div className={`project-art project-art-${id}`}>
                 <img src={image} alt="" loading="lazy" />
               </div>
@@ -63,10 +66,11 @@ export const ProjectsSection = () => {
                 <ul className="project-tags" aria-label={copy.technologies}>
                   {tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
-                {(demoUrl || videoUrl || githubUrl) && (
+                {(demoUrl || videoUrl || githubUrl || notePath) && (
                   <div className="project-links">
                     {demoUrl && <a href={demoUrl} target="_blank" rel="noreferrer" aria-label={`${title} — ${copy.play}`}>{copy.play}</a>}
                     {videoUrl && <a href={videoUrl} target="_blank" rel="noreferrer" aria-label={`${title} — ${copy.video}`}>{copy.video}</a>}
+                    {notePath && <Link to={notePath} aria-label={`${title} — ${copy.note}`}>{copy.note}</Link>}
                     {githubUrl && <a href={githubUrl} target="_blank" rel="noreferrer" aria-label={`${title} — ${copy.source}`}>{copy.source}</a>}
                   </div>
                 )}

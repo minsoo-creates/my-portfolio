@@ -1,4 +1,4 @@
-import { Headphones } from "lucide-react";
+import { Headphones, Music2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { playlistId, recentTrackLimit } from "../data/music.mjs";
 import { useLocale } from "../lib/locale";
@@ -49,11 +49,19 @@ export const MusicSection = () => {
         <div>
           <h3 id="now-music-tracks" className="music-track-label">{listLabel}</h3>
           <ol className="music-tracks" aria-labelledby="now-music-tracks">
-            {tracks.map(({ id, title, artist }) => (
+            {tracks.map(({ id, title, artist, artwork }) => (
               <li key={id}>
                 <a href={`https://music.youtube.com/watch?v=${id}&list=${playlistId}`} target="_blank" rel="noreferrer">
-                  <span>{title}</span>
-                  {artist && <span className="music-artist">{artist}</span>}
+                  <span className="music-artwork" aria-hidden="true">
+                    <Music2 size={18} />
+                    <img key={artwork ?? id} src={artwork || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+                      alt="" width="44" height="44" loading="lazy" decoding="async"
+                      onError={(event) => { event.currentTarget.hidden = true; }} />
+                  </span>
+                  <span className="music-track-copy">
+                    <span className="music-track-title">{title}</span>
+                    {artist && <span className="music-artist">{artist}</span>}
+                  </span>
                 </a>
               </li>
             ))}
