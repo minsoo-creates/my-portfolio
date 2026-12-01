@@ -61,8 +61,10 @@ export const ProjectsSection = () => {
                 <img src={image} alt="" loading="lazy" />
               </div>
               <div className="project-body">
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <div className="project-summary">
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
                 <ul className="project-tags" aria-label={copy.technologies}>
                   {tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>

@@ -230,7 +230,6 @@
   margin-block: 2rem 1rem;
   padding: clamp(2rem, 5vw, 4rem);
   overflow: hidden;
-  border: 1px solid var(--color-border);
   border-radius: 26px;
   background:
     linear-gradient(125deg, var(--hero-start), transparent 75%),
@@ -254,7 +253,7 @@
   font-size: clamp(3.25rem, 7.5vw, 6.75rem);
   line-height: 0.96;
   letter-spacing: -0.055em;
-  font-weight: 780;
+  font-weight: 700;
 }
 
 .hero-role {
@@ -334,7 +333,7 @@
 .now-intro h1 {
   color: var(--heading);
   font-size: clamp(2.6rem, 6vw, 4.6rem);
-  font-weight: 750;
+  font-weight: 680;
   letter-spacing: -0.055em;
   line-height: 1.1;
 }
@@ -420,7 +419,6 @@
 }
 
 .panel {
-  border: 1px solid var(--color-border);
   border-radius: 18px;
   background: var(--color-card);
 }
@@ -437,7 +435,7 @@
 
 .panel-title, .section-title {
   color: var(--heading);
-  font-weight: 740;
+  font-weight: 680;
   line-height: 1.18;
   letter-spacing: -0.04em;
 }
@@ -516,7 +514,7 @@
   background: var(--surface-soft);
 }
 .instagram-stats dt { color: var(--muted); font-size: 0.875rem; }
-.instagram-stats dd { color: var(--heading); font-size: 1.3rem; font-weight: 720; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.instagram-stats dd { color: var(--heading); font-size: 1.3rem; font-weight: 680; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .instagram-video-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -531,12 +529,11 @@
   aspect-ratio: 4 / 5;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--color-border);
   border-radius: 10px;
   background: var(--surface-soft);
   cursor: pointer;
 }
-.instagram-preview:hover { border-color: var(--color-primary); }
+.instagram-preview:hover .instagram-video-icon { background: #16233c; }
 .instagram-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .instagram-video-icon {
   z-index: 1;
@@ -600,7 +597,6 @@
   height: clamp(130px, 17vw, 205px);
   place-items: center;
   overflow: hidden;
-  border-bottom: 1px solid var(--color-border);
   background: var(--surface-soft);
 }
 .project-art img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
@@ -616,6 +612,25 @@
 .project-links { gap: 0.9rem; margin-top: auto; }
 .project-links a { color: var(--color-primary); font-size: 0.875rem; font-weight: 650; }
 .project-links a:hover { text-decoration: underline; }
+
+@supports (grid-template-rows: subgrid) {
+  .project-card {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .project-body {
+    display: grid;
+    grid-row: 2 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    min-width: 0;
+  }
+
+  .project-tags, .project-body .project-links { align-content: start; }
+  .project-body .project-links { margin-top: 0; }
+}
 
 .skill-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block: 0.85rem 1rem; }
 .skill-filter {
@@ -638,7 +653,7 @@
   gap: 0.25rem 0.5rem;
   min-width: 0;
   padding: 0.65rem;
-  border: 1px solid var(--color-border);
+  background: var(--surface-soft);
   border-radius: 8px;
 }
 .skill-name { font-weight: 650; }
@@ -679,7 +694,7 @@
 }
 
 .coursework-code { color: var(--color-primary); font-weight: 700; }
-.coursework-card h3 { color: var(--heading); font-size: 1.12rem; font-weight: 720; }
+.coursework-card h3 { color: var(--heading); font-size: 1.12rem; font-weight: 680; }
 .coursework-card p { color: var(--muted); line-height: 1.6; }
 .coursework-learning { margin-bottom: 0.4rem; }
 .coursework-learning h4 { color: var(--heading); font-size: 0.875rem; font-weight: 700; }
