@@ -3,6 +3,7 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  MessageSquare,
   Send,
   Github,
 } from "lucide-react";
@@ -77,14 +78,15 @@ export const ContactSection = () => {
     }
   };
 
-  const toastClassName = `relative flex items-center p-4 rounded-xl shadow-lg ${
-    isDarkMode ? "bg-zinc-900 text-white" : "bg-white text-black"
-  }`;
+  const toastClassName = "relative flex items-center p-4 rounded-xl shadow-lg bg-card text-foreground";
 
   return (
     <section id="contact" className="panel contact-panel">
       <div className="contact-inner">
-        <h2 className="section-title">{copy.heading}</h2>
+        <div className="panel-heading">
+          <h2 className="panel-title">{copy.heading}</h2>
+          <MessageSquare className="widget-icon" aria-hidden="true" />
+        </div>
         <p className="text-muted-foreground mb-8">
           {copy.intro}
         </p>
@@ -96,9 +98,7 @@ export const ContactSection = () => {
 
             <div className="space-y-6 justify-center">
               <div className="flex items-center space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Mail className="h-6 w-6 text-primary" />
-                </div>
+                <Mail className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
                 <div className="text-left">
                   <h4 className="font-medium">{copy.email}</h4>
                   <a
@@ -111,9 +111,7 @@ export const ContactSection = () => {
               </div>
 
               <div className="flex items-center space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <MapPin className="h-6 w-6 text-primary" />
-                </div>
+                <MapPin className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
                 <div className="text-left">
                   <h4 className="font-medium">{copy.location}</h4>
                   <span className="text-muted-foreground">
@@ -174,7 +172,7 @@ export const ContactSection = () => {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-gray-400"
+                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-muted-foreground"
                     placeholder={name}
                     disabled={isSubmitting}
                   />
@@ -194,7 +192,7 @@ export const ContactSection = () => {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-gray-400"
+                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-muted-foreground"
                     placeholder="your@email.com"
                     disabled={isSubmitting}
                   />
@@ -213,7 +211,7 @@ export const ContactSection = () => {
                     required
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none placeholder:text-gray-400"
+                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none placeholder:text-muted-foreground"
                     placeholder={copy.messageExample}
                     disabled={isSubmitting}
                   />

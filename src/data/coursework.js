@@ -51,23 +51,6 @@ export const courses = [
     }
   },
   {
-    code: "CMSC389O",
-    department: "CMSC",
-    term: "spring2026",
-    status: "completed",
-    source: "https://app.testudo.umd.edu/soc/202601/CMSC/CMSC389O",
-    en: {
-      title: "The Coding Interview",
-      overview: "A hands-on introduction to technical interviews that pairs algorithm practice with mock interviews.",
-      learned: "I practiced explaining my approach, checking edge cases, and comparing time and space complexity for problems involving strings, graphs, and dynamic programming."
-    },
-    ko: {
-      title: "코딩 인터뷰",
-      overview: "알고리즘 문제 풀이와 모의 면접을 함께 진행하는 기술 면접 실습 과목입니다.",
-      learned: "문자열, 그래프, 동적 계획법 문제를 풀며 접근법을 말로 설명하고, 경계 케이스와 시간·공간 복잡도를 점검하는 연습을 했습니다."
-    }
-  },
-  {
     code: "CMSC420",
     department: "CMSC",
     term: "spring2026",

@@ -76,7 +76,8 @@ token in Netlify and redeploy. If Insights is unavailable, the videos still
 appear without a view count.
 
 The token belongs in Netlify environment variables. The function returns the
-public counts and up to six recent videos with public Instagram links. Home shows two. It caches
+public counts and recent videos with public Instagram links. Home shows up to two
+and Now shows up to six. It caches
 successful responses for five minutes. The thumbnails link directly to the
 original posts on Instagram. If the media request fails, the card still displays
 the counts. The Vite development server uses the deployed public endpoint for

@@ -1,3 +1,4 @@
+import { Briefcase } from "lucide-react";
 import { useLocale } from "../lib/locale";
 
 const experiences = [
@@ -99,7 +100,10 @@ export const WorkExperienceSection = () => {
     <section id="experience" className="panel experience-panel" aria-labelledby="experience-title">
       <div className="panel-heading">
         <h2 id="experience-title" className="panel-title">{copy.experience.heading}</h2>
-        <a href="/minsoo-ku-resume.pdf" target="_blank" rel="noreferrer" className="quiet-link">{copy.resume}</a>
+        <div className="widget-heading-links">
+          <a href="/minsoo-ku-resume.pdf" target="_blank" rel="noreferrer" className="quiet-link">{copy.resume}</a>
+          <Briefcase className="widget-icon" aria-hidden="true" />
+        </div>
       </div>
       <ul className="experience-list">
         {experiences.map((experience) => {

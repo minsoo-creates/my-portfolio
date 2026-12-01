@@ -40,14 +40,14 @@ export const InstagramSection = () => {
   }, []);
 
   return (
-    <section id="instagram" className={expanded ? "panel instagram-panel instagram-expanded" : "panel instagram-panel"} aria-labelledby="instagram-title">
+    <section id="instagram" className={expanded ? "panel instagram-panel instagram-expanded" : "panel instagram-panel instagram-compact"} aria-labelledby="instagram-title">
       <div className="instagram-identity">
         <div className="instagram-heading">
           <span className="instagram-icon"><Instagram size={22} aria-hidden="true" /></span>
           <p className="instagram-handle">@{instagramHandle}</p>
         </div>
         <h2 id="instagram-title" className="panel-title instagram-title">{copy.heading}</h2>
-        <p className="instagram-intro">{expanded ? copy.expandedIntro : copy.intro}</p>
+        <p className="instagram-intro">{copy.intro}</p>
       </div>
       {stats && (
         <div className="instagram-results">

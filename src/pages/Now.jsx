@@ -1,5 +1,6 @@
 import { Code2, GraduationCap, Users } from "lucide-react";
 import { Link } from "react-router-dom";
+import { DaysAliveSection } from "../components/DaysAliveSection";
 import { InstagramSection } from "../components/InstagramSection";
 import { MusicSection } from "../components/MusicSection";
 import { PurchasesSection } from "../components/PurchasesSection";
@@ -38,6 +39,7 @@ export const Now = () => {
           })}
         </div>
         <div className="now-sidebar">
+          <DaysAliveSection />
           <MusicSection />
           <PurchasesSection />
         </div>

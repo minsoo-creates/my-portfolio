@@ -1,3 +1,4 @@
+import { BookOpen, Clock, House, NotebookPen } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { ScreenMode } from "./ScreenMode";
 import { useLocale } from "../lib/locale";
@@ -15,10 +16,10 @@ export const Navbar = () => {
           <span className="brand-name">{copy.name}</span>
         </Link>
         <nav className="site-nav" aria-label={nav.label}>
-          <NavLink to="/" end>{nav.home}</NavLink>
-          <NavLink to="/coursework" end>{nav.coursework}</NavLink>
-          <NavLink to="/now" end>{nav.now}</NavLink>
-          <NavLink to="/daily-reflection" end>{nav.reflection}</NavLink>
+          <NavLink to="/" end><House aria-hidden="true" />{nav.home}</NavLink>
+          <NavLink to="/coursework" end><BookOpen aria-hidden="true" />{nav.coursework}</NavLink>
+          <NavLink to="/now" end><Clock aria-hidden="true" />{nav.now}</NavLink>
+          <NavLink to="/daily-reflection" end><NotebookPen aria-hidden="true" />{nav.reflection}</NavLink>
         </nav>
         <div className="header-controls">
           <button type="button" className="icon-button language-toggle" lang={nextLocale}

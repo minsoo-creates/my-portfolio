@@ -1,3 +1,4 @@
+import { Code2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ghostDieDieNote } from "../data/ghostDieDieNote";
 import { useLocale } from "../lib/locale";
@@ -49,8 +50,11 @@ const projects = [
 export const ProjectsSection = () => {
   const { copy: { projects: copy }, locale } = useLocale();
   return (
-    <section id="projects" className="portfolio-section" aria-labelledby="projects-title">
-      <h2 id="projects-title" className="section-title">{copy.heading}</h2>
+    <section id="projects" className="panel projects-panel" aria-labelledby="projects-title">
+      <div className="panel-heading">
+        <h2 id="projects-title" className="panel-title">{copy.heading}</h2>
+        <Code2 className="widget-icon" aria-hidden="true" />
+      </div>
       <div className="project-grid">
         {projects.map((project) => {
           const { id, image, tags, demoUrl, videoUrl, githubUrl, notePath } = project;

@@ -1,6 +1,7 @@
 export const copyByLocale = {
   en: {
     name: "Minsoo Ku",
+    daysAlive: "Days alive",
     pageTitle: "Minsoo Ku | Software Engineering Portfolio",
     pageDescription: "Minsoo Ku studies computer science at the University of Maryland and builds backend services, real-time systems, and full-stack applications.",
     skip: "Skip to content",
@@ -16,12 +17,6 @@ export const copyByLocale = {
       now: "Now",
       coursework: "Coursework",
       reflection: "Daily Reflection",
-      sections: "On this page",
-      education: "Education",
-      experience: "Experience",
-      projects: "Projects",
-      skills: "Skills",
-      contact: "Contact",
       dark: "Switch to dark mode",
       light: "Switch to light mode",
     },
@@ -29,6 +24,7 @@ export const copyByLocale = {
       heading: "Coursework",
       intro: "What I studied in computer science, mathematics, and statistics at the University of Maryland.",
       departmentsLabel: "Jump to a subject",
+      courseCount: "{count} courses",
       departments: { CMSC: "Computer Science", MATH: "Mathematics", STAT: "Statistics" },
       terms: {
         fall2022: "Fall 2022",
@@ -60,6 +56,7 @@ export const copyByLocale = {
       gpa: "GPA",
       attendance: "Aug 2022 – May 2027 (expected)",
       militaryLeave: "2024–2025 · Leave of absence for mandatory military service",
+      coursework: "Relevant Coursework",
     },
     projects: {
       heading: "Selected projects",
@@ -72,8 +69,7 @@ export const copyByLocale = {
     skills: { heading: "Technical skills" },
     instagram: {
       heading: "Student life in the U.S.",
-      intro: "I share everyday life as an international student in the U.S. and practical tips from my own experience.",
-      expandedIntro: "On @minsoo.in.us, I share short videos about everyday life as a U.S. international student and practical tips I’ve picked up along the way.",
+      intro: "On @minsoo.in.us, I share short videos about everyday life as a U.S. international student and practical tips I’ve picked up along the way.",
       metrics: "Channel activity",
       followers: "Followers",
       posts: "Posts",
@@ -132,6 +128,7 @@ export const copyByLocale = {
   },
   ko: {
     name: "구민수",
+    daysAlive: "살아온 날",
     pageTitle: "구민수 | 소프트웨어 엔지니어링 포트폴리오",
     pageDescription: "메릴랜드대학교에서 컴퓨터과학을 공부하는 구민수입니다. 백엔드 서비스, 실시간 시스템, 모바일 앱을 개발합니다.",
     skip: "본문으로 건너뛰기",
@@ -147,12 +144,6 @@ export const copyByLocale = {
       now: "요즘",
       coursework: "수강 과목",
       reflection: "하루 회고",
-      sections: "홈 섹션 바로가기",
-      education: "학력",
-      experience: "경력",
-      projects: "프로젝트",
-      skills: "기술 스택",
-      contact: "연락처",
       dark: "다크 모드로 전환",
       light: "라이트 모드로 전환",
     },
@@ -160,6 +151,7 @@ export const copyByLocale = {
       heading: "수강 과목",
       intro: "메릴랜드대학교에서 공부한 컴퓨터과학, 수학, 통계학 과목과 배운 내용을 정리했습니다.",
       departmentsLabel: "분야 바로가기",
+      courseCount: "{count}개 과목",
       departments: { CMSC: "컴퓨터과학", MATH: "수학", STAT: "통계학" },
       terms: {
         fall2022: "2022년 가을",
@@ -191,6 +183,7 @@ export const copyByLocale = {
       gpa: "학점",
       attendance: "2022년 8월 입학 · 2027년 5월 졸업 예정",
       militaryLeave: "2024–2025년 · 병역 의무 이행으로 휴학",
+      coursework: "관련 수강 과목",
     },
     projects: {
       heading: "주요 프로젝트",
@@ -203,8 +196,7 @@ export const copyByLocale = {
     skills: { heading: "기술 스택" },
     instagram: {
       heading: "미국 유학생의 일상과 꿀팁",
-      intro: "미국에서 유학하며 겪는 일상을 기록하고, 제 경험에서 얻은 유학생 생활 팁을 나눕니다.",
-      expandedIntro: "@minsoo.in.us에 미국 유학생의 일상을 짧은 영상으로 기록하고, 유학 생활에서 직접 터득한 팁을 나눕니다.",
+      intro: "@minsoo.in.us에 미국 유학생의 일상을 짧은 영상으로 기록하고, 유학 생활에서 직접 터득한 팁을 나눕니다.",
       metrics: "채널 운영 성과",
       followers: "팔로워",
       posts: "게시물",
