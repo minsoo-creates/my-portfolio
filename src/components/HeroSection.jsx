@@ -26,7 +26,7 @@ export const HeroSection = () => {
         </div>
       </div>
       <div className="hero-portrait">
-        <img src="/images/4DE3A417-6B52-4182-AA3F-FFC47D807BC3.jpeg" alt={copy.name} width="1080" height="1440" fetchPriority="high" />
+        <img src="/images/minsoo-ku-portrait.webp" alt={copy.name} width="768" height="1024" fetchPriority="high" />
       </div>
     </section>
   );

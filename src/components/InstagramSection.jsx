@@ -1,15 +1,22 @@
 import { ArrowUpRight, Instagram } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useMatch } from "react-router-dom";
 import { instagramHandle, instagramProfile } from "../data/instagram.mjs";
 import { useLocale } from "../lib/locale";
+
+const dateFormats = {
+  en: new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "America/New_York" }),
+  ko: new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeZone: "America/New_York" }),
+};
 
 const numberFormats = { en: new Intl.NumberFormat("en-US"), ko: new Intl.NumberFormat("ko-KR") };
 
 export const InstagramSection = () => {
+  const expanded = Boolean(useMatch("/now"));
   const { copy: { instagram: copy }, locale } = useLocale();
   const [stats, setStats] = useState(null);
   const format = numberFormats[locale];
-  const videos = Array.isArray(stats?.videos) ? stats.videos : [];
+  const videos = Array.isArray(stats?.videos) ? stats.videos.slice(0, expanded ? 6 : 2) : [];
 
   useEffect(() => {
     const controller = new AbortController();
@@ -33,13 +40,15 @@ export const InstagramSection = () => {
   }, []);
 
   return (
-    <section id="instagram" className="panel instagram-panel" aria-labelledby="instagram-title">
-      <div className="instagram-heading">
-        <span className="instagram-icon"><Instagram size={22} aria-hidden="true" /></span>
-        <p className="instagram-handle">@{instagramHandle}</p>
+    <section id="instagram" className={expanded ? "panel instagram-panel instagram-expanded" : "panel instagram-panel"} aria-labelledby="instagram-title">
+      <div className="instagram-identity">
+        <div className="instagram-heading">
+          <span className="instagram-icon"><Instagram size={22} aria-hidden="true" /></span>
+          <p className="instagram-handle">@{instagramHandle}</p>
+        </div>
+        <h2 id="instagram-title" className="panel-title instagram-title">{copy.heading}</h2>
+        <p className="instagram-intro">{expanded ? copy.expandedIntro : copy.intro}</p>
       </div>
-      <h2 id="instagram-title" className="panel-title instagram-title">{copy.heading}</h2>
-      <p className="instagram-intro">{copy.intro}</p>
       {stats && (
         <div className="instagram-results">
           <h3>{copy.metrics}</h3>
@@ -62,6 +71,11 @@ export const InstagramSection = () => {
                     <ArrowUpRight size={17} aria-hidden="true" />
                   </span>
                 </a>
+                {expanded && video.publishedAt && (
+                  <time className="instagram-published" dateTime={video.publishedAt}>
+                    {dateFormats[locale].format(new Date(video.publishedAt))}
+                  </time>
+                )}
               </li>
             ))}
           </ul>

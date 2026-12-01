@@ -5,7 +5,7 @@ export const Footer = () => {
   return (
     <footer className="portfolio-shell site-footer">
       <p>© {new Date().getFullYear()} {copy.name}</p>
-      <a href="#hero">{copy.backToTop}</a>
+      <a href="#page-top">{copy.backToTop}</a>
     </footer>
   );
 };

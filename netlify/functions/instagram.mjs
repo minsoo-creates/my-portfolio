@@ -43,13 +43,15 @@ async function recentVideos(graphBase, userId, headers) {
       if (!permalink) continue;
 
       const cdnHost = /(^|\.)(cdninstagram\.com|fbcdn\.net)$/;
+      const publishedAt = Date.parse(item.timestamp);
       videos.push({
         id: item.id,
+        ...(Number.isFinite(publishedAt) ? { publishedAt: new Date(publishedAt).toISOString() } : {}),
         permalink,
         thumbnail: mediaLink(item.thumbnail_url, cdnHost),
         url: mediaLink(item.media_url, cdnHost),
       });
-      if (videos.length === 2) break;
+      if (videos.length === 6) break;
     }
     return videos;
   } catch {

@@ -61,3 +61,9 @@ successful responses for five minutes. The thumbnails link directly to the
 original posts on Instagram. If the media request fails, the card still displays
 the counts. The Vite development server uses the deployed public endpoint for
 local previews.
+
+## Recent purchases
+
+The optional Recent purchases card on `/now` shows reviewed items from a
+private Google Sheet. Setup and approval instructions are in
+[the purchase feed guide](integrations/purchases/README.md).
