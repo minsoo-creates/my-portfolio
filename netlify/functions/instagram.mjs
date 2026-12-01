@@ -23,6 +23,23 @@ function mediaLink(value, allowedHost) {
   return null;
 }
 
+async function videoWithViews(video, graphBase, headers) {
+  const url = new URL(`${video.id}/insights`, graphBase);
+  url.searchParams.set("metric", "views");
+
+  try {
+    const response = await fetch(url, { headers, signal: AbortSignal.timeout(2000) });
+    if (!response.ok) return video;
+
+    const { data } = await response.json();
+    const views = Array.isArray(data) ? data.find((metric) => metric?.name === "views")?.values?.[0]?.value : undefined;
+    return Number.isSafeInteger(views) && views >= 0 ? { ...video, views } : video;
+  } catch {
+    // The video preview is still available without Insights.
+    return video;
+  }
+}
+
 async function recentVideos(graphBase, userId, headers) {
   const url = new URL(`${userId}/media`, graphBase);
   url.searchParams.set("fields", "id,media_type,media_url,thumbnail_url,permalink,timestamp");
@@ -38,7 +55,7 @@ async function recentVideos(graphBase, userId, headers) {
     const videos = [];
     const newest = [...data].sort((a, b) => Date.parse(b?.timestamp) - Date.parse(a?.timestamp));
     for (const item of newest) {
-      if (item?.media_type !== "VIDEO" || typeof item.id !== "string") continue;
+      if (item?.media_type !== "VIDEO" || typeof item.id !== "string" || !/^\d+$/.test(item.id)) continue;
       const permalink = mediaLink(item.permalink, /(^|\.)instagram\.com$/);
       if (!permalink) continue;
 
@@ -53,7 +70,7 @@ async function recentVideos(graphBase, userId, headers) {
       });
       if (videos.length === 6) break;
     }
-    return videos;
+    return await Promise.all(videos.map((video) => videoWithViews(video, graphBase, headers)));
   } catch {
     return null;
   }

@@ -16,6 +16,20 @@ npm run dev
 Run `npm run lint` to check the source and `npm run build` to generate `dist/`.
 Use `npm run preview` to preview the production build.
 
+## YouTube Music playlist
+
+Enable [YouTube Data API v3](https://developers.google.com/youtube/data/getting-started)
+and add a YouTube Data API key as the secret `YOUTUBE_API_KEY` in the Netlify
+Functions environment. Redeploy the site to apply the key. The Now page reads
+the four most recently added tracks from the shared playlist. Netlify caches the
+feed for 10 minutes. If the feed is unavailable, the card shows a saved preview.
+
+## Daily Reflection
+
+Add or edit a dated text file in [src/content/reflections](src/content/reflections/README.md).
+Write the title on the first line and the reflection below it. Push to `main`
+to publish changes to `/daily-reflection`.
+
 ## Contact form
 
 The form uses EmailJS. Set these variables in a local `.env` file or in the
@@ -55,8 +69,14 @@ if your Netlify plan allows choosing scopes.
 - `INSTAGRAM_ACCESS_TOKEN`: the system-user access token for Unified Login, or
   the long-lived Instagram User access token for an Instagram Login setup.
 
+For per-video views on Now, enable `instagram_manage_insights` in the Unified
+Login configuration (`instagram_business_manage_insights` for Instagram Login).
+Authorize the account again with the updated permission, then replace the
+token in Netlify and redeploy. If Insights is unavailable, the videos still
+appear without a view count.
+
 The token belongs in Netlify environment variables. The function returns the
-public counts and up to two recent videos with public Instagram links. It caches
+public counts and up to six recent videos with public Instagram links. Home shows two. It caches
 successful responses for five minutes. The thumbnails link directly to the
 original posts on Instagram. If the media request fails, the card still displays
 the counts. The Vite development server uses the deployed public endpoint for

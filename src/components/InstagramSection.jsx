@@ -71,10 +71,17 @@ export const InstagramSection = () => {
                     <ArrowUpRight size={17} aria-hidden="true" />
                   </span>
                 </a>
-                {expanded && video.publishedAt && (
-                  <time className="instagram-published" dateTime={video.publishedAt}>
-                    {dateFormats[locale].format(new Date(video.publishedAt))}
-                  </time>
+                {expanded && (
+                  <div className="instagram-video-meta">
+                    {Number.isSafeInteger(video.views) && video.views >= 0 && (
+                      <span className="instagram-views">{copy.views.replace("{count}", format.format(video.views))}</span>
+                    )}
+                    {video.publishedAt && (
+                      <time dateTime={video.publishedAt}>
+                        {dateFormats[locale].format(new Date(video.publishedAt))}
+                      </time>
+                    )}
+                  </div>
                 )}
               </li>
             ))}

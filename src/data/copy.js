@@ -15,12 +15,12 @@ export const copyByLocale = {
       home: "Home",
       now: "Now",
       coursework: "Coursework",
+      reflection: "Daily Reflection",
       sections: "On this page",
       education: "Education",
       experience: "Experience",
       projects: "Projects",
       skills: "Skills",
-      instagram: "Instagram",
       contact: "Contact",
       dark: "Switch to dark mode",
       light: "Switch to light mode",
@@ -40,6 +40,11 @@ export const copyByLocale = {
       statuses: { inProgress: "In progress", ap: "AP credit" },
       learned: "What I learned",
       official: "UMD course information",
+    },
+    reflection: {
+      heading: "Daily Reflection",
+      intro: "A daily record of what I noticed, learned, and want to carry into tomorrow.",
+      empty: "No reflections posted yet.",
     },
     hero: {
       location: "College Park, Maryland",
@@ -75,6 +80,7 @@ export const copyByLocale = {
       followerUnit: "",
       postUnit: "",
       videos: "Recent videos",
+      views: "{count} views",
       original: "Watch on Instagram",
     },
     contact: {
@@ -98,7 +104,12 @@ export const copyByLocale = {
     now: {
       heading: "What I’m up to",
       intro: "What I’m studying, building, and sharing from College Park, Maryland.",
-      music: { heading: "What am I listening to?", playlist: "Open playlist" },
+      music: {
+        heading: "What am I listening to?",
+        recentTracks: "Recently added",
+        previewTracks: "Playlist preview",
+        playlist: "Open in YouTube Music",
+      },
       purchases: "Recent purchases",
       school: {
         heading: "Studying computer science",
@@ -134,12 +145,12 @@ export const copyByLocale = {
       home: "홈",
       now: "요즘",
       coursework: "수강 과목",
+      reflection: "하루 회고",
       sections: "홈 섹션 바로가기",
       education: "학력",
       experience: "경력",
       projects: "프로젝트",
       skills: "기술 스택",
-      instagram: "인스타그램",
       contact: "연락처",
       dark: "다크 모드로 전환",
       light: "라이트 모드로 전환",
@@ -159,6 +170,11 @@ export const copyByLocale = {
       statuses: { inProgress: "수강 중", ap: "AP 학점 인정" },
       learned: "배운 내용",
       official: "UMD 과목 안내",
+    },
+    reflection: {
+      heading: "하루 회고",
+      intro: "하루를 돌아보며 기억하고 싶은 일과 배운 점을 기록합니다.",
+      empty: "아직 올린 회고가 없어요.",
     },
     hero: {
       location: "미국 메릴랜드주 칼리지파크",
@@ -194,6 +210,7 @@ export const copyByLocale = {
       followerUnit: "명",
       postUnit: "개",
       videos: "최근 영상",
+      views: "조회수 {count}회",
       original: "인스타그램에서 보기",
     },
     contact: {
@@ -217,7 +234,12 @@ export const copyByLocale = {
     now: {
       heading: "요즘 하는 일",
       intro: "메릴랜드주 칼리지파크에서 공부하고, 개발하고, 기록하는 것들을 모았습니다.",
-      music: { heading: "요즘 듣는 음악", playlist: "재생목록 열기" },
+      music: {
+        heading: "요즘 듣는 음악",
+        recentTracks: "최근 추가한 곡",
+        previewTracks: "재생목록 미리보기",
+        playlist: "YouTube Music에서 열기",
+      },
       purchases: "최근에 산 것",
       school: {
         heading: "컴퓨터과학을 공부합니다",

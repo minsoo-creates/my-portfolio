@@ -372,6 +372,17 @@
 .purchase-list li + li { border-top: 1px solid var(--color-border); }
 .purchase-list span { overflow-wrap: anywhere; }
 .purchase-list time { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.music-panel { display: grid; min-width: 0; }
+.music-header { display: flex; align-items: center; gap: 0.9rem; }
+.music-track-label { color: var(--muted); font-size: 0.8rem; font-weight: 650; }
+.music-tracks { min-width: 0; }
+.music-tracks li + li { border-top: 1px solid var(--color-border); }
+.music-tracks a { display: grid; gap: 0.15rem; padding-block: 0.55rem; overflow-wrap: anywhere; }
+.music-tracks a:hover { color: var(--color-primary); }
+.music-tracks a span:first-child { font-size: 0.9rem; font-weight: 650; }
+.music-artist { color: var(--muted); font-size: 0.8rem; }
+.music-link { justify-self: start; color: var(--color-primary); font-size: 0.875rem; font-weight: 650; }
+.music-link:hover { text-decoration: underline; }
 .music-icon {
   background: var(--profile-icon);
   color: var(--profile-icon-fg);
@@ -534,7 +545,9 @@
 }
 .instagram-expanded .instagram-preview { aspect-ratio: 4 / 5; }
 .instagram-expanded .instagram-link { width: fit-content; margin: 0; }
-.instagram-published { display: block; margin-top: 0.4rem; color: var(--muted); font-size: 0.78rem; }
+.instagram-video-meta { display: grid; gap: 0.1rem; color: var(--muted); font-size: 0.78rem; }
+.instagram-video-meta:not(:empty) { margin-top: 0.4rem; }
+.instagram-views { color: var(--heading); font-weight: 650; }
 
 @media (max-width: 920px) {
   .instagram-expanded .instagram-video-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -655,6 +668,14 @@
 
 :lang(ko) .coursework-card p { word-break: keep-all; overflow-wrap: break-word; }
 
+.reflection-page { max-width: 760px; margin-inline: auto; }
+.reflection-list { display: grid; gap: 0.8rem; }
+.reflection-entry, .reflection-empty { padding: clamp(1rem, 3vw, 1.6rem); }
+.reflection-entry time, .reflection-empty { color: var(--muted); }
+.reflection-entry time { font-size: 0.875rem; }
+.reflection-text { display: grid; gap: 0.65rem; margin-top: 0.45rem; overflow-wrap: anywhere; }
+.reflection-text p { color: var(--muted); line-height: 1.65; white-space: pre-line; }
+
 .site-footer {
   display: flex;
   justify-content: space-between;
@@ -692,11 +713,15 @@
   .project-grid, .skill-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 540px) {
   :where([id]) { scroll-margin-top: 112px; }
   .header-inner { grid-template-columns: auto 1fr; row-gap: 0; padding-top: 0.4rem; }
   .header-controls { grid-column: 2; grid-row: 1; }
-  .site-nav { grid-column: 1 / -1; grid-row: 2; }
+  .site-nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+}
+
+@media (max-width: 380px) {
+  .site-nav a { padding-inline: 0.4rem; font-size: 0.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

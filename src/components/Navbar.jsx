@@ -18,6 +18,7 @@ export const Navbar = () => {
           <NavLink to="/" end>{nav.home}</NavLink>
           <NavLink to="/coursework" end>{nav.coursework}</NavLink>
           <NavLink to="/now" end>{nav.now}</NavLink>
+          <NavLink to="/daily-reflection" end>{nav.reflection}</NavLink>
         </nav>
         <div className="header-controls">
           <button type="button" className="icon-button language-toggle" lang={nextLocale}

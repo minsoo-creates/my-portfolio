@@ -7,7 +7,7 @@ import { ContactSection } from "../components/ContactSection";
 import { useLocale } from "../lib/locale";
 
 const educationGpa = "3.72 / 4.00";
-const sections = ["education", "experience", "projects", "skills", "instagram", "contact"];
+const sections = ["education", "experience", "projects", "skills", "contact"];
 
 export const Home = () => {
   const { copy } = useLocale();

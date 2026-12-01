@@ -39,6 +39,10 @@ export default defineConfig(({ mode }) => {
           target: "https://minsooku.netlify.app",
           changeOrigin: true,
         },
+        "/.netlify/functions/playlist": {
+          target: "https://minsooku.netlify.app",
+          changeOrigin: true,
+        },
       },
     },
   };
