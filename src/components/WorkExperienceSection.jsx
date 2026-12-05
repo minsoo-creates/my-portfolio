@@ -117,11 +117,13 @@ export const WorkExperienceSection = () => {
                   <span className="experience-label">
                     <span className="experience-role">{role}</span>
                     <span className="experience-company">{company}</span>
-                    <span className="experience-period">{period}</span>
                   </span>
                   <span aria-hidden="true" className="experience-chevron" />
                 </summary>
-                <p className="experience-description">{description}</p>
+                <div className="experience-description">
+                  <p className="experience-period">{period}</p>
+                  <p>{description}</p>
+                </div>
               </details>
             </li>
           );

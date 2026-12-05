@@ -1,22 +1,22 @@
-import { ArrowUpRight, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useMatch } from "react-router-dom";
 import { instagramHandle, instagramProfile } from "../data/instagram.mjs";
 import { useLocale } from "../lib/locale";
 
-const dateFormats = {
-  en: new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "America/New_York" }),
-  ko: new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeZone: "America/New_York" }),
+const numberFormats = { en: new Intl.NumberFormat("en-US"), ko: new Intl.NumberFormat("ko-KR") };
+const signedFormats = {
+  en: new Intl.NumberFormat("en-US", { signDisplay: "exceptZero" }),
+  ko: new Intl.NumberFormat("ko-KR", { signDisplay: "exceptZero" }),
 };
 
-const numberFormats = { en: new Intl.NumberFormat("en-US"), ko: new Intl.NumberFormat("ko-KR") };
-
 export const InstagramSection = () => {
-  const expanded = Boolean(useMatch("/now"));
   const { copy: { instagram: copy }, locale } = useLocale();
   const [stats, setStats] = useState(null);
   const format = numberFormats[locale];
-  const videos = Array.isArray(stats?.videos) ? stats.videos.slice(0, expanded ? 6 : 2) : [];
+  const weeklyChange = stats?.weeklyChange;
+  const hasFollowerChange = Number.isSafeInteger(weeklyChange?.followers);
+  const hasPostChange = Number.isSafeInteger(weeklyChange?.posts);
+  const formatChange = signedFormats[locale];
 
   useEffect(() => {
     const controller = new AbortController();
@@ -40,57 +40,43 @@ export const InstagramSection = () => {
   }, []);
 
   return (
-    <section id="instagram" className={expanded ? "panel instagram-panel instagram-expanded" : "panel instagram-panel instagram-compact"} aria-labelledby="instagram-title">
+    <section id="instagram" className="panel instagram-panel" aria-labelledby="instagram-title">
       <div className="instagram-identity">
         <div className="instagram-heading">
           <span className="instagram-icon"><Instagram size={22} aria-hidden="true" /></span>
-          <p className="instagram-handle">@{instagramHandle}</p>
+          <a className="instagram-handle" href={instagramProfile} target="_blank" rel="noreferrer">@{instagramHandle}</a>
         </div>
         <h2 id="instagram-title" className="panel-title instagram-title">{copy.heading}</h2>
         <p className="instagram-intro">{copy.intro}</p>
       </div>
       {stats && (
         <div className="instagram-results">
-          <h3>{copy.metrics}</h3>
+          <h3 className="sr-only">{copy.metrics}</h3>
           <dl className="instagram-stats">
             <div><dt>{copy.followers}</dt><dd>{format.format(stats.followers)}{copy.followerUnit}</dd></div>
             <div><dt>{copy.posts}</dt><dd>{format.format(stats.posts)}{copy.postUnit}</dd></div>
           </dl>
         </div>
       )}
-      {videos.length > 0 && (
-        <div className="instagram-videos">
-          <h3>{copy.videos}</h3>
-          <ul className="instagram-video-list">
-            {videos.map((video, index) => (
-              <li key={video.id}>
-                <a className="instagram-preview" href={video.permalink}
-                  aria-label={`${copy.original} (${index + 1})`}>
-                  {video.thumbnail && <img src={video.thumbnail} alt="" loading="lazy" />}
-                  <span className="instagram-video-icon">
-                    <ArrowUpRight size={17} aria-hidden="true" />
-                  </span>
-                </a>
-                {expanded && (
-                  <div className="instagram-video-meta">
-                    {Number.isSafeInteger(video.views) && video.views >= 0 && (
-                      <span className="instagram-views">{copy.views.replace("{count}", format.format(video.views))}</span>
-                    )}
-                    {video.publishedAt && (
-                      <time dateTime={video.publishedAt}>
-                        {dateFormats[locale].format(new Date(video.publishedAt))}
-                      </time>
-                    )}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+      {stats && (
+        <div className="instagram-weekly">
+          <h3>{copy.weekly}</h3>
+          {hasFollowerChange || hasPostChange ? (
+            <dl className="instagram-stats">
+              <div>
+                <dt>{copy.followers}</dt>
+                <dd>{hasFollowerChange ? `${formatChange.format(weeklyChange.followers)}${copy.followerUnit}` : copy.pending}</dd>
+              </div>
+              <div>
+                <dt>{copy.posts}</dt>
+                <dd>{hasPostChange ? `${formatChange.format(weeklyChange.posts)}${copy.postUnit}` : copy.pending}</dd>
+              </div>
+            </dl>
+          ) : (
+            <p>{copy.collecting}</p>
+          )}
         </div>
       )}
-      <a className="site-button site-button-outline instagram-link" href={instagramProfile} target="_blank" rel="noreferrer">
-        {copy.profile}
-      </a>
     </section>
   );
 };

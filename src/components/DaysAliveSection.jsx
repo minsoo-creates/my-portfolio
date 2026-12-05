@@ -10,7 +10,7 @@ export const DaysAliveSection = () => {
   ).join(locale === "ko" ? " " : ", ");
 
   return (
-    <section className="panel days-alive-panel" aria-labelledby="days-alive-title">
+    <section id="days-alive" className="panel days-alive-panel" aria-labelledby="days-alive-title">
       <div className="panel-heading">
         <h2 id="days-alive-title" className="panel-title">{copy.daysAlive}</h2>
         <Cake className="widget-icon" aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { BookOpen, Clock, House, NotebookPen } from "lucide-react";
+import { BookOpen, House, NotebookPen } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { ScreenMode } from "./ScreenMode";
 import { useLocale } from "../lib/locale";
@@ -18,7 +18,6 @@ export const Navbar = () => {
         <nav className="site-nav" aria-label={nav.label}>
           <NavLink to="/" end><House aria-hidden="true" />{nav.home}</NavLink>
           <NavLink to="/coursework" end><BookOpen aria-hidden="true" />{nav.coursework}</NavLink>
-          <NavLink to="/now" end><Clock aria-hidden="true" />{nav.now}</NavLink>
           <NavLink to="/daily-reflection" end><NotebookPen aria-hidden="true" />{nav.reflection}</NavLink>
         </nav>
         <div className="header-controls">

@@ -87,76 +87,23 @@ export const ContactSection = () => {
           <h2 className="panel-title">{copy.heading}</h2>
           <MessageSquare className="widget-icon" aria-hidden="true" />
         </div>
-        <p className="text-muted-foreground mb-8">
-          {copy.intro}
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {/* Left Column: Contact Info */}
-          <div className="space-y-8">
-            <h3 className="text-lg font-semibold mb-4">{copy.information}</h3>
-
-            <div className="space-y-6 justify-center">
-              <div className="flex items-center space-x-4">
-                <Mail className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
-                <div className="text-left">
-                  <h4 className="font-medium">{copy.email}</h4>
-                  <a
-                    href="mailto:ku.minsoo0314@gmail.com"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    ku.minsoo0314@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-4">
-                <MapPin className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
-                <div className="text-left">
-                  <h4 className="font-medium">{copy.location}</h4>
-                  <span className="text-muted-foreground">
-                    {copy.address}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-8">
-              <h4 className="font-medium mb-4">{copy.social}</h4>
-              <div className="flex gap-4">
-                <a
-                  href="https://linkedin.com/in/minsooku"
-                  aria-label={social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Linkedin />
-                </a>
-                <a
-                  href="https://github.com/minsoo-creates"
-                  aria-label={social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Github />
-                </a>
-                <a
-                  href={instagramProfile}
-                  aria-label={social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Instagram />
-                </a>
-              </div>
-            </div>
+        <p className="quiet">{copy.intro}</p>
+        <div className="contact-links">
+          <a href="mailto:ku.minsoo0314@gmail.com">
+            <Mail size={16} aria-hidden="true" /> ku.minsoo0314@gmail.com
+          </a>
+          <p><MapPin size={16} aria-hidden="true" /> {copy.address}</p>
+          <div className="contact-socials">
+            <a href="https://linkedin.com/in/minsooku" aria-label={social.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /></a>
+            <a href="https://github.com/minsoo-creates" aria-label={social.github} target="_blank" rel="noreferrer"><Github size={17} /></a>
+            <a href={instagramProfile} aria-label={social.instagram} target="_blank" rel="noreferrer"><Instagram size={17} /></a>
           </div>
-
-          {/* Right Column: Form */}
-          <div className="rounded-xl border bg-secondary/30 p-4 md:p-6 flex items-center justify-center">
+        </div>
+        <details className="contact-form-details">
+          <summary className="widget-summary">{copy.form}</summary>
+          <div className="contact-form-body">
             {!isSent ? (
-              <form className="space-y-6 w-full" onSubmit={handleSubmit}>
-                <h3 className="text-2xl font-semibold mb-6">{copy.form}</h3>
+              <form className="space-y-4 w-full" onSubmit={handleSubmit}>
 
                 <div>
                   <label
@@ -228,13 +175,13 @@ export const ContactSection = () => {
               </form>
             ) : (
               <div className="text-center">
-                <h3 className="text-2xl font-semibold mb-4 text-primary">
+                <h3 className="text-xl font-medium mb-4 text-primary">
                   {copy.sent}
                 </h3>
               </div>
             )}
           </div>
-        </div>
+        </details>
       </div>
 
       <ToastContainer

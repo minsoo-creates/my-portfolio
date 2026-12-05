@@ -65,13 +65,7 @@ export const ProjectsSection = () => {
                 <img src={image} alt="" loading="lazy" />
               </div>
               <div className="project-body">
-                <div className="project-summary">
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-                <ul className="project-tags" aria-label={copy.technologies}>
-                  {tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
+                <h3>{title}</h3>
                 {(demoUrl || videoUrl || githubUrl || notePath) && (
                   <div className="project-links">
                     {demoUrl && <a href={demoUrl} target="_blank" rel="noreferrer" aria-label={`${title} — ${copy.play}`}>{copy.play}</a>}
@@ -80,6 +74,13 @@ export const ProjectsSection = () => {
                     {githubUrl && <a href={githubUrl} target="_blank" rel="noreferrer" aria-label={`${title} — ${copy.source}`}>{copy.source}</a>}
                   </div>
                 )}
+                <details className="project-details">
+                  <summary className="widget-summary" aria-label={`${title} — ${copy.details}`}>{copy.details}</summary>
+                  <p>{description}</p>
+                  <ul className="project-tags" aria-label={copy.technologies}>
+                    {tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                </details>
               </div>
             </article>
           );
