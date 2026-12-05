@@ -6,7 +6,8 @@ const graphBases = new Map([
   ["instagram", "https://graph.instagram.com/v25.0/"],
   ["unified", "https://graph.facebook.com/v27.0/"],
 ]);
-const weekInMilliseconds = 7 * 24 * 60 * 60 * 1000;
+const dayInMilliseconds = 24 * 60 * 60 * 1000;
+const weekInMilliseconds = 7 * dayInMilliseconds;
 
 function hasCounts(counts) {
   return Number.isSafeInteger(counts?.followers) && counts.followers >= 0 &&
@@ -48,10 +49,13 @@ export async function fetchInstagramCounts() {
   return counts;
 }
 
-export async function fetchInstagramFollowerChange(date = new Date()) {
+function utcDayStart(date) {
+  return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+}
+
+async function fetchFollowerChangeForRange(start, end) {
   const { url, headers } = instagramAccount();
   url.pathname += "/insights";
-  const end = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
   const metricName = "follows_and_unfollows";
 
   url.search = new URLSearchParams({
@@ -59,7 +63,7 @@ export async function fetchInstagramFollowerChange(date = new Date()) {
     period: "day",
     metric_type: "total_value",
     breakdown: "follow_type",
-    since: String((end - weekInMilliseconds) / 1000),
+    since: String(start / 1000),
     until: String(end / 1000 - 1),
   });
 
@@ -71,7 +75,8 @@ export async function fetchInstagramFollowerChange(date = new Date()) {
   const breakdown = Array.isArray(total?.breakdowns) && total.breakdowns.find(
     (entry) => Array.isArray(entry?.dimension_keys) && entry.dimension_keys.length === 1 && entry.dimension_keys[0] === "follow_type",
   );
-  if (!Array.isArray(breakdown?.results) || !breakdown.results.length) return null;
+  if (!Array.isArray(breakdown?.results)) return null;
+  if (breakdown.results.length === 0) return total.value === 0 ? 0 : null;
 
   let follows = null;
   let unfollows = null;
@@ -88,6 +93,20 @@ export async function fetchInstagramFollowerChange(date = new Date()) {
   // An omitted category is only safe to treat as zero if Meta confirms the total.
   const reportedCount = follows ?? unfollows;
   return reportedCount !== null && total.value === reportedCount ? (follows ?? 0) - (unfollows ?? 0) : null;
+}
+
+export function fetchInstagramFollowerChange(date = new Date()) {
+  const end = utcDayStart(date);
+  return fetchFollowerChangeForRange(end - weekInMilliseconds, end);
+}
+
+export function fetchInstagramDailyFollowerChanges(date = new Date()) {
+  const start = utcDayStart(date) - weekInMilliseconds;
+  return Promise.all(Array.from({ length: 7 }, async (_, index) => {
+    const day = start + index * dayInMilliseconds;
+    const change = await fetchFollowerChangeForRange(day, day + dayInMilliseconds).catch(() => null);
+    return { date: new Date(day).toISOString().slice(0, 10), change };
+  }));
 }
 
 export async function saveInstagramSnapshot(counts, date = new Date()) {

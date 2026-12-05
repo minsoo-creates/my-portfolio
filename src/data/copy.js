@@ -77,7 +77,10 @@ export const copyByLocale = {
       postUnit: "",
       weekly: "7-day change",
       collecting: "Waiting for 7 days of history.",
-      pending: "Collecting data",
+      pending: "Pending",
+      daily: "Daily follower change",
+      dailyUnavailable: "Data pending",
+      dailyFeedUnavailable: "Daily data is currently unavailable.",
     },
     contact: {
       heading: "Get in touch",
@@ -204,6 +207,9 @@ export const copyByLocale = {
       weekly: "최근 7일 증감",
       collecting: "7일 전과 비교할 기록을 모으고 있어요.",
       pending: "집계 중",
+      daily: "일별 팔로워 순증감",
+      dailyUnavailable: "집계 중",
+      dailyFeedUnavailable: "지금은 일별 데이터를 불러올 수 없어요.",
     },
     contact: {
       heading: "연락처",

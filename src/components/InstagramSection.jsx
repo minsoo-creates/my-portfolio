@@ -2,6 +2,7 @@ import { Instagram } from "lucide-react";
 import { useEffect, useState } from "react";
 import { instagramHandle, instagramProfile } from "../data/instagram.mjs";
 import { useLocale } from "../lib/locale";
+import { InstagramFollowerChart } from "./InstagramFollowerChart";
 
 const numberFormats = { en: new Intl.NumberFormat("en-US"), ko: new Intl.NumberFormat("ko-KR") };
 const signedFormats = {
@@ -23,7 +24,7 @@ export const InstagramSection = () => {
 
     async function loadStats() {
       try {
-        const response = await fetch("/.netlify/functions/instagram", { signal: controller.signal });
+        const response = await fetch("/.netlify/functions/instagram?view=weekly", { signal: controller.signal });
         if (!response.ok) return;
 
         const data = await response.json();
@@ -77,6 +78,7 @@ export const InstagramSection = () => {
           )}
         </div>
       )}
+      {stats && <InstagramFollowerChart />}
     </section>
   );
 };

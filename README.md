@@ -79,6 +79,10 @@ UTC in Netlify Blobs. The snapshots provide the weekly post count change and als
 provide the follower change when Insights is unavailable. The Vite development
 server uses the deployed public endpoint for local previews.
 
+The daily follower chart requests the same Insights metric separately for the
+previous seven complete UTC dates. It refreshes while the page is visible and
+keeps unreported days blank until Meta provides their data.
+
 ## Recent purchases
 
 The purchase feed can read reviewed items from a private Google Sheet and
