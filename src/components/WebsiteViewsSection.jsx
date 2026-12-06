@@ -65,7 +65,7 @@ export function WebsiteViewsSection({ data }) {
   const { locale, copy: { websiteViews: copy } } = useLocale();
   const number = new Intl.NumberFormat(locale);
   const dates = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", timeZone: "UTC" });
-  const total = data?.days.reduce((sum, { views }) => sum + (views ?? 0), 0);
+  const yesterday = data ? data.days.at(-1)?.views ?? 0 : undefined;
 
   return (
     <section className="panel website-views-panel" aria-labelledby="website-views-title">
@@ -74,7 +74,7 @@ export function WebsiteViewsSection({ data }) {
         <ChartNoAxesCombined className="widget-icon" aria-hidden="true" />
       </div>
       <div className="website-views-total">
-        <strong>{total === undefined ? "—" : number.format(total)}</strong>
+        <strong>{yesterday === undefined ? "—" : number.format(yesterday)}</strong>
         <span className="quiet">{data?.preview ? copy.preview : copy.period}</span>
       </div>
       {data

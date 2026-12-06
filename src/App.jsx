@@ -10,6 +10,8 @@ import { DailyReflection } from "./pages/DailyReflection";
 import { GhostDieDieNote } from "./pages/GhostDieDieNote";
 import { Home } from "./pages/Home";
 
+const websiteViewsEndpoint = "/.netlify/functions/website-views";
+
 function PortfolioLayout() {
   const { pathname, hash } = useLocation();
   const trackedPath = useRef();
@@ -29,23 +31,43 @@ function PortfolioLayout() {
   const shouldTrackView = pathname === "/" || Boolean(page);
 
   useEffect(() => {
-    if (!shouldTrackView || trackedPath.current?.pathname === pathname) return;
+    if (!shouldTrackView || trackedPath.current === pathname) return;
 
-    const visit = { pathname };
-    trackedPath.current = visit;
-    const isHome = pathname === "/";
-    const endpoint = "/.netlify/functions/website-views" + (isHome ? "?summary=1" : "");
-
-    fetch(endpoint, { method: "POST", keepalive: true })
-      .then(async (response) => {
-        if (!isHome) return;
-        const data = response.ok ? await response.json() : null;
-        if (trackedPath.current === visit) setWebsiteViews(data);
-      })
-      .catch(() => {
-        if (isHome && trackedPath.current === visit) setWebsiteViews(null);
-      });
+    trackedPath.current = pathname;
+    fetch(websiteViewsEndpoint, { method: "POST", keepalive: true }).catch(() => {});
   }, [pathname, shouldTrackView]);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const controller = new AbortController();
+    let timer;
+
+    async function loadViews() {
+      let delay = 60_000;
+      try {
+        const response = await fetch(websiteViewsEndpoint, { signal: controller.signal });
+        if (!response.ok) throw new Error("Website views unavailable");
+        const data = await response.json();
+        if (controller.signal.aborted) return;
+        setWebsiteViews(data);
+        const remaining = Date.parse(data.nextUpdateAt) - Date.now();
+        if (Number.isFinite(remaining)) {
+          delay = Math.max(1_000, remaining + 1_000);
+        }
+      } catch {
+        if (controller.signal.aborted) return;
+        setWebsiteViews((previous) => previous ?? null);
+      }
+      timer = window.setTimeout(loadViews, delay);
+    }
+
+    loadViews();
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     localStorage.setItem("portfolio-language", locale);

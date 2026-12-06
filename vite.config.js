@@ -4,24 +4,25 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import purchases from "./netlify/functions/purchases.mjs";
-import { weekEndingOn } from "./netlify/functions/website-views.mjs";
+import { reportingWindow } from "./netlify/functions/website-views.mjs";
 
 function websiteViewsPreview() {
   return {
     name: "website-views-preview",
     configureServer(server) {
       server.middlewares.use("/.netlify/functions/website-views", (request, response, next) => {
-        if (request.method !== "POST") return next();
+        if (request.method !== "GET" && request.method !== "POST") return next();
         const url = new URL(request.url, "http://localhost");
-        if (!url.searchParams.has("summary")) {
+        if (request.method === "POST" && !url.searchParams.has("summary")) {
           response.writeHead(204).end();
           return;
         }
 
         const counts = [18, 28, 23, 37, 31, 54, 42];
-        const days = weekEndingOn().map((date, index) => ({ date, views: counts[index] }));
+        const { completedDates, nextUpdateAt } = reportingWindow();
+        const days = completedDates.map((date, index) => ({ date, views: counts[index] }));
         response.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
-        response.end(JSON.stringify({ days, preview: true }));
+        response.end(JSON.stringify({ days, nextUpdateAt, preview: true }));
       });
     },
   };

@@ -1,17 +1,22 @@
 import { getStore } from "@netlify/blobs";
+import { fromZonedTime } from "date-fns-tz";
 
 const headers = { "Cache-Control": "no-store" };
 const dayLength = 86_400_000;
 const reportingTimeZone = "America/New_York";
 
-export function weekEndingOn(date = new Date()) {
+export function reportingWindow(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: reportingTimeZone, year: "numeric", month: "numeric", day: "numeric",
   }).formatToParts(date);
   const { year, month, day } = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
-  const end = Date.UTC(year, month - 1, day);
-  return Array.from({ length: 7 }, (_, index) =>
-    new Date(end - (6 - index) * dayLength).toISOString().slice(0, 10));
+  const startOfDay = Date.UTC(year, month - 1, day);
+  const dayKey = (offset) => new Date(startOfDay + offset * dayLength).toISOString().slice(0, 10);
+  return {
+    today: dayKey(0),
+    completedDates: Array.from({ length: 7 }, (_, index) => dayKey(index - 7)),
+    nextUpdateAt: fromZonedTime(dayKey(1) + "T00:00:00", reportingTimeZone).toISOString(),
+  };
 }
 
 async function recordView(store, day) {
@@ -25,28 +30,30 @@ async function recordView(store, day) {
 }
 
 export default async function websiteViews(request) {
-  if (request.method !== "POST") return new Response(null, { status: 405, headers: { ...headers, Allow: "POST" } });
+  const isTracking = request.method === "POST";
+  if (!isTracking && request.method !== "GET") {
+    return new Response(null, { status: 405, headers: { ...headers, Allow: "GET, POST" } });
+  }
 
   const url = new URL(request.url);
   const origin = request.headers.get("origin");
-  if (origin !== url.origin) return new Response(null, { status: 403, headers });
+  if (isTracking && origin !== url.origin) return new Response(null, { status: 403, headers });
 
   try {
     const store = getStore({ name: "website-views", consistency: "strong" });
-    const dates = weekEndingOn();
-    const today = dates.at(-1);
-    const count = await recordView(store, today);
+    const { today, completedDates, nextUpdateAt } = reportingWindow();
+    if (isTracking) {
+      await recordView(store, today);
+      if (!url.searchParams.has("summary")) return new Response(null, { status: 204, headers });
+    }
 
-    if (!url.searchParams.has("summary")) return new Response(null, { status: 204, headers });
-
-    const counts = await Promise.all(dates.map((date) =>
-      date === today ? count : store.get(date, { type: "json" })));
+    const counts = await Promise.all(completedDates.map((date) => store.get(date, { type: "json" })));
     const firstRecord = counts.findIndex((value) => value !== null);
-    const days = dates.map((date, index) => ({
+    const days = completedDates.map((date, index) => ({
       date,
-      views: index < firstRecord ? null : counts[index] ?? 0,
+      views: firstRecord === -1 || index < firstRecord ? null : counts[index] ?? 0,
     }));
-    return Response.json({ days }, { headers });
+    return Response.json({ days, nextUpdateAt }, { headers });
   } catch (error) {
     console.error("Website views unavailable", error);
     return new Response(null, { status: 503, headers });
