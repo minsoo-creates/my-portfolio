@@ -5,6 +5,7 @@ const dayFormats = {
   en: new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" }),
   ko: new Intl.DateTimeFormat("ko-KR", { weekday: "narrow", timeZone: "UTC" }),
 };
+const compactDayFormat = new Intl.DateTimeFormat("en-US", { weekday: "narrow", timeZone: "UTC" });
 const dateFormats = {
   en: new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", weekday: "long", timeZone: "UTC" }),
   ko: new Intl.DateTimeFormat("ko-KR", { month: "short", day: "numeric", weekday: "long", timeZone: "UTC" }),
@@ -87,7 +88,14 @@ export const InstagramFollowerChart = () => {
                   />
                 )}
               </div>
-              <time dateTime={date} aria-hidden="true">{dayFormats[locale].format(new Date(date))}</time>
+              <time dateTime={date} aria-hidden="true">
+                {locale === "en" ? (
+                  <>
+                    <span className="instagram-day-label">{dayFormats.en.format(new Date(date))}</span>
+                    <span className="instagram-day-label-compact">{compactDayFormat.format(new Date(date))}</span>
+                  </>
+                ) : dayFormats.ko.format(new Date(date))}
+              </time>
             </li>
           );
         })}

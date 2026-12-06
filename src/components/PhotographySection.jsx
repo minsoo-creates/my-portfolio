@@ -74,8 +74,10 @@ export const PhotographySection = () => {
             loading="lazy"
           />
         ))}
-        <span className="photography-tile-icon" aria-hidden="true"><Camera size={17} /></span>
-        <span className="panel-title photography-title">{copy.title}</span>
+        <span className="panel-heading photography-heading">
+          <span className="panel-title photography-title">{copy.title}</span>
+          <Camera className="widget-icon" aria-hidden="true" />
+        </span>
       </button>
       {open && (
         <DetailDialog title={copy.title} closeLabel={copy.close} onClose={() => setOpen(false)}>

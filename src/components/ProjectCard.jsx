@@ -58,12 +58,13 @@ export const ProjectCard = ({ projectId }) => {
   const project = projects.find(({ id }) => id === projectId);
   const { id, image, award, tags, demoUrl, videoUrl, githubUrl, notePath } = project;
   const { title, description } = locale === "ko" ? project.ko : project;
+  const hasCover = id === "ghostdiedie";
 
   return (
     <>
       <button
         type="button"
-        className="panel project-tile"
+        className={hasCover ? "panel project-tile project-tile-cover" : "panel project-tile"}
         id={`project-${id}`}
         aria-haspopup="dialog"
         onClick={(event) => {
@@ -71,12 +72,28 @@ export const ProjectCard = ({ projectId }) => {
           setOpen(true);
         }}
       >
-        <span className="panel-heading">
-          <span className="panel-title" id={id === "ghostdiedie" ? "projects" : undefined}>{title}</span>
-          <Maximize2 className="widget-icon" aria-hidden="true" />
-        </span>
-        {award && <span className="project-award">{award}</span>}
-        <img className="project-art" src={image} alt="" loading="lazy" />
+        {hasCover ? (
+          <>
+            <span className="panel-heading">
+              <span id="projects" className="panel-title">{title}</span>
+            </span>
+            {award && <span className="project-award">{award}</span>}
+            <span className="project-cover-art" style={{ "--project-image": `url("${image}")` }} aria-hidden="true">
+              <img className="project-cover-logo" src={image} alt="" loading="lazy" />
+            </span>
+          </>
+        ) : (
+          <>
+            <span className="project-tile-caption">
+              <span className="panel-heading">
+                <span className="panel-title">{title}</span>
+                <Maximize2 className="widget-icon" aria-hidden="true" />
+              </span>
+              {award && <span className="project-award">{award}</span>}
+            </span>
+            <img className="project-art" src={image} alt="" loading="lazy" />
+          </>
+        )}
       </button>
       {open && (
         <DetailDialog

@@ -46,7 +46,7 @@ export const MusicSection = () => {
         <Headphones className="widget-icon" aria-hidden="true" />
       </div>
       {tracks.length > 0 && (
-        <div>
+        <div className="music-content">
           <h3 id="music-tracks" className="music-track-label">{listLabel}</h3>
           <ol className="music-tracks" aria-labelledby="music-tracks">
             {tracks.map(({ id, title, artist, artwork }) => (

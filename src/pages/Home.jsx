@@ -7,10 +7,11 @@ import { InstagramSection } from "../components/InstagramSection";
 import { MusicSection } from "../components/MusicSection";
 import { PhotographySection } from "../components/PhotographySection";
 import { ProjectCard } from "../components/ProjectCard";
+import { TokenActivitySection } from "../components/TokenActivitySection";
 import { WorkExperienceSection } from "../components/WorkExperienceSection";
 import { useLocale } from "../lib/locale";
 
-const educationGpa = "3.72 / 4.00";
+const educationGpa = "3.72/4.00";
 
 export const Home = () => {
   const { copy } = useLocale();
@@ -33,12 +34,11 @@ export const Home = () => {
         <div id="education-summary" className="education-summary">
           <div>
             <p className="education-school">{copy.education.school}</p>
+            <p className="quiet education-attendance">{copy.education.attendance}</p>
             <p className="quiet">{copy.education.degree}</p>
           </div>
           <div className="education-results">
             <p className="education-gpa"><span className="quiet">{copy.education.gpa}</span> <strong>{educationGpa}</strong></p>
-            <p className="quiet">{copy.education.attendance}</p>
-            <p className="quiet education-leave">{copy.education.militaryLeave}</p>
           </div>
         </div>
       </Link>
@@ -49,6 +49,7 @@ export const Home = () => {
       <SkillsSection />
       <ContactSection />
       <MusicSection />
+      <TokenActivitySection />
     </div>
   );
 };

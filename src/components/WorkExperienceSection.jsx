@@ -8,7 +8,7 @@ const experiences = [
     id: "terrapin-tech",
     role: "General Support Technician",
     company: "Terrapin Tech, University of Maryland Division of IT",
-    shortCompany: "Terrapin Tech, UMD",
+    shortCompany: "Terrapin Tech",
     period: "Aug 2026 – Present",
     description:
       "Troubleshoot students’ dependencies, interpreter settings, and command-line errors. Document setup steps and fixes for recurring issues.",
@@ -41,7 +41,7 @@ const experiences = [
   {
     id: "unifil",
     role: "Interpreter & Operations Sergeant, Republic of Korea Army",
-    shortRole: "Interpreter & Ops Sergeant, ROK Army",
+    shortRole: "Interp & Ops Sergeant, ROK ARMY",
     company: "United Nations Interim Force in Lebanon (UNIFIL)",
     shortCompany: "UNIFIL",
     period: "Sep 2024 – May 2025",
@@ -49,6 +49,7 @@ const experiences = [
       "Interpreted for the battalion commander and translated operational documents for multinational partners. Earned the UN Medal and a commendation from the Korean Ambassador to Lebanon.",
     ko: {
       role: "대한민국 육군 동명부대 작전과 · 한영 통역",
+      shortRole: "통역 · 작전",
       company: "유엔 레바논 임시군 (UNIFIL)",
       shortCompany: "유엔 레바논 임시군",
       period: "2024.09 – 2025.05",

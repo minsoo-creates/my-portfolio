@@ -1,4 +1,4 @@
-import { Github, Linkedin, MapPin, UserRound } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { useLocale } from "../lib/locale";
 
 export const HeroSection = () => {
@@ -10,13 +10,9 @@ export const HeroSection = () => {
           <img src="/images/minsoo-ku-portrait.webp" alt="" width="768" height="1024" fetchPriority="high" />
         </div>
         <div className="hero-copy">
-          <div className="panel-heading">
-            <h1 id="hero-title">{copy.name}</h1>
-            <UserRound className="widget-icon" aria-hidden="true" />
-          </div>
+          <h1 id="hero-title" className="hero-name">{copy.name}</h1>
           <p className="hero-role">{copy.hero.role}</p>
-          <p className="hero-location"><MapPin size={14} aria-hidden="true" />{copy.hero.location}</p>
-          <p className="hero-intro">{copy.hero.intro}</p>
+          <p className="hero-intro">{copy.hero.intro} {copy.hero.detail}</p>
         </div>
       </div>
       <div className="hero-actions">

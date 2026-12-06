@@ -2,6 +2,14 @@ export const copyByLocale = {
   en: {
     name: "Minsoo Ku",
     daysAlive: "Days alive",
+    tokenActivity: {
+      heading: "ChatGPT token activity",
+      period: "tokens in the last 20 weeks",
+      chart: "Daily token usage over the last 20 weeks. Stronger colors indicate higher usage.",
+      tokens: "{count} tokens",
+      noRecord: "No usage reported",
+      updated: "Updated {date}",
+    },
     pageTitle: "Minsoo Ku | Software Engineering Portfolio",
     pageDescription: "Minsoo Ku studies computer science at the University of Maryland and builds backend services, real-time systems, and full-stack applications.",
     skip: "Skip to content",
@@ -22,9 +30,10 @@ export const copyByLocale = {
     coursework: {
       heading: "Coursework",
       intro: "What I studied in computer science, mathematics, and statistics at the University of Maryland.",
-      departmentsLabel: "Jump to a subject",
-      courseCount: "{count} courses",
+      departmentsLabel: "Subject areas",
       departments: { CMSC: "Computer Science", MATH: "Mathematics", STAT: "Statistics" },
+      singleCourse: "1 course",
+      courseCount: "{count} courses",
       terms: {
         fall2022: "Fall 2022",
         spring2023: "Spring 2023",
@@ -42,9 +51,9 @@ export const copyByLocale = {
       empty: "No reflections posted yet.",
     },
     hero: {
-      location: "College Park, Maryland",
       role: "Computer Science at the University of Maryland",
-      intro: "I build backend services, real-time systems, and mobile apps. I work in technical support at Terrapin Tech and previously served as a Korean–English interpreter on a UN peacekeeping mission.",
+      intro: "I build backend services, real-time systems, and mobile apps.",
+      detail: "I work in technical support at Terrapin Tech and previously served as a Korean–English interpreter on a UN peacekeeping mission.",
       projects: "Explore projects",
     },
     experience: { heading: "Experience & Leadership", close: "Close experience details" },
@@ -54,7 +63,6 @@ export const copyByLocale = {
       degree: "B.S. in Computer Science",
       gpa: "GPA",
       attendance: "Aug 2022 – May 2027 (expected)",
-      militaryLeave: "2024–2025 · Leave of absence for mandatory military service",
     },
     projects: {
       close: "Close project details",
@@ -82,7 +90,6 @@ export const copyByLocale = {
       information: "Contact information",
       email: "Email",
       location: "Location",
-      address: "College Park, Maryland, USA",
       social: "Find me online",
       form: "Send a message",
       name: "Your name",
@@ -125,6 +132,14 @@ export const copyByLocale = {
   ko: {
     name: "구민수",
     daysAlive: "살아온 날",
+    tokenActivity: {
+      heading: "ChatGPT 토큰 사용량",
+      period: "최근 20주 사용 토큰",
+      chart: "최근 20주간 일별 토큰 사용량. 색이 선명할수록 사용량이 많습니다.",
+      tokens: "토큰 {count}개",
+      noRecord: "사용량 기록 없음",
+      updated: "{date} 기준",
+    },
     pageTitle: "구민수 | 소프트웨어 엔지니어링 포트폴리오",
     pageDescription: "메릴랜드대학교에서 컴퓨터과학을 공부하는 구민수입니다. 백엔드 서비스, 실시간 시스템, 모바일 앱을 개발합니다.",
     skip: "본문으로 건너뛰기",
@@ -145,9 +160,10 @@ export const copyByLocale = {
     coursework: {
       heading: "수강 과목",
       intro: "메릴랜드대학교에서 공부한 컴퓨터과학, 수학, 통계학 과목과 배운 내용을 정리했습니다.",
-      departmentsLabel: "분야 바로가기",
-      courseCount: "{count}개 과목",
+      departmentsLabel: "과목 분야",
       departments: { CMSC: "컴퓨터과학", MATH: "수학", STAT: "통계학" },
+      singleCourse: "1개 과목",
+      courseCount: "{count}개 과목",
       terms: {
         fall2022: "2022년 가을",
         spring2023: "2023년 봄",
@@ -165,9 +181,9 @@ export const copyByLocale = {
       empty: "아직 올린 회고가 없어요.",
     },
     hero: {
-      location: "미국 메릴랜드주 칼리지파크",
       role: "메릴랜드대학교 컴퓨터과학 전공",
-      intro: "백엔드 서비스, 실시간 시스템, 모바일 앱을 개발합니다. 현재 Terrapin Tech에서 IT 지원을 담당하고 있으며, 유엔 평화유지활동에 파병돼 한영 통역을 맡았습니다.",
+      intro: "백엔드 서비스, 실시간 시스템, 모바일 앱을 개발합니다.",
+      detail: "현재 Terrapin Tech에서 IT 지원을 담당하고 있으며, 유엔 평화유지활동에 파병돼 한영 통역을 맡았습니다.",
       projects: "프로젝트 보기",
     },
     experience: { heading: "경력 및 리더십", close: "경력 상세 닫기" },
@@ -177,7 +193,6 @@ export const copyByLocale = {
       degree: "컴퓨터과학 학사 과정",
       gpa: "학점",
       attendance: "2022년 8월 입학 · 2027년 5월 졸업 예정",
-      militaryLeave: "2024–2025년 · 병역 의무 이행으로 휴학",
     },
     projects: {
       close: "프로젝트 상세 닫기",
@@ -205,7 +220,6 @@ export const copyByLocale = {
       information: "연락 정보",
       email: "이메일",
       location: "위치",
-      address: "미국 메릴랜드주 칼리지파크",
       social: "소셜 링크",
       form: "메시지 보내기",
       name: "이름",

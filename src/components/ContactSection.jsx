@@ -2,7 +2,6 @@ import {
   Instagram,
   Linkedin,
   Mail,
-  MapPin,
   MessageSquare,
   Send,
   Github,
@@ -88,12 +87,11 @@ export const ContactSection = () => {
       </div>
       <div className="contact-layout">
         <div className="contact-inner">
-          <p className="quiet">{copy.intro}</p>
+          <p className="quiet contact-intro">{copy.intro}</p>
           <div className="contact-links">
             <a href="mailto:ku.minsoo0314@gmail.com">
               <Mail size={16} aria-hidden="true" /> ku.minsoo0314@gmail.com
             </a>
-            <p><MapPin size={16} aria-hidden="true" /> {copy.address}</p>
             <div className="contact-socials">
               <a href="https://linkedin.com/in/minsooku" aria-label={social.linkedin} target="_blank" rel="noreferrer"><Linkedin size={22} aria-hidden="true" /></a>
               <a href="https://github.com/minsoo-creates" aria-label={social.github} target="_blank" rel="noreferrer"><Github size={22} aria-hidden="true" /></a>

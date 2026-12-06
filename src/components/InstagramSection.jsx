@@ -43,12 +43,10 @@ export const InstagramSection = () => {
       aria-describedby={stats ? "instagram-results" : undefined}
     >
       <div className="panel-heading">
-        <div>
-          <h2 id="instagram-title" className="panel-title">{copy.heading}</h2>
-          <p id="instagram-handle" className="quiet instagram-handle">@{instagramHandle}</p>
-        </div>
+        <h2 id="instagram-title" className="panel-title">{copy.heading}</h2>
         <Instagram className="instagram-icon" size={24} aria-hidden="true" />
       </div>
+      <p id="instagram-handle" className="quiet instagram-handle">@{instagramHandle}</p>
       {stats && (
         <div id="instagram-results" className="instagram-results">
           <h3 className="sr-only">{copy.metrics}</h3>
