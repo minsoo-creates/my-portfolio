@@ -19,7 +19,6 @@ export const HeroSection = () => {
         <a className="site-button site-button-primary" href="/minsoo-ku-resume.pdf" target="_blank" rel="noreferrer">
           {copy.resume}
         </a>
-        <a className="site-button site-button-outline" href="#projects">{copy.hero.projects}</a>
         <div className="hero-socials">
           <a className="icon-button" href="https://github.com/minsoo-creates" aria-label={copy.social.github} target="_blank" rel="noreferrer">
             <Github size={22} aria-hidden="true" />

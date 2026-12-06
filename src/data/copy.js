@@ -55,7 +55,6 @@ export const copyByLocale = {
       role: "Computer Science at the University of Maryland",
       intro: "I build backend services, real-time systems, and mobile apps.",
       detail: "I work in technical support at Terrapin Tech and previously served as a Korean–English interpreter on a UN peacekeeping mission.",
-      projects: "Explore projects",
     },
     websiteViews: {
       heading: "Website Views",
@@ -202,7 +201,6 @@ export const copyByLocale = {
       role: "메릴랜드대학교 컴퓨터과학 전공",
       intro: "백엔드 서비스, 실시간 시스템, 모바일 앱을 개발합니다.",
       detail: "현재 Terrapin Tech에서 IT 지원을 담당하고 있으며, 유엔 평화유지활동에 파병돼 한영 통역을 맡았습니다.",
-      projects: "프로젝트 보기",
     },
     experience: { heading: "경력 및 리더십", close: "경력 상세 닫기" },
     education: {
