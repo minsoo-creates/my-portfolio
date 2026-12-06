@@ -4,6 +4,28 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import purchases from "./netlify/functions/purchases.mjs";
+import { weekEndingOn } from "./netlify/functions/website-views.mjs";
+
+function websiteViewsPreview() {
+  return {
+    name: "website-views-preview",
+    configureServer(server) {
+      server.middlewares.use("/.netlify/functions/website-views", (request, response, next) => {
+        if (request.method !== "POST") return next();
+        const url = new URL(request.url, "http://localhost");
+        if (!url.searchParams.has("summary")) {
+          response.writeHead(204).end();
+          return;
+        }
+
+        const counts = [18, 28, 23, 37, 31, 54, 42];
+        const days = weekEndingOn().map((date, index) => ({ date, views: counts[index] }));
+        response.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+        response.end(JSON.stringify({ days, preview: true }));
+      });
+    },
+  };
+}
 
 function purchasePreview() {
   return {
@@ -25,7 +47,7 @@ export default defineConfig(({ mode }) => {
   if (PURCHASES_FEED_URL) process.env.PURCHASES_FEED_URL ??= PURCHASES_FEED_URL;
 
   return {
-    plugins: [react(), tailwindcss(), purchasePreview()],
+    plugins: [react(), tailwindcss(), purchasePreview(), websiteViewsPreview()],
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
@@ -35,6 +57,10 @@ export default defineConfig(({ mode }) => {
       port: 3000,
       open: true, // opens browser automatically
       proxy: {
+        "/.netlify/functions/token-activity": {
+          target: "https://minsooku.netlify.app",
+          changeOrigin: true,
+        },
         "/.netlify/functions/instagram": {
           target: "https://minsooku.netlify.app",
           changeOrigin: true,

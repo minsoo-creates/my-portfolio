@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import { SkillsSection } from "../components/CodingSkillsSection";
 import { ContactSection } from "../components/ContactSection";
 import { DaysAliveSection } from "../components/DaysAliveSection";
@@ -7,7 +7,9 @@ import { InstagramSection } from "../components/InstagramSection";
 import { MusicSection } from "../components/MusicSection";
 import { PhotographySection } from "../components/PhotographySection";
 import { ProjectCard } from "../components/ProjectCard";
+import { PurchasesSection } from "../components/PurchasesSection";
 import { TokenActivitySection } from "../components/TokenActivitySection";
+import { WebsiteViewsSection } from "../components/WebsiteViewsSection";
 import { WorkExperienceSection } from "../components/WorkExperienceSection";
 import { useLocale } from "../lib/locale";
 
@@ -15,6 +17,7 @@ const educationGpa = "3.72/4.00";
 
 export const Home = () => {
   const { copy } = useLocale();
+  const websiteViews = useOutletContext();
 
   return (
     <div className="home-overview">
@@ -47,9 +50,11 @@ export const Home = () => {
       <InstagramSection />
       <ProjectCard projectId="ghostdiedie" />
       <SkillsSection />
-      <ContactSection />
-      <MusicSection />
       <TokenActivitySection />
+      <MusicSection />
+      <ContactSection />
+      <WebsiteViewsSection data={websiteViews} />
+      <PurchasesSection />
     </div>
   );
 };

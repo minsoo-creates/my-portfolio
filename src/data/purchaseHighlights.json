@@ -1,0 +1,17 @@
+{
+  "purchase": {
+    "name": "Amazon 구매",
+    "month": "2026-12",
+    "description": "Office Desk Chair"
+  },
+  "meal": {
+    "name": "Grubhub 주문",
+    "month": "2026-12",
+    "description": "Chick-fil-a Grilled Chicken Sandwich Meal"
+  },
+  "splurge": {
+    "name": "Lucky Strike",
+    "month": "2026-11",
+    "description": "For Wonjae's B-day"
+  }
+}

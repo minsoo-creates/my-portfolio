@@ -105,6 +105,22 @@ keeps unreported days blank until Meta provides their data.
 
 ## Recent purchases
 
-The purchase feed can read reviewed items from a private Google Sheet and
-currently has no page on the site. Setup and approval instructions are in
-[the purchase feed guide](integrations/purchases/README.md).
+The home page shows three manually selected highlights from
+[src/data/purchaseHighlights.json](src/data/purchaseHighlights.json). Each
+public entry contains a short name, purchase month, and an optional description. Leave a slot as null
+until its entry is approved for the site. The previous Google Sheet feed is
+documented in [the purchase feed guide](integrations/purchases/README.md).
+
+## ChatGPT token activity
+
+The homepage reads daily totals from the site's Netlify Blobs store and uses
+the bundled snapshot until the first successful upload. On the Mac, keep the
+account signed in to the Codex CLI. The uploader sends only each day's date and
+token total. Codex authentication stays on the Mac.
+
+Set the same randomly generated `TOKEN_ACTIVITY_SYNC_KEY` in the Mac's private
+`.env` file and the production Netlify project's Functions environment. Deploy
+the code once after setting the Netlify variable. To run a manual sync from the
+portfolio folder, run `npm run usage:sync`. After setup, each sync updates the
+live card without a Git push or redeploy. `npm run usage:refresh` still updates
+only the bundled snapshot for local use.

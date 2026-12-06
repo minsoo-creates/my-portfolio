@@ -64,7 +64,7 @@ function syncReceiptCandidates() {
       }
       if (rows.length || suggestions.length) SpreadsheetApp.flush();
     }
-    publishApprovedPurchases_(review);
+    publishApprovedPurchases_(review, true);
   } finally {
     lock.releaseLock();
   }
@@ -102,7 +102,7 @@ function receiptRows_(labelId, existing, timeZone) {
           safeSubject,
           suggestion,
           Utilities.formatDate(received, timeZone, "yyyy-MM"),
-          false,
+          Boolean(suggestion),
           reviewSuggestion,
         ]);
       }
@@ -117,7 +117,7 @@ function receiptRows_(labelId, existing, timeZone) {
 function handleReviewEdit(event) {
   const range = event?.range;
   if (!range || range.getSheet().getName() !== REVIEW_TAB ||
-      range.getLastRow() < 2 || range.getLastColumn() < 4 || range.getColumn() > 6) return;
+      range.getLastRow() < 2 || range.getLastColumn() < 2 || range.getColumn() > 6) return;
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -128,21 +128,27 @@ function handleReviewEdit(event) {
   }
 }
 
-function publishApprovedPurchases_(review) {
+function publishApprovedPurchases_(review, sortReview = false) {
   const rowCount = review.getLastRow() - 1;
   const publicRange = rowCount > 0 ? review.getRange(2, 4, rowCount, 3) : null;
   const values = publicRange?.getValues() || [];
   const formulas = publicRange?.getFormulas() || [];
+  const dates = rowCount > 0 ? review.getRange(2, 2, rowCount, 1).getDisplayValues().map(([day]) => day) : [];
   const items = values.flatMap(([name, month, approved], index) => {
     if (approved !== true || formulas[index].some(Boolean) ||
         typeof name !== "string" || typeof month !== "string" || !MONTH_PATTERN.test(month)) return [];
 
     const cleanName = name.replace(/\s+/g, " ").trim();
-    return cleanName && cleanName.length <= 90 ? [{ name: cleanName, month }] : [];
+    return cleanName && cleanName.length <= 90 ? [{ name: cleanName, month, date: dates[index] }] : [];
   });
-  items.sort((a, b) => b.month.localeCompare(a.month));
+  items.sort((a, b) => b.month.localeCompare(a.month) || b.date.localeCompare(a.date));
 
-  PropertiesService.getScriptProperties().setProperty(PUBLIC_ITEMS_KEY, JSON.stringify({ items: items.slice(0, 5) }));
+  const published = items.slice(0, 5).map(({ name, month }) => ({ name, month }));
+  PropertiesService.getScriptProperties().setProperty(PUBLIC_ITEMS_KEY, JSON.stringify({ items: published }));
+
+  if (sortReview && dates.some((day, index) => index > 0 && dates[index - 1] < day)) {
+    review.getRange(2, 1, rowCount, SUGGESTION_COLUMN).sort({ column: 2, ascending: false });
+  }
 }
 
 function doGet() {

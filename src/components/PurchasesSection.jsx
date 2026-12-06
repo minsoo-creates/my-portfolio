@@ -1,45 +1,40 @@
 import { ShoppingBag } from "lucide-react";
-import { useEffect, useState } from "react";
+import highlights from "../data/purchaseHighlights.json";
 import { useLocale } from "../lib/locale";
 
-const monthFormats = {
-  en: new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
-  ko: new Intl.DateTimeFormat("ko-KR", { month: "short", year: "numeric", timeZone: "UTC" }),
-};
+const slots = ["purchase", "meal", "splurge"];
 
-export const PurchasesSection = () => {
-  const { copy: { now }, locale } = useLocale();
-  const [items, setItems] = useState([]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    fetch("/.netlify/functions/purchases", { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : null)
-      .then((data) => {
-        if (!controller.signal.aborted && Array.isArray(data?.items)) setItems(data.items);
-      })
-      .catch(() => {});
-
-    return () => controller.abort();
-  }, []);
-
-  if (!items.length) return null;
+export function PurchasesSection() {
+  const { copy: { purchases: copy }, locale } = useLocale();
+  const monthFormat = new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" });
 
   return (
-    <section className="panel now-activity" aria-labelledby="now-purchases">
-      <span className="now-activity-icon"><ShoppingBag size={21} aria-hidden="true" /></span>
-      <div className="now-activity-copy">
-        <h2 id="now-purchases" className="panel-title">{now.purchases}</h2>
-        <ul className="purchase-list">
-          {items.map(({ name, month }, index) => (
-            <li key={`${month}-${name}-${index}`}>
-              <span>{name}</span>
-              <time dateTime={month}>{monthFormats[locale].format(new Date(`${month}-01T00:00:00Z`))}</time>
-            </li>
-          ))}
-        </ul>
+    <section className="panel purchases-panel" aria-labelledby="purchases-title">
+      <div className="panel-heading">
+        <h2 id="purchases-title" className="panel-title">{copy.heading}</h2>
+        <ShoppingBag className="widget-icon" aria-hidden="true" />
       </div>
+      <dl className="purchase-highlights">
+        {slots.map((slot) => {
+          const item = highlights[slot];
+          return (
+            <div className="purchase-highlight" key={slot}>
+              <dt>{copy[slot]}</dt>
+              <dd>
+                {item ? (
+                  <>
+                    <div className="purchase-highlight-summary">
+                      <span>{item.name}</span>
+                      <time dateTime={item.month}>{monthFormat.format(new Date(item.month + "-01T00:00:00Z"))}</time>
+                    </div>
+                    {item.description && <p className="purchase-highlight-description">{item.description}</p>}
+                  </>
+                ) : <span className="quiet" aria-label={copy.empty}>—</span>}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
     </section>
   );
-};
+}

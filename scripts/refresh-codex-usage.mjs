@@ -2,7 +2,16 @@ import { spawn } from "node:child_process";
 import { writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
 
+import { maxTokenActivityDays, parseTokenActivitySnapshot } from "../src/data/tokenActivity.mjs";
+
 const output = new URL("../src/data/codexUsage.json", import.meta.url);
+const publish = process.argv.includes("--publish");
+const syncKey = process.env.TOKEN_ACTIVITY_SYNC_KEY;
+const syncUrl = "https://minsooku.netlify.app/.netlify/functions/token-activity";
+
+if (publish && (!syncKey || syncKey.length < 32)) {
+  throw new Error("Set TOKEN_ACTIVITY_SYNC_KEY for the token activity uploader.");
+}
 
 async function readDailyUsage() {
   const codex = spawn("codex", ["app-server", "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
@@ -54,9 +63,23 @@ const days = buckets
     && tokens >= 0
   ))
   .sort((a, b) => a.startDate.localeCompare(b.startDate))
-  .slice(-140)
+  .slice(-maxTokenActivityDays)
   .map(({ startDate, tokens }) => ({ date: startDate, tokens }));
 
-if (!days.length) throw new Error("Codex returned no valid daily totals. The previous snapshot was kept.");
-await writeFile(output, JSON.stringify({ asOf, updatedOn, days }, null, 2) + "\n");
-console.log(`Updated the homepage snapshot with ${days.length} daily totals.`);
+const snapshot = parseTokenActivitySnapshot({ asOf, updatedOn, days });
+if (!snapshot) throw new Error("Codex returned no valid daily totals. The previous snapshot was kept.");
+
+if (publish) {
+  const response = await fetch(syncUrl, {
+    method: "PUT",
+    headers: { Authorization: "Bearer " + syncKey, "Content-Type": "application/json" },
+    body: JSON.stringify(snapshot.days),
+    signal: AbortSignal.timeout(10_000),
+    redirect: "error",
+  });
+  if (!response.ok) throw new Error("Token activity upload failed (HTTP " + response.status + ").");
+  console.log("Synced " + snapshot.days.length + " daily totals to Netlify.");
+} else {
+  await writeFile(output, JSON.stringify(snapshot, null, 2) + "\n");
+  console.log("Updated the homepage snapshot with " + snapshot.days.length + " daily totals.");
+}

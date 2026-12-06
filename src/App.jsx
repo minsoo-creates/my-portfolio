@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BrowserRouter, Navigate, Outlet, Route, Routes, matchPath, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
@@ -12,6 +12,8 @@ import { Home } from "./pages/Home";
 
 function PortfolioLayout() {
   const { pathname, hash } = useLocation();
+  const trackedPath = useRef();
+  const [websiteViews, setWebsiteViews] = useState();
   const [locale, setLocale] = useState(() => (
     localStorage.getItem("portfolio-language") === "ko" ? "ko" : "en"
   ));
@@ -24,6 +26,26 @@ function PortfolioLayout() {
   ].find(({ path }) => matchPath(path, pathname));
   const title = page ? `${page.title} | ${copy.name}` : copy.pageTitle;
   const description = page?.description ?? copy.pageDescription;
+  const shouldTrackView = pathname === "/" || Boolean(page);
+
+  useEffect(() => {
+    if (!shouldTrackView || trackedPath.current?.pathname === pathname) return;
+
+    const visit = { pathname };
+    trackedPath.current = visit;
+    const isHome = pathname === "/";
+    const endpoint = "/.netlify/functions/website-views" + (isHome ? "?summary=1" : "");
+
+    fetch(endpoint, { method: "POST", keepalive: true })
+      .then(async (response) => {
+        if (!isHome) return;
+        const data = response.ok ? await response.json() : null;
+        if (trackedPath.current === visit) setWebsiteViews(data);
+      })
+      .catch(() => {
+        if (isHome && trackedPath.current === visit) setWebsiteViews(null);
+      });
+  }, [pathname, shouldTrackView]);
 
   useEffect(() => {
     localStorage.setItem("portfolio-language", locale);
@@ -46,7 +68,7 @@ function PortfolioLayout() {
       <a className="skip-link" href="#main-content">{copy.skip}</a>
       <Navbar />
       <main id="main-content" className="portfolio-shell" tabIndex={-1}>
-        <Outlet />
+        <Outlet context={websiteViews} />
       </main>
       <Footer />
     </LocaleContext.Provider>
