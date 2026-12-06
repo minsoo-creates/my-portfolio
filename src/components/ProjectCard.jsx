@@ -10,14 +10,23 @@ const projects = [
     id: "ghostdiedie",
     title: "GhostDieDie",
     award: "BITCAMP 2026 Winner",
-    description:
-      "Led backend and computer vision development for a two-player, webcam-controlled fighting game. Built FastAPI room and match services and used MediaPipe and WebSocket to process motion input. Won Best Razzle Dazzle Hack at Bitcamp 2026.",
+    highlights: [
+      "Led backend and computer vision development for a two-player webcam fighting game that won Best Razzle Dazzle Hack at Bitcamp 2026.",
+      "Built FastAPI room and match services with Supabase storage. Checked for duplicate room codes and cleared expired waiting rooms while preserving active matches.",
+      "Validated attack range and timing on the server, which also calculated damage and managed rounds.",
+      "Used MediaPipe landmarks, wrist speed, and per-hand cooldowns to filter ambiguous or repeated punches, then sent motion inputs over WebSocket.",
+    ],
     ko: {
       title: "GhostDieDie",
-      description: "웹캠으로 조작하는 2인용 격투 게임에서 백엔드 개발을 주도하고 컴퓨터 비전 개발을 맡았습니다. FastAPI로 대전방과 경기 서비스를 만들고, MediaPipe와 WebSocket으로 동작 입력을 처리했습니다. Bitcamp 2026에서 Best Razzle Dazzle Hack을 수상했습니다.",
+      highlights: [
+        "웹캠으로 조작하는 2인용 격투 게임의 백엔드와 컴퓨터 비전 개발을 주도했습니다. Bitcamp 2026에서 Best Razzle Dazzle Hack을 수상했습니다.",
+        "FastAPI와 Supabase로 대전방과 경기 서비스를 구현했습니다. 방 코드 중복을 검사하고 진행 중인 경기는 유지하면서 만료된 대기방을 정리했습니다.",
+        "서버에서 공격 거리와 타이밍을 판정하고, 피해량 계산과 라운드 진행을 처리했습니다.",
+        "MediaPipe 관절 좌표, 손목 속도, 손별 입력 대기 시간을 활용해 불명확하거나 반복되는 펀치를 걸러내고, 동작 입력은 WebSocket으로 전송했습니다.",
+      ],
     },
     image: "/images/GhostDieDie.png",
-    tags: ["Python", "FastAPI", "MediaPipe", "WebSocket", "React Three Fiber"],
+    tags: ["Python", "FastAPI", "Supabase", "MediaPipe", "WebSocket", "React Three Fiber"],
     demoUrl: "https://ghostdiedie.surf/",
     videoUrl: "https://youtu.be/Ay273uz5BpE",
     notePath: ghostDieDieNote.path,
@@ -25,11 +34,16 @@ const projects = [
   {
     id: "routen",
     title: "RouteN",
-    description:
-      "Built a Flutter travel app with Firebase for destination search, personalized recommendations, and Google Maps integration. Travelers can share reviews and photos.",
+    highlights: [
+      "Built a Flutter and Firebase travel app with destination search and personalized recommendations.",
+      "Integrated Google Maps so travelers can explore destinations and added review and photo sharing.",
+    ],
     ko: {
       title: "RouteN",
-      description: "Flutter와 Firebase로 여행지 검색, 맞춤 추천, Google Maps 연동을 지원하는 여행 앱을 개발했습니다. 여행 후기를 남기고 사진을 공유할 수 있습니다.",
+      highlights: [
+        "Flutter와 Firebase로 여행지 검색과 맞춤 추천 기능을 구현했습니다.",
+        "Google Maps로 여행지를 둘러볼 수 있게 하고 후기와 사진 공유 기능을 추가했습니다.",
+      ],
     },
     image: "/images/routen logo.jpg",
     tags: ["Flutter", "Firebase", "Google Maps"],
@@ -38,11 +52,16 @@ const projects = [
   {
     id: "portfolio",
     title: "Personal Portfolio Website",
-    description:
-      "Built this site to share my engineering projects and experience. It runs on Netlify and uses EmailJS for the contact form.",
+    highlights: [
+      "Built and deployed a bilingual React portfolio with project details, coursework, and experience.",
+      "Connected the contact form with EmailJS and used Netlify Functions for data-backed widgets.",
+    ],
     ko: {
       title: "개인 포트폴리오",
-      description: "개발 프로젝트와 경력을 소개하는 사이트를 만들었습니다. Netlify에 배포했고, 문의 양식은 EmailJS로 연결했습니다.",
+      highlights: [
+        "React로 프로젝트 상세 정보, 수강 과목, 경력을 소개하는 한영 포트폴리오를 제작하고 배포했습니다.",
+        "문의 양식은 EmailJS로 연결하고, Netlify Functions로 위젯에 표시할 데이터를 불러옵니다.",
+      ],
     },
     image: "/images/minsoo-memoji.png",
     tags: ["React", "Vite", "Tailwind CSS", "Netlify"],
@@ -57,7 +76,7 @@ export const ProjectCard = ({ projectId }) => {
   const [open, setOpen] = useState(false);
   const project = projects.find(({ id }) => id === projectId);
   const { id, image, award, tags, demoUrl, videoUrl, githubUrl, notePath } = project;
-  const { title, description } = locale === "ko" ? project.ko : project;
+  const { title, highlights } = locale === "ko" ? project.ko : project;
   const hasCover = id === "ghostdiedie";
 
   return (
@@ -102,8 +121,10 @@ export const ProjectCard = ({ projectId }) => {
           onClose={() => setOpen(false)}
           subtitle={award && <p className="project-award">{award}</p>}
         >
+          <ul className="detail-description detail-highlights">
+            {highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+          </ul>
           <img className="detail-media project-art" src={image} alt="" />
-          <p className="detail-description">{description}</p>
           <ul className="project-tags" aria-label={copy.technologies}>
             {tags.map((tag) => <li key={tag}>{tag}</li>)}
           </ul>

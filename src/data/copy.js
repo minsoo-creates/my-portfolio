@@ -52,9 +52,12 @@ export const copyByLocale = {
       empty: "No reflections posted yet.",
     },
     hero: {
-      role: "Computer Science at the University of Maryland",
-      intro: "I build backend services, real-time systems, and mobile apps.",
-      detail: "I work in technical support at Terrapin Tech and previously served as a Korean–English interpreter on a UN peacekeeping mission.",
+      role: "CS at the University of Maryland",
+      highlights: [
+        "Backend services, real-time systems, and mobile apps",
+        "IT support at Terrapin Tech",
+        "Korean–English interpreter on a UN peacekeeping mission",
+      ],
     },
     websiteViews: {
       heading: "Website Views",
@@ -199,8 +202,11 @@ export const copyByLocale = {
     },
     hero: {
       role: "메릴랜드대학교 컴퓨터과학 전공",
-      intro: "백엔드 서비스, 실시간 시스템, 모바일 앱을 개발합니다.",
-      detail: "현재 Terrapin Tech에서 IT 지원을 담당하고 있으며, 유엔 평화유지활동에 파병돼 한영 통역을 맡았습니다.",
+      highlights: [
+        "백엔드 서비스, 실시간 시스템, 모바일 앱 개발",
+        "Terrapin Tech IT 지원",
+        "유엔 평화유지활동 한영 통역",
+      ],
     },
     experience: { heading: "경력 및 리더십", close: "경력 상세 닫기" },
     education: {

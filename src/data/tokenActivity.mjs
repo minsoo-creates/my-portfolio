@@ -1,6 +1,27 @@
 export const maxTokenActivityDays = 366;
 
 const dayPattern = /^\d{4}-\d{2}-\d{2}$/;
+const easternDateFormat = new Intl.DateTimeFormat("sv-SE", {
+  dateStyle: "short", timeZone: "America/New_York",
+});
+
+export function tokenActivityEasternDate(date) {
+  return easternDateFormat.format(date);
+}
+
+export function completedTokenActivity(snapshot, now = new Date()) {
+  const today = tokenActivityEasternDate(now);
+  const previousDay = new Date(today + "T00:00:00Z");
+  previousDay.setUTCDate(previousDay.getUTCDate() - 1);
+  const yesterday = previousDay.toISOString().slice(0, 10);
+  const days = snapshot.days.filter(({ date }) => date < today);
+  const lastCompletedDate = snapshot.asOf < yesterday ? snapshot.asOf : yesterday;
+  return {
+    ...snapshot,
+    lastDate: days.at(-1)?.date ?? lastCompletedDate,
+    days,
+  };
+}
 
 export function isTokenActivityDate(value) {
   if (typeof value !== "string" || !dayPattern.test(value)) return false;

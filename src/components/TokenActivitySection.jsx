@@ -1,7 +1,7 @@
 import { Activity } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import fallback from "../data/codexUsage.json";
-import { parseTokenActivitySnapshot } from "../data/tokenActivity.mjs";
+import { completedTokenActivity, parseTokenActivitySnapshot } from "../data/tokenActivity.mjs";
 import { useLocale } from "../lib/locale";
 
 const compactWeeks = 20;
@@ -18,18 +18,19 @@ function displayWeeks() {
 }
 
 function activityGrid(snapshot, maxWeeks) {
-  const lastDay = new Date(`${snapshot.asOf}T00:00:00Z`);
+  const lastDay = new Date(`${snapshot.lastDate}T00:00:00Z`);
   const updatedOn = new Date(`${snapshot.updatedOn}T00:00:00Z`);
-  const lastWeekStart = lastDay.getTime() - ((lastDay.getUTCDay() + 6) % 7) * dayMs;
-  const oldestDay = new Date(snapshot.days[0].date + "T00:00:00Z").getTime();
+  const lastWeekStart = lastDay.getTime() - lastDay.getUTCDay() * dayMs;
+  const oldestDay = new Date((snapshot.days[0]?.date ?? snapshot.lastDate) + "T00:00:00Z").getTime();
   const recordedWeeks = 1 + Math.ceil((lastWeekStart - oldestDay) / weekMs);
   const weekCount = Math.min(maxWeeks, Math.max(compactWeeks, recordedWeeks));
   const start = lastWeekStart - (weekCount - 1) * weekMs;
   const tokensByDay = new Map(snapshot.days.map(({ date, tokens }) => [date, tokens]));
-  const days = Array.from({ length: weekCount * 7 }, (_, index) => {
+  const dayCount = (lastDay.getTime() - start) / dayMs + 1;
+  const days = Array.from({ length: dayCount }, (_, index) => {
     const time = new Date(start + index * dayMs);
     const date = time.toISOString().slice(0, 10);
-    return { time, date, tokens: tokensByDay.get(date), future: time > lastDay };
+    return { time, date, tokens: tokensByDay.get(date) };
   });
   const total = days.reduce((sum, day) => sum + (day.tokens ?? 0), 0);
   const busiestDay = days.reduce((highest, day) => {
@@ -50,7 +51,8 @@ export const TokenActivitySection = () => {
   const [snapshot, setSnapshot] = useState(fallback);
   const [hoveredCell, setHoveredCell] = useState(null);
   const [maxWeeks, setMaxWeeks] = useState(displayWeeks);
-  const { days, total, peak, busiestDay, months, updatedOn, weekCount } = activityGrid(snapshot, maxWeeks);
+  const completed = completedTokenActivity(snapshot);
+  const { days, total, peak, busiestDay, months, updatedOn, weekCount } = activityGrid(completed, maxWeeks);
   const monthLabels = useRef(null);
   const [visibleMonths, setVisibleMonths] = useState([]);
 
@@ -81,7 +83,7 @@ export const TokenActivitySection = () => {
     observer.observe(row);
     labels.forEach((label) => observer.observe(label));
     return () => observer.disconnect();
-  }, [locale, snapshot.asOf, weekCount]);
+  }, [locale, completed.lastDate, weekCount]);
 
 
   useEffect(() => {
@@ -123,7 +125,7 @@ export const TokenActivitySection = () => {
     });
   }
 
-  const hoveredDay = hoveredCell && days.find(({ date, future }) => date === hoveredCell.date && !future);
+  const hoveredDay = hoveredCell && days.find(({ date }) => date === hoveredCell.date);
   const tooltip = hoveredDay && (hoveredDay.tokens === undefined
     ? copy.noRecord
     : copy.tokens.replace("{count}", compactNumber.format(hoveredDay.tokens)));
@@ -164,14 +166,13 @@ export const TokenActivitySection = () => {
           ))}
         </div>
         <div className="token-activity-grid" role="img" aria-label={copy.chart.replace("{weeks}", number.format(weekCount))}>
-          {days.map(({ date, tokens, future }) => (
+          {days.map(({ date, tokens }) => (
             <span
               key={date}
               className="token-activity-day"
               data-level={tokens ? Math.ceil(4 * Math.sqrt(tokens / peak)) : 0}
-              data-future={future || undefined}
-              onPointerEnter={future ? undefined : (event) => showDay(event, date)}
-              onPointerLeave={future ? undefined : () => setHoveredCell(null)}
+              onPointerEnter={(event) => showDay(event, date)}
+              onPointerLeave={() => setHoveredCell(null)}
             />
           ))}
           {hoveredDay && (

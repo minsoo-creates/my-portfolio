@@ -56,13 +56,15 @@
   .dark {
     --background: #202527;
     --page-wash: none;
-    --card: var(--background);
+    --card: #2b3134;
     --foreground: #ebe9e3;
     --accent-text: var(--blue-mist);
     --surface-soft: color-mix(in srgb, var(--blue-mist) 13%, var(--card));
     --interactive-hover: linear-gradient(135deg, rgb(210 210 210 / 0.17), rgb(210 210 210 / 0.06));
-    --glass-glint: rgb(255 255 255 / 0.065);
-    --glass-rim: rgb(255 255 255 / 0.19);
+    --glass-glint: rgb(255 255 255 / 0.075);
+    --glass-rim: rgb(255 255 255 / 0.11);
+    --dark-glass-edge: rgb(210 225 235 / 0.17);
+    --dark-card-sheen: linear-gradient(155deg, var(--glass-glint), transparent 58%);
     color-scheme: dark;
   }
 
@@ -334,8 +336,10 @@
 }
 
 .hero-intro {
+  list-style: disc;
   max-width: 53ch;
   margin-block-start: 0.15rem;
+  padding-inline-start: 1em;
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.5;
@@ -476,7 +480,7 @@
   .coursework-intro, .coursework-subject-card, .coursework-card
 ) {
   background-image:
-    linear-gradient(155deg, var(--glass-glint), transparent 55%),
+    var(--dark-card-sheen, linear-gradient(155deg, var(--glass-glint), transparent 55%)),
     linear-gradient(to top, rgb(0 0 0 / 0.045), transparent 65%);
   box-shadow: inset 0 1px 0 var(--glass-rim), 0 3px 10px rgb(0 0 0 / 0.065);
 }
@@ -624,6 +628,12 @@
 .detail-dialog .panel-title { font-size: 1.15rem; }
 .detail-dialog-close { width: 36px; height: 36px; }
 .detail-description { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+.detail-highlights {
+  display: grid;
+  gap: 0.45rem;
+  list-style: disc;
+  padding-inline-start: 1em;
+}
 .detail-media {
   width: 100%;
   max-height: min(38dvh, 19rem);
@@ -854,8 +864,8 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 .dark :is(.experience-panel, .skills-panel) {
-  --inner-glass-fill: rgb(12 19 25 / 0.58);
-  --inner-glass-edge: rgb(230 243 255 / 0.18);
+  --inner-glass-fill: color-mix(in srgb, var(--background) 72%, var(--card));
+  --inner-glass-edge: var(--dark-glass-edge);
 }
 
 :where(.experience-panel) .experience-item,
@@ -1062,8 +1072,8 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 .dark .home-overview {
-  --pastel-strength: 25%;
-  --pastel-wash: 9%;
+  --pastel-strength: 18%;
+  --pastel-wash: 7%;
 }
 
 .home-overview > :is(.hero-panel, .education-panel, .music-panel, .instagram-panel, .skills-panel, .contact-panel, .purchases-panel),
@@ -1078,7 +1088,7 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
       color-mix(in srgb, var(--pastel-start) var(--pastel-wash), var(--card)),
       color-mix(in srgb, var(--pastel-end) var(--pastel-wash), var(--card))
     );
-  background-image: linear-gradient(160deg, var(--glass-glint), transparent 47%), var(--pastel-colors);
+  background-image: var(--dark-card-sheen, linear-gradient(160deg, var(--glass-glint), transparent 47%)), var(--pastel-colors);
   background-repeat: no-repeat;
   background-size: 100% 100%, 195% 175%, 185% 195%, 100% 100%;
   background-position: center, 88% 12%, 8% 88%, center;
@@ -1151,14 +1161,14 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 .home-overview > :is(.music-panel, .instagram-panel)::after {
   z-index: -1;
-  background-image: linear-gradient(160deg, var(--glass-glint), transparent 56%);
+  background-image: var(--dark-card-sheen, linear-gradient(160deg, var(--glass-glint), transparent 56%));
   box-shadow: inset 0 1px 0 var(--glass-rim);
   backdrop-filter: blur(8px);
 }
 
 @media (hover: hover) {
   .home-overview > .instagram-panel:hover::after {
-    background-image: var(--interactive-hover), linear-gradient(160deg, var(--glass-glint), transparent 56%);
+    background-image: var(--interactive-hover), var(--dark-card-sheen, linear-gradient(160deg, var(--glass-glint), transparent 56%));
   }
 }
 
@@ -1187,7 +1197,7 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   display: grid;
   grid-column: 1 / -1;
   gap: 0.45rem;
-  background-image: linear-gradient(155deg, var(--glass-glint), transparent 60%);
+  background-image: var(--dark-card-sheen, linear-gradient(155deg, var(--glass-glint), transparent 60%));
   box-shadow: inset 0 1px 0 var(--glass-rim), 0 2px 6px rgb(16 22 26 / 0.04);
 }
 
@@ -1203,7 +1213,7 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 .home-overview > .purchases-panel { overflow: hidden; }
 .home-overview > .website-views-panel {
-  background-image: linear-gradient(155deg, var(--glass-glint), transparent 64%);
+  background-image: var(--dark-card-sheen, linear-gradient(155deg, var(--glass-glint), transparent 64%));
   box-shadow: inset 0 1px 0 var(--glass-rim), 0 2px 6px rgb(16 22 26 / 0.04);
 }
 .website-views-total { display: grid; gap: 0.14rem; }
@@ -1390,7 +1400,6 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .token-activity-day[data-level="3"] { background: color-mix(in srgb, #269267 77%, var(--card)); }
 .token-activity-day[data-level="4"] { background: #207b58; }
 .dark .token-activity-day[data-level="4"] { background: #65cc9d; }
-.token-activity-day[data-future] { visibility: hidden; }
 
 .home-overview > .panel { padding: var(--home-panel-inset); }
 .home-overview > .website-views-panel { padding-block-end: 0; }
@@ -1471,7 +1480,7 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 @media (min-width: 1040px) {
   .photography-tile { grid-column: span 2; }
 }
-@media (max-width: 600px), (min-width: 1280px) {
+@media (min-width: 1280px) {
   .photography-tile { align-self: stretch; aspect-ratio: auto; }
 }
 .detail-dialog:has(.photography-gallery) {
@@ -1494,6 +1503,52 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   text-align: center;
 }
 
+.dark :is(.panel, .site-header) {
+  border-color: var(--dark-glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-rim), 0 3px 10px rgb(0 0 0 / 0.14);
+}
+
+.dark .panel {
+  background-color: var(--card);
+  backdrop-filter: none;
+}
+
+.dark :is(.reflection-entry, .reflection-empty) { background-image: var(--dark-card-sheen); }
+
+.dark .home-overview > :is(.music-panel, .instagram-panel)::after {
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.dark .project-tile-cover::after { background-image: var(--dark-card-sheen); }
+.dark .photography-tile::after {
+  background-image: var(--dark-card-sheen), var(--photo-scrim);
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 var(--glass-rim);
+}
+
+.dark .contact-form :is(input, textarea) {
+  background-color: var(--background);
+  backdrop-filter: none;
+}
+
+.dark .detail-dialog { box-shadow: inset 0 1px 0 var(--glass-rim), 0 16px 48px rgb(0 0 0 / 0.4); }
+
+@supports (backdrop-filter: blur(1px)) {
+  .dark :is(.site-header, .detail-dialog) {
+    background-color: color-mix(in srgb, var(--card) 80%, transparent);
+    background-image: var(--dark-card-sheen);
+    backdrop-filter: blur(24px) saturate(130%);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .dark :is(.site-header, .detail-dialog) {
+      background-color: var(--card);
+      backdrop-filter: none;
+    }
+  }
+}
+
 @media (min-width: 1040px) {
   .home-overview { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .home-overview > :is(.hero-panel, .music-panel, .experience-panel, .skills-panel, .contact-panel) { grid-column: span 2; }
@@ -1512,7 +1567,8 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-rows: repeat(3, var(--home-row-height));
   }
-  .home-overview > .skills-panel { grid-area: 2 / 5 / span 2 / span 2; }
+  .home-overview > .skills-panel { grid-area: 1 / 5 / span 2 / span 2; }
+  .home-overview > .photography-tile { grid-area: 3 / 5 / span 1 / span 2; }
   .home-overview > .experience-panel {
     grid-template-rows: auto minmax(0, 1fr);
   }
@@ -1635,7 +1691,7 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .home-overview {
     --home-panel-inset: 0.75rem;
     --home-heading-gap: 0.45rem;
-    grid-template-rows: repeat(3, minmax(min-content, 1fr));
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
   }
   .home-overview > :is(.days-alive-panel, .education-panel, .instagram-panel, .project-tile) .panel-heading {
     gap: 0.35rem;

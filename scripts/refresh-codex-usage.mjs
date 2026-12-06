@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
 
-import { maxTokenActivityDays, parseTokenActivitySnapshot } from "../src/data/tokenActivity.mjs";
+import { maxTokenActivityDays, parseTokenActivitySnapshot, tokenActivityEasternDate } from "../src/data/tokenActivity.mjs";
 
 const output = new URL("../src/data/codexUsage.json", import.meta.url);
 const publish = process.argv.includes("--publish");
@@ -49,16 +49,13 @@ async function readDailyUsage() {
 
 const now = new Date();
 const asOf = now.toISOString().slice(0, 10);
-const updatedOn = new Intl.DateTimeFormat("sv-SE", {
-  dateStyle: "short",
-  timeZone: "America/New_York",
-}).format(now);
+const updatedOn = tokenActivityEasternDate(now);
 const buckets = await readDailyUsage();
 const days = buckets
   .filter(({ startDate, tokens }) => (
     typeof startDate === "string"
     && /^\d{4}-\d{2}-\d{2}$/.test(startDate)
-    && startDate <= asOf
+    && startDate < updatedOn
     && Number.isSafeInteger(tokens)
     && tokens >= 0
   ))

@@ -12,7 +12,9 @@ export const HeroSection = () => {
         <div className="hero-copy">
           <h1 id="hero-title" className="hero-name">{copy.name}</h1>
           <p className="hero-role">{copy.hero.role}</p>
-          <p className="hero-intro">{copy.hero.intro} {copy.hero.detail}</p>
+          <ul className="hero-intro">
+            {copy.hero.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+          </ul>
         </div>
       </div>
       <div className="hero-actions">

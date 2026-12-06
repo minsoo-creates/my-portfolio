@@ -45,11 +45,11 @@ export const Home = () => {
           </div>
         </div>
       </Link>
-      <PhotographySection />
+      <SkillsSection />
       <WorkExperienceSection />
       <InstagramSection />
       <ProjectCard projectId="ghostdiedie" />
-      <SkillsSection />
+      <PhotographySection />
       <TokenActivitySection />
       <MusicSection />
       <ContactSection />
