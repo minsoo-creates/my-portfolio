@@ -24,7 +24,7 @@ export const Coursework = () => {
         </header>
         <nav className="coursework-nav" aria-label={coursework.departmentsLabel}>
           {groups.map(({ department, Icon, id, courses: subjectCourses }) => (
-            <a className="panel coursework-jump" key={id} href={`#${id}`}>
+            <a className="panel coursework-jump" key={id} href={`#${id}`} data-department={id}>
               <span className="coursework-jump-top">
                 <Icon size={20} aria-hidden="true" />
                 <ArrowDownRight size={16} aria-hidden="true" />
@@ -37,7 +37,7 @@ export const Coursework = () => {
       </div>
       <div className="coursework-subjects">
         {groups.map(({ department, id, courses: subjectCourses }) => (
-          <section className={`coursework-group coursework-group-${id}`} key={id} aria-labelledby={id}>
+          <section className={`coursework-group coursework-group-${id}`} key={id} aria-labelledby={id} data-department={id}>
             <h2 id={id} className="panel-title">{coursework.departments[department]}</h2>
             <div className="coursework-grid">
               {subjectCourses.map((course) => {

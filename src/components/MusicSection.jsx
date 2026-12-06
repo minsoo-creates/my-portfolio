@@ -12,7 +12,7 @@ const playlistPreview = [
 ];
 
 export const MusicSection = () => {
-  const { copy: { now: { music } } } = useLocale();
+  const { copy: { music } } = useLocale();
 
   const [playlistTracks, setPlaylistTracks] = useState(null);
   const tracks = playlistTracks ?? playlistPreview;
@@ -40,22 +40,22 @@ export const MusicSection = () => {
   }, []);
 
   return (
-    <section className="panel now-activity music-panel" aria-labelledby="now-music">
-      <div className="music-header">
-        <span className="now-activity-icon music-icon"><Headphones size={21} aria-hidden="true" /></span>
-        <h2 id="now-music" className="panel-title">{music.heading}</h2>
+    <section id="music" className="panel music-panel" aria-labelledby="music-title">
+      <div className="panel-heading">
+        <h2 id="music-title" className="panel-title">{music.heading}</h2>
+        <Headphones className="widget-icon" aria-hidden="true" />
       </div>
       {tracks.length > 0 && (
         <div>
-          <h3 id="now-music-tracks" className="music-track-label">{listLabel}</h3>
-          <ol className="music-tracks" aria-labelledby="now-music-tracks">
+          <h3 id="music-tracks" className="music-track-label">{listLabel}</h3>
+          <ol className="music-tracks" aria-labelledby="music-tracks">
             {tracks.map(({ id, title, artist, artwork }) => (
               <li key={id}>
                 <a href={`https://music.youtube.com/watch?v=${id}&list=${playlistId}`} target="_blank" rel="noreferrer">
                   <span className="music-artwork" aria-hidden="true">
                     <Music2 size={18} />
                     <img key={artwork ?? id} src={artwork || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-                      alt="" width="44" height="44" loading="lazy" decoding="async"
+                      alt="" loading="lazy" decoding="async"
                       onError={(event) => { event.currentTarget.hidden = true; }} />
                   </span>
                   <span className="music-track-copy">

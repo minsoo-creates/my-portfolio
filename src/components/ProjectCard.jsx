@@ -1,12 +1,15 @@
-import { Code2 } from "lucide-react";
+import { Maximize2 } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ghostDieDieNote } from "../data/ghostDieDieNote";
 import { useLocale } from "../lib/locale";
+import { DetailDialog } from "./DetailDialog";
 
 const projects = [
   {
     id: "ghostdiedie",
     title: "GhostDieDie",
+    award: "BITCAMP 2026 Winner",
     description:
       "Led backend and computer vision development for a two-player, webcam-controlled fighting game. Built FastAPI room and match services and used MediaPipe and WebSocket to process motion input. Won Best Razzle Dazzle Hack at Bitcamp 2026.",
     ko: {
@@ -47,45 +50,54 @@ const projects = [
   },
 ];
 
-export const ProjectsSection = () => {
+/** @param {{ projectId: "ghostdiedie" | "routen" | "portfolio" }} props */
+// eslint-disable-next-line react/prop-types -- The project ID is typed above.
+export const ProjectCard = ({ projectId }) => {
   const { copy: { projects: copy }, locale } = useLocale();
+  const [open, setOpen] = useState(false);
+  const project = projects.find(({ id }) => id === projectId);
+  const { id, image, award, tags, demoUrl, videoUrl, githubUrl, notePath } = project;
+  const { title, description } = locale === "ko" ? project.ko : project;
+
   return (
-    <section id="projects" className="panel projects-panel" aria-labelledby="projects-title">
-      <div className="panel-heading">
-        <h2 id="projects-title" className="panel-title">{copy.heading}</h2>
-        <Code2 className="widget-icon" aria-hidden="true" />
-      </div>
-      <div className="project-grid">
-        {projects.map((project) => {
-          const { id, image, tags, demoUrl, videoUrl, githubUrl, notePath } = project;
-          const { title, description } = locale === "ko" ? project.ko : project;
-          return (
-            <article className="panel project-card" id={`project-${id}`} key={id}>
-              <div className={`project-art project-art-${id}`}>
-                <img src={image} alt="" loading="lazy" />
-              </div>
-              <div className="project-body">
-                <h3>{title}</h3>
-                {(demoUrl || videoUrl || githubUrl || notePath) && (
-                  <div className="project-links">
-                    {demoUrl && <a href={demoUrl} target="_blank" rel="noreferrer" aria-label={`${title} — ${copy.play}`}>{copy.play}</a>}
-                    {videoUrl && <a href={videoUrl} target="_blank" rel="noreferrer" aria-label={`${title} — ${copy.video}`}>{copy.video}</a>}
-                    {notePath && <Link to={notePath} aria-label={`${title} — ${copy.note}`}>{copy.note}</Link>}
-                    {githubUrl && <a href={githubUrl} target="_blank" rel="noreferrer" aria-label={`${title} — ${copy.source}`}>{copy.source}</a>}
-                  </div>
-                )}
-                <details className="project-details">
-                  <summary className="widget-summary" aria-label={`${title} — ${copy.details}`}>{copy.details}</summary>
-                  <p>{description}</p>
-                  <ul className="project-tags" aria-label={copy.technologies}>
-                    {tags.map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
-                </details>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
+    <>
+      <button
+        type="button"
+        className="panel project-tile"
+        id={`project-${id}`}
+        aria-haspopup="dialog"
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true });
+          setOpen(true);
+        }}
+      >
+        <span className="panel-heading">
+          <span className="panel-title" id={id === "ghostdiedie" ? "projects" : undefined}>{title}</span>
+          <Maximize2 className="widget-icon" aria-hidden="true" />
+        </span>
+        {award && <span className="project-award">{award}</span>}
+        <img className="project-art" src={image} alt="" loading="lazy" />
+      </button>
+      {open && (
+        <DetailDialog
+          title={title}
+          closeLabel={copy.close}
+          onClose={() => setOpen(false)}
+          subtitle={award && <p className="project-award">{award}</p>}
+        >
+          <img className="detail-media project-art" src={image} alt="" />
+          <p className="detail-description">{description}</p>
+          <ul className="project-tags" aria-label={copy.technologies}>
+            {tags.map((tag) => <li key={tag}>{tag}</li>)}
+          </ul>
+          <div className="project-links">
+            {demoUrl && <a href={demoUrl} target="_blank" rel="noreferrer">{copy.play}</a>}
+            {videoUrl && <a href={videoUrl} target="_blank" rel="noreferrer">{copy.video}</a>}
+            {notePath && <Link to={notePath}>{copy.note}</Link>}
+            {githubUrl && <a href={githubUrl} target="_blank" rel="noreferrer">{copy.source}</a>}
+          </div>
+        </DetailDialog>
+      )}
+    </>
   );
 };

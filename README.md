@@ -22,7 +22,8 @@ Enable [YouTube Data API v3](https://developers.google.com/youtube/data/getting-
 and add a YouTube Data API key as the secret `YOUTUBE_API_KEY` in the Netlify
 Functions environment. Redeploy the site to apply the key. The function returns
 the four most recently added tracks from the shared playlist and caches them for
-10 minutes. The playlist currently has no page on the site.
+10 minutes. The home card shows those tracks with artwork and links to the
+playlist in YouTube Music.
 
 ## Daily Reflection
 
@@ -48,6 +49,25 @@ and `{{time}}`.
 
 Edit the portfolio sections in `src/components/`. Replace
 `public/minsoo-ku-resume.pdf` to update the downloadable resume at the same URL.
+
+### Home layout
+
+Keep the compact 42 px desktop navigation. The home grid has six equal
+columns on desktop. The introduction spans two, followed by Days alive,
+Education, and a two-column YouTube Music playlist. Experience spans two on
+the left of the second row, with Contact directly below. Content Creator
+and GhostDieDie sit above the portfolio project and RouteN in the middle
+columns. Technical skills spans two columns and two rows on the right and
+shows the full list by default.
+Keep the side margins even, with a slightly larger gap above the grid. On
+mobile, let cards grow with their content and stack in one column.
+
+On desktop, the six Experience cards sit in an even two-column, three-row
+grid. Match the left and right insets to the column gap, and keep the row
+spacing even vertically.
+Experience cards show the role, organization, and dates. Select a card to
+open its description and any available photo in a dialog over the home page.
+Project cards use the same dialog for descriptions, images, and links.
 
 ## Instagram activity on Netlify
 

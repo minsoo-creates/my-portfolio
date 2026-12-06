@@ -78,64 +78,53 @@ export const SkillsSection = () => {
   const { copy: { skills: copy }, locale } = useLocale();
   const [activeCategory, setActiveCategory] = useState("All Skills");
 
-  const filteredSkills = skills.filter(
-    (skill) => activeCategory === "All Skills" || skill.category === activeCategory
-  );
-
   return (
     <section id="skills" className="panel skills-panel" aria-labelledby="skills-title">
       <div className="panel-heading">
         <h2 id="skills-title" className="panel-title">{copy.heading}</h2>
         <Wrench className="widget-icon" aria-hidden="true" />
       </div>
-      <ul className="skill-preview">
-        {["Python", "TypeScript", "FastAPI", "React", "PostgreSQL", "Docker"].map((skill) => (
-          <li key={skill}>{skill}</li>
+      <div className="skill-filters" role="group" aria-label={copy.filters}>
+        {categories.map((category) => (
+          <button
+            key={category}
+            type="button"
+            aria-pressed={activeCategory === category}
+            onClick={() => setActiveCategory(category)}
+            className={ClassName(
+              "skill-filter",
+              activeCategory === category && "skill-filter-active"
+            )}
+          >
+            {locale === "ko" ? koreanCategories[category] : category}
+          </button>
+        ))}
+      </div>
+      <ul className="skill-grid">
+        {skills.map(({ name, description, icon, monochrome, Glyph, category }) => (
+          <li
+            className={ClassName(
+              "skill-card",
+              activeCategory !== "All Skills" && category !== activeCategory && "skill-card-filtered-out"
+            )}
+            key={name}
+          >
+            <div className="skill-card-heading">
+              {Glyph ? (
+                <Glyph aria-hidden="true" className="skill-glyph" />
+              ) : (
+                <img
+                  src={icon}
+                  alt=""
+                  className={ClassName(monochrome && "[.dark_&]:invert")}
+                />
+              )}
+              <h3 className="skill-name">{name}</h3>
+            </div>
+            <p className="skill-description">{locale === "ko" ? koreanDescriptions[description] : description}</p>
+          </li>
         ))}
       </ul>
-      <details className="skill-details">
-        <summary className="widget-summary">{copy.all} ({skills.length})</summary>
-        <div className="skill-filters">
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={activeCategory === category}
-              onClick={() => setActiveCategory(category)}
-              className={ClassName(
-                "skill-filter",
-                activeCategory === category && "skill-filter-active"
-              )}
-            >
-              {locale === "ko" ? koreanCategories[category] : category}
-            </button>
-          ))}
-        </div>
-
-        <div className="skill-grid">
-          {filteredSkills.map(({ name, description, icon, monochrome, Glyph }) => (
-            <div
-              key={name}
-              className="skill-card"
-            >
-              <div className="flex items-center gap-2">
-                {Glyph ? (
-                  <Glyph aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
-                ) : (
-                  <img
-                    src={icon}
-                    alt=""
-                    className={ClassName("h-5 w-5 shrink-0 object-contain", monochrome && "[.dark_&]:invert")}
-                  />
-                )}
-                <h3 className="skill-name">{name}</h3>
-              </div>
-
-              <p className="skill-description">{locale === "ko" ? koreanDescriptions[description] : description}</p>
-            </div>
-          ))}
-        </div>
-      </details>
     </section>
   );
 };

@@ -1,11 +1,12 @@
-import { GraduationCap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SkillsSection } from "../components/CodingSkillsSection";
 import { ContactSection } from "../components/ContactSection";
 import { DaysAliveSection } from "../components/DaysAliveSection";
 import { HeroSection } from "../components/HeroSection";
 import { InstagramSection } from "../components/InstagramSection";
-import { ProjectsSection } from "../components/ProjectsSection";
+import { MusicSection } from "../components/MusicSection";
+import { PhotographySection } from "../components/PhotographySection";
+import { ProjectCard } from "../components/ProjectCard";
 import { WorkExperienceSection } from "../components/WorkExperienceSection";
 import { useLocale } from "../lib/locale";
 
@@ -18,35 +19,36 @@ export const Home = () => {
     <div className="home-overview">
       <HeroSection />
       <DaysAliveSection />
-      <section id="education" className="panel education-panel" aria-labelledby="education-title">
+      <Link
+        to="/coursework"
+        id="education"
+        className="panel education-panel"
+        aria-labelledby="education-title"
+        aria-describedby="education-summary"
+      >
         <div className="panel-heading">
           <h2 id="education-title" className="panel-title">{copy.education.heading}</h2>
-          <GraduationCap className="widget-icon" aria-hidden="true" />
+          <img className="education-logo" src="/images/umd logo.svg" alt="" width="32" height="32" />
         </div>
-        <div className="education-summary">
+        <div id="education-summary" className="education-summary">
           <div>
             <p className="education-school">{copy.education.school}</p>
             <p className="quiet">{copy.education.degree}</p>
           </div>
           <div className="education-results">
-            <p className="education-gpa"><strong>{copy.education.gpa}</strong> <span>{educationGpa}</span></p>
+            <p className="education-gpa"><span className="quiet">{copy.education.gpa}</span> <strong>{educationGpa}</strong></p>
             <p className="quiet">{copy.education.attendance}</p>
+            <p className="quiet education-leave">{copy.education.militaryLeave}</p>
           </div>
         </div>
-        <p className="quiet education-leave">{copy.education.militaryLeave}</p>
-        <Link to="/coursework" className="site-button site-button-outline education-link">
-          {copy.education.coursework}
-        </Link>
-      </section>
+      </Link>
+      <PhotographySection />
+      <WorkExperienceSection />
       <InstagramSection />
-      <div className="home-details">
-        <WorkExperienceSection />
-        <ProjectsSection />
-        <div className="home-detail-column">
-          <SkillsSection />
-          <ContactSection />
-        </div>
-      </div>
+      <ProjectCard projectId="ghostdiedie" />
+      <SkillsSection />
+      <ContactSection />
+      <MusicSection />
     </div>
   );
 };

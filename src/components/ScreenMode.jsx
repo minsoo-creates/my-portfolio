@@ -12,10 +12,19 @@ export const ScreenMode = () => {
   }, [isDarkMode]);
 
   return (
-    <button type="button" className="icon-button theme-toggle"
-      aria-label={isDarkMode ? nav.light : nav.dark}
-      onClick={() => setIsDarkMode((dark) => !dark)}>
-      {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+    <button
+      type="button"
+      className="theme-toggle"
+      role="switch"
+      aria-label={nav.darkMode}
+      aria-checked={isDarkMode}
+      onClick={() => setIsDarkMode((dark) => !dark)}
+    >
+      <span className="theme-toggle-track" aria-hidden="true">
+        <span className="theme-toggle-thumb">
+          {isDarkMode ? <Moon size={12} /> : <Sun size={12} />}
+        </span>
+      </span>
     </button>
   );
 };

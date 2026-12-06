@@ -81,107 +81,74 @@ export const ContactSection = () => {
   const toastClassName = "relative flex items-center p-4 rounded-xl shadow-lg bg-card text-foreground";
 
   return (
-    <section id="contact" className="panel contact-panel">
-      <div className="contact-inner">
-        <div className="panel-heading">
-          <h2 className="panel-title">{copy.heading}</h2>
-          <MessageSquare className="widget-icon" aria-hidden="true" />
-        </div>
-        <p className="quiet">{copy.intro}</p>
-        <div className="contact-links">
-          <a href="mailto:ku.minsoo0314@gmail.com">
-            <Mail size={16} aria-hidden="true" /> ku.minsoo0314@gmail.com
-          </a>
-          <p><MapPin size={16} aria-hidden="true" /> {copy.address}</p>
-          <div className="contact-socials">
-            <a href="https://linkedin.com/in/minsooku" aria-label={social.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /></a>
-            <a href="https://github.com/minsoo-creates" aria-label={social.github} target="_blank" rel="noreferrer"><Github size={17} /></a>
-            <a href={instagramProfile} aria-label={social.instagram} target="_blank" rel="noreferrer"><Instagram size={17} /></a>
+    <section id="contact" className="panel contact-panel" aria-labelledby="contact-title">
+      <div className="panel-heading">
+        <h2 id="contact-title" className="panel-title">{copy.heading}</h2>
+        <MessageSquare className="widget-icon" aria-hidden="true" />
+      </div>
+      <div className="contact-layout">
+        <div className="contact-inner">
+          <p className="quiet">{copy.intro}</p>
+          <div className="contact-links">
+            <a href="mailto:ku.minsoo0314@gmail.com">
+              <Mail size={16} aria-hidden="true" /> ku.minsoo0314@gmail.com
+            </a>
+            <p><MapPin size={16} aria-hidden="true" /> {copy.address}</p>
+            <div className="contact-socials">
+              <a href="https://linkedin.com/in/minsooku" aria-label={social.linkedin} target="_blank" rel="noreferrer"><Linkedin size={22} aria-hidden="true" /></a>
+              <a href="https://github.com/minsoo-creates" aria-label={social.github} target="_blank" rel="noreferrer"><Github size={22} aria-hidden="true" /></a>
+              <a href={instagramProfile} aria-label={social.instagram} target="_blank" rel="noreferrer"><Instagram size={22} aria-hidden="true" /></a>
+            </div>
           </div>
         </div>
-        <details className="contact-form-details">
-          <summary className="widget-summary">{copy.form}</summary>
-          <div className="contact-form-body">
-            {!isSent ? (
-              <form className="space-y-4 w-full" onSubmit={handleSubmit}>
-
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium mb-2"
-                  >
-                    {copy.name}
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-muted-foreground"
-                    placeholder={name}
-                    disabled={isSubmitting}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium mb-2"
-                  >
-                    {copy.emailField}
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary placeholder:text-muted-foreground"
-                    placeholder="your@email.com"
-                    disabled={isSubmitting}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium mb-2"
-                  >
-                    {copy.message}
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-border bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none placeholder:text-muted-foreground"
-                    placeholder={copy.messageExample}
-                    disabled={isSubmitting}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="site-button site-button-primary w-full disabled:opacity-60"
-                >
-                  {isSubmitting ? copy.sending : copy.form}
-                  <Send size={16} />
-                </button>
-              </form>
-            ) : (
-              <div className="text-center">
-                <h3 className="text-xl font-medium mb-4 text-primary">
-                  {copy.sent}
-                </h3>
-              </div>
-            )}
-          </div>
-        </details>
+        {!isSent ? (
+          <form className="contact-form" aria-label={copy.form} onSubmit={handleSubmit}>
+            <label>
+              {copy.name}
+              <input
+                type="text"
+                name="name"
+                autoComplete="name"
+                required
+                value={formData.name}
+                onChange={handleChange}
+                placeholder={name}
+                disabled={isSubmitting}
+              />
+            </label>
+            <label>
+              {copy.emailField}
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="your@email.com"
+                disabled={isSubmitting}
+              />
+            </label>
+            <label>
+              {copy.message}
+              <textarea
+                name="message"
+                rows={3}
+                required
+                value={formData.message}
+                onChange={handleChange}
+                placeholder={copy.messageExample}
+                disabled={isSubmitting}
+              />
+            </label>
+            <button type="submit" disabled={isSubmitting} className="site-button site-button-primary disabled:opacity-60">
+              {isSubmitting ? copy.sending : copy.form}
+              <Send size={16} aria-hidden="true" />
+            </button>
+          </form>
+        ) : (
+          <p className="contact-sent" role="status">{copy.sent}</p>
+        )}
       </div>
 
       <ToastContainer
