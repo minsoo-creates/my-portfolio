@@ -42,11 +42,13 @@ function WebsiteViewsChart({ days, label, formatDate, formatViews }) {
       </svg>
       {points.map(({ date, views, x, y }) => {
         const description = `${formatDate(date)}: ${formatViews(views)}`;
+        const tooltipSide = x < chartWidth / 3 ? "start" : x > chartWidth * 2 / 3 ? "end" : undefined;
         return (
           <span
             key={date}
             className="website-views-point"
             data-single={points.length === 1 || undefined}
+            data-tooltip-side={tooltipSide}
             style={{ left: (x / chartWidth) * 100 + "%", top: (y / chartHeight) * 100 + "%" }}
             role="img"
             aria-label={description}

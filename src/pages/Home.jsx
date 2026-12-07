@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import { SkillsSection } from "../components/CodingSkillsSection";
 import { ContactSection } from "../components/ContactSection";
@@ -14,13 +15,42 @@ import { WorkExperienceSection } from "../components/WorkExperienceSection";
 import { useLocale } from "../lib/locale";
 
 const educationGpa = "3.72/4.00";
+let hasEnteredHome = false;
 
 export const Home = () => {
   const { copy } = useLocale();
   const websiteViews = useOutletContext();
+  const [entrance, setEntrance] = useState(() => hasEnteredHome ? undefined : "waiting");
+
+  useEffect(() => {
+    if (hasEnteredHome) return;
+
+    let frame;
+    function startWhenVisible() {
+      cancelAnimationFrame(frame);
+      if (document.visibilityState !== "visible") return;
+
+      // Let the starting pose paint before advancing the animation.
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          if (document.visibilityState !== "visible") return;
+          hasEnteredHome = true;
+          setEntrance("playing");
+          document.removeEventListener("visibilitychange", startWhenVisible);
+        });
+      });
+    }
+
+    document.addEventListener("visibilitychange", startWhenVisible);
+    startWhenVisible();
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", startWhenVisible);
+    };
+  }, []);
 
   return (
-    <div className="home-overview">
+    <div className="home-overview" data-entrance={entrance}>
       <HeroSection />
       <DaysAliveSection />
       <Link
