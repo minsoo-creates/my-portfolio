@@ -111,16 +111,20 @@ public entry contains a short name, purchase month, and an optional description.
 until its entry is approved for the site. The previous Google Sheet feed is
 documented in [the purchase feed guide](integrations/purchases/README.md).
 
-## ChatGPT token activity
+## AI coding activity
 
-The homepage reads daily totals from the site's Netlify Blobs store and uses
-the bundled snapshot until the first successful upload. On the Mac, keep the
-account signed in to the Codex CLI. The uploader sends only each day's date and
-token total. Codex authentication stays on the Mac.
+Run `npm run usage:refresh` on the Mac to update the bundled snapshot in
+`src/data/tokenUsage.json`. Keep the account signed in to the Codex CLI.
+Codex daily totals come from the CLI account API. Quota windows, reset times,
+and the plan tier come from the latest local Codex rollout with quota data.
+Claude Code uses deduplicated local session logs. Its totals include input,
+output, cache reads, and cache writes. The 5-hour and 7-day token totals are
+rolling windows ending at the snapshot time. The Claude logs do not provide
+quota percentages.
 
-Set the same randomly generated `TOKEN_ACTIVITY_SYNC_KEY` in the Mac's private
-`.env` file and the production Netlify project's Functions environment. Deploy
-the code once after setting the Netlify variable. To run a manual sync from the
-portfolio folder, run `npm run usage:sync`. After setup, each sync updates the
-live card without a Git push or redeploy. `npm run usage:refresh` still updates
-only the bundled snapshot for local use.
+The homepage uses the bundled snapshot and switches to the Netlify Blobs feed
+when it carries a newer or matching snapshot. Set the same randomly generated
+`TOKEN_ACTIVITY_SYNC_KEY` in the Mac's private `.env` file and the production
+Netlify project's Functions environment. Once deployed, `npm run usage:sync`
+uploads both providers' aggregates to Netlify Blobs. Logs and authentication
+remain on the Mac.

@@ -1,13 +1,11 @@
+import { Buffer } from "node:buffer";
 import { timingSafeEqual } from "node:crypto";
 import process from "node:process";
 import { getStore } from "@netlify/blobs";
-import { parseTokenActivityDays, parseTokenActivitySnapshot } from "../../src/data/tokenActivity.mjs";
+import { parseTokenActivitySnapshot, tokenActivityEasternDate } from "../../src/data/tokenActivity.mjs";
 
 const headers = { "Cache-Control": "no-store" };
 const blobKey = "daily-totals";
-const easternDate = new Intl.DateTimeFormat("sv-SE", {
-  dateStyle: "short", timeZone: "America/New_York",
-});
 
 function authorized(request) {
   const secret = process.env.TOKEN_ACTIVITY_SYNC_KEY;
@@ -35,21 +33,27 @@ export default async function tokenActivity(request) {
   if (!authorized(request)) return new Response(null, { status: 401, headers });
 
   const body = await request.text();
-  if (body.length > 24_576) return new Response(null, { status: 413, headers });
+  if (body.length > 49_152) return new Response(null, { status: 413, headers });
 
-  let days;
+  let snapshot;
   try {
-    days = parseTokenActivityDays(JSON.parse(body));
+    const data = JSON.parse(body);
+    if (Array.isArray(data)) {
+      const now = new Date();
+      snapshot = parseTokenActivitySnapshot({
+        asOf: now.toISOString().slice(0, 10), updatedOn: tokenActivityEasternDate(now), days: data,
+      });
+    } else {
+      const combined = parseTokenActivitySnapshot(data);
+      if (combined?.capturedAt) snapshot = combined;
+    }
   } catch {
     return new Response(null, { status: 400, headers });
   }
-
-  const now = new Date();
-  const asOf = now.toISOString().slice(0, 10);
-  if (!days || days.at(-1).date > asOf) return new Response(null, { status: 400, headers });
+  if (!snapshot) return new Response(null, { status: 400, headers });
 
   try {
-    await activityStore().setJSON(blobKey, { asOf, updatedOn: easternDate.format(now), days });
+    await activityStore().setJSON(blobKey, snapshot);
     return new Response(null, { status: 204, headers });
   } catch {
     return new Response(null, { status: 503, headers });

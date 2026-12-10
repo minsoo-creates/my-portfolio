@@ -13,6 +13,8 @@ import emailjs from "@emailjs/browser";
 import { format } from "date-fns";
 import { instagramProfile } from "../data/instagram.mjs";
 import { useLocale } from "../lib/locale";
+import { GlassButton } from "./liquid-glass/glass-button";
+import { GlassCard } from "./liquid-glass/glass-card";
 
 export const ContactSection = () => {
   const { copy: { contact: copy, social, name } } = useLocale();
@@ -80,7 +82,7 @@ export const ContactSection = () => {
   const toastClassName = "relative flex items-center p-4 rounded-xl shadow-lg bg-card text-foreground";
 
   return (
-    <section id="contact" className="panel contact-panel" aria-labelledby="contact-title">
+    <GlassCard id="contact" className="panel contact-panel pastel-glass rounded-[18px]" role="region" aria-labelledby="contact-title">
       <div className="panel-heading">
         <h2 id="contact-title" className="panel-title">{copy.heading}</h2>
         <MessageSquare className="widget-icon" aria-hidden="true" />
@@ -139,10 +141,17 @@ export const ContactSection = () => {
                 disabled={isSubmitting}
               />
             </label>
-            <button type="submit" disabled={isSubmitting} className="site-button site-button-primary disabled:opacity-60">
+            <GlassButton
+              type="submit"
+              material="tinted"
+              size="sm"
+              pull={false}
+              icon={<Send aria-hidden="true" />}
+              disabled={isSubmitting}
+              className="site-button contact-send rounded-[10px] disabled:opacity-60"
+            >
               {isSubmitting ? copy.sending : copy.form}
-              <Send size={16} aria-hidden="true" />
-            </button>
+            </GlassButton>
           </form>
         ) : (
           <p className="contact-sent" role="status">{copy.sent}</p>
@@ -163,6 +172,6 @@ export const ContactSection = () => {
         toastClassName={toastClassName}
         bodyClassName="text-sm font-medium"
       />
-    </section>
+    </GlassCard>
   );
 };

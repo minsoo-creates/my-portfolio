@@ -1,10 +1,14 @@
 import { spawn } from "node:child_process";
-import { writeFile } from "node:fs/promises";
+import { rename, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import process from "node:process";
 import { createInterface } from "node:readline";
 
 import { maxTokenActivityDays, parseTokenActivitySnapshot, tokenActivityEasternDate } from "../src/data/tokenActivity.mjs";
+import { readClaudeActivity, readCodexQuota } from "./read-token-activity-logs.mjs";
 
-const output = new URL("../src/data/codexUsage.json", import.meta.url);
+const output = new URL("../src/data/tokenUsage.json", import.meta.url);
 const publish = process.argv.includes("--publish");
 const syncKey = process.env.TOKEN_ACTIVITY_SYNC_KEY;
 const syncUrl = "https://minsooku.netlify.app/.netlify/functions/token-activity";
@@ -50,7 +54,13 @@ async function readDailyUsage() {
 const now = new Date();
 const asOf = now.toISOString().slice(0, 10);
 const updatedOn = tokenActivityEasternDate(now);
-const buckets = await readDailyUsage();
+const codexHome = process.env.CODEX_HOME || join(homedir(), ".codex");
+const claudeHome = process.env.CLAUDE_CONFIG_DIR || join(homedir(), ".claude");
+const [buckets, quota, claude] = await Promise.all([
+  readDailyUsage(),
+  readCodexQuota(join(codexHome, "sessions"), now),
+  readClaudeActivity(join(claudeHome, "projects"), now),
+]);
 const days = buckets
   .filter(({ startDate, tokens }) => (
     typeof startDate === "string"
@@ -63,20 +73,24 @@ const days = buckets
   .slice(-maxTokenActivityDays)
   .map(({ startDate, tokens }) => ({ date: startDate, tokens }));
 
-const snapshot = parseTokenActivitySnapshot({ asOf, updatedOn, days });
-if (!snapshot) throw new Error("Codex returned no valid daily totals. The previous snapshot was kept.");
+const snapshot = parseTokenActivitySnapshot({ asOf, updatedOn, days, capturedAt: now.toISOString(), quota, claude });
+if (!snapshot) throw new Error("Usage data did not pass validation. The previous snapshot was kept.");
+
+const summary = days.length + " Codex days and " + claude.days.length + " Claude Code days.";
 
 if (publish) {
   const response = await fetch(syncUrl, {
     method: "PUT",
     headers: { Authorization: "Bearer " + syncKey, "Content-Type": "application/json" },
-    body: JSON.stringify(snapshot.days),
+    body: JSON.stringify(snapshot),
     signal: AbortSignal.timeout(10_000),
     redirect: "error",
   });
   if (!response.ok) throw new Error("Token activity upload failed (HTTP " + response.status + ").");
-  console.log("Synced " + snapshot.days.length + " daily totals to Netlify.");
+  console.log("Synced usage to Netlify with " + summary);
 } else {
-  await writeFile(output, JSON.stringify(snapshot, null, 2) + "\n");
-  console.log("Updated the homepage snapshot with " + snapshot.days.length + " daily totals.");
+  const pendingOutput = new URL("./tokenUsage." + process.pid + ".tmp", output);
+  await writeFile(pendingOutput, JSON.stringify(snapshot, null, 2) + "\n");
+  await rename(pendingOutput, output);
+  console.log("Updated the homepage snapshot with " + summary);
 }

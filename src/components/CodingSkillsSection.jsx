@@ -2,6 +2,8 @@ import { Cable, Database, Network, Wrench } from "lucide-react";
 import { useState } from "react";
 import { ClassName } from "@/lib/utils";
 import { useLocale } from "../lib/locale";
+import { GlassButton } from "./liquid-glass/glass-button";
+import { GlassCard } from "./liquid-glass/glass-card";
 
 const skillsByCategory = {
   Languages: [
@@ -79,25 +81,25 @@ export const SkillsSection = () => {
   const [activeCategory, setActiveCategory] = useState("All Skills");
 
   return (
-    <section id="skills" className="panel skills-panel" aria-labelledby="skills-title">
+    <GlassCard id="skills" className="panel skills-panel pastel-glass rounded-[18px]" role="region" aria-labelledby="skills-title">
       <div className="panel-heading">
         <h2 id="skills-title" className="panel-title">{copy.heading}</h2>
         <Wrench className="widget-icon" aria-hidden="true" />
       </div>
       <div className="skill-filters" role="group" aria-label={copy.filters}>
         {categories.map((category) => (
-          <button
+          <GlassButton
             key={category}
             type="button"
+            material="tinted"
+            size="sm"
+            pull={false}
             aria-pressed={activeCategory === category}
             onClick={() => setActiveCategory(category)}
-            className={ClassName(
-              "skill-filter",
-              activeCategory === category && "skill-filter-active"
-            )}
+            className="skill-filter rounded-lg"
           >
             {locale === "ko" ? koreanCategories[category] : category}
-          </button>
+          </GlassButton>
         ))}
       </div>
       <ul className="skill-grid">
@@ -125,6 +127,6 @@ export const SkillsSection = () => {
           </li>
         ))}
       </ul>
-    </section>
+    </GlassCard>
   );
 };

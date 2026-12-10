@@ -4,6 +4,7 @@ import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { copyByLocale } from "./data/copy";
 import { ghostDieDieNote } from "./data/ghostDieDieNote";
+import { prepareGlassPress } from "./lib/glassPress";
 import { LocaleContext } from "./lib/locale";
 import { Coursework } from "./pages/Coursework";
 import { DailyReflection } from "./pages/DailyReflection";
@@ -29,6 +30,15 @@ function PortfolioLayout() {
   const title = page ? `${page.title} | ${copy.name}` : copy.pageTitle;
   const description = page?.description ?? copy.pageDescription;
   const shouldTrackView = pathname === "/" || Boolean(page);
+
+  useEffect(() => {
+    document.addEventListener("pointerdown", prepareGlassPress, true);
+    document.addEventListener("click", prepareGlassPress, true);
+    return () => {
+      document.removeEventListener("pointerdown", prepareGlassPress, true);
+      document.removeEventListener("click", prepareGlassPress, true);
+    };
+  }, []);
 
   useEffect(() => {
     if (!shouldTrackView || trackedPath.current === pathname) return;

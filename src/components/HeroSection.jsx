@@ -1,10 +1,11 @@
 import { Github, Linkedin } from "lucide-react";
 import { useLocale } from "../lib/locale";
+import { GlassCard } from "./liquid-glass/glass-card";
 
 export const HeroSection = () => {
   const { copy } = useLocale();
   return (
-    <section id="hero" className="panel hero-panel" aria-labelledby="hero-title">
+    <GlassCard id="hero" className="panel hero-panel pastel-glass rounded-[18px]" role="region" aria-labelledby="hero-title">
       <div className="hero-identity" id="about">
         <div className="hero-portrait">
           <img src="/images/minsoo-ku-portrait.webp" alt="" width="768" height="1024" fetchPriority="high" />
@@ -30,6 +31,6 @@ export const HeroSection = () => {
           </a>
         </div>
       </div>
-    </section>
+    </GlassCard>
   );
 };

@@ -54,6 +54,15 @@ export default defineConfig(({ mode }) => {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes("/src/components/liquid-glass/")) return "liquid-glass";
+          },
+        },
+      },
+    },
     server: {
       port: 3000,
       open: true, // opens browser automatically

@@ -1,5 +1,6 @@
 import { Briefcase, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { GLASS_PRESS_HOLD_MS } from "../lib/glassPress";
 import { useLocale } from "../lib/locale";
 import { DetailDialog } from "./DetailDialog";
 
@@ -161,7 +162,22 @@ const experiences = [
 export const WorkExperienceSection = () => {
   const { copy, locale } = useLocale();
   const [selected, setSelected] = useState(null);
+  const openTimer = useRef();
   const detail = locale === "ko" ? selected?.ko : selected;
+
+  useEffect(() => () => window.clearTimeout(openTimer.current), []);
+
+  function openExperience(event, experience) {
+    event.currentTarget.focus();
+    window.clearTimeout(openTimer.current);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSelected(experience);
+      return;
+    }
+
+    openTimer.current = window.setTimeout(() => setSelected(experience), GLASS_PRESS_HOLD_MS);
+  }
 
   return (
     <section id="experience" className="panel experience-panel" aria-labelledby="experience-title">
@@ -179,10 +195,7 @@ export const WorkExperienceSection = () => {
                 type="button"
                 className="experience-item"
                 aria-haspopup="dialog"
-                onClick={(event) => {
-                  event.currentTarget.focus();
-                  setSelected(experience);
-                }}
+                onClick={(event) => openExperience(event, experience)}
               >
                 <span className="experience-label">
                   <span className="experience-role">{shortRole ?? role}</span>
