@@ -242,10 +242,7 @@ export const TokenActivitySection = () => {
       .then((data) => {
         const current = parseTokenActivitySnapshot(data?.snapshot);
         if (controller.signal.aborted || !current) return;
-        const newer = current.capturedAt
-          ? current.capturedAt >= fallback.capturedAt
-          : current.asOf > fallback.asOf;
-        if (newer) setSnapshot(current);
+        if (current.updatedOn >= fallback.updatedOn) setSnapshot(current);
       })
       .catch(() => {}); // Keep the bundled snapshot when the live feed is unavailable.
     return () => controller.abort();

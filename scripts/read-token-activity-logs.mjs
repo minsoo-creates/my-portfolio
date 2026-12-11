@@ -1,13 +1,9 @@
 import { createReadStream } from "node:fs";
-import { readdir, stat } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 
-import {
-  claudeActivityHours, isClaudeModel, maxTokenActivityDays, tokenActivityEasternDate,
-} from "../src/data/tokenActivity.mjs";
-
-const hourMs = 3_600_000;
+import { maxTokenActivityDays, tokenActivityEasternDate } from "../src/data/tokenActivity.mjs";
 
 async function* logFiles(directory, matches) {
   let entries;
@@ -38,56 +34,7 @@ async function* logEntries(path, markers) {
   }
 }
 
-function quotaWindow(entry) {
-  if (!Number.isSafeInteger(entry?.window_minutes) || entry.window_minutes <= 0 || entry.window_minutes > 44_640 ||
-      !Number.isFinite(entry.used_percent) || entry.used_percent < 0 || entry.used_percent > 100) return null;
-  const resetsAt = Number.isFinite(entry.resets_at) ? new Date(entry.resets_at * 1000) : null;
-  return {
-    minutes: entry.window_minutes,
-    usedPercent: entry.used_percent,
-    resetsAt: resetsAt && Number.isFinite(resetsAt.getTime()) ? resetsAt.toISOString() : null,
-  };
-}
-
-export async function readCodexQuota(root, now) {
-  const logs = [];
-  for await (const path of logFiles(root, (name) => /^rollout-.*\.jsonl$/.test(name))) {
-    logs.push({ path, modifiedAt: (await stat(path)).mtimeMs });
-  }
-  logs.sort((a, b) => b.modifiedAt - a.modifiedAt);
-
-  let latest = null;
-  let observed = 0;
-  for (const { path, modifiedAt } of logs) {
-    // Older files cannot contain a newer event than their last write.
-    if (modifiedAt + 1000 < observed) break;
-    for await (const row of logEntries(path, ['"token_count"', '"rate_limits"'])) {
-      const limits = row?.payload?.rate_limits;
-      if (row?.type !== "event_msg" || row.payload.type !== "token_count" ||
-          !limits || (limits.limit_id && limits.limit_id !== "codex")) continue;
-
-      const time = Date.parse(row.timestamp);
-      if (!Number.isFinite(time) || time <= observed || time > now.getTime()) continue;
-
-      const windows = new Map();
-      for (const entry of [limits.primary, limits.secondary]) {
-        const window = quotaWindow(entry);
-        if (window) windows.set(window.minutes, window);
-      }
-      if (!windows.size) continue;
-
-      observed = time;
-      latest = {
-        observedAt: new Date(time).toISOString(),
-        plan: limits.plan_type ?? null,
-        windows: [...windows.values()],
-      };
-    }
-  }
-  return latest;
-}
-
-export async function readClaudeActivity(root, now) {
+export async function readClaudeDailyTotals(root, now) {
   const requests = new Map();
   for await (const path of logFiles(root, (name) => name.endsWith(".jsonl"))) {
     for await (const row of logEntries(path, ['"assistant"', '"usage"'])) {
@@ -107,32 +54,19 @@ export async function readClaudeActivity(root, now) {
       requests.set(key, {
         time: Math.min(previous?.time ?? time, time),
         tokens: Math.max(previous?.tokens ?? 0, tokens),
-        model: isClaudeModel(row.message.model) ? row.message.model : previous?.model,
       });
     }
   }
-
-  if (!requests.size) return { days: [], models: [], recent: null };
 
   const firstDay = new Date(tokenActivityEasternDate(now) + "T00:00:00Z");
   firstDay.setUTCDate(firstDay.getUTCDate() - maxTokenActivityDays + 1);
   const firstDate = firstDay.toISOString().slice(0, 10);
   const days = new Map();
-  const models = new Map();
-  const recent = Object.fromEntries(claudeActivityHours.map((hours) => [hours, 0]));
-  for (const { time, tokens, model } of requests.values()) {
+  for (const { time, tokens } of requests.values()) {
     const date = tokenActivityEasternDate(new Date(time));
     if (date < firstDate) continue;
     days.set(date, (days.get(date) ?? 0) + tokens);
-    if (model) models.set(model, (models.get(model) ?? 0) + tokens);
-    for (const hours of claudeActivityHours) {
-      if (time > now.getTime() - hours * hourMs) recent[hours] += tokens;
-    }
   }
 
-  return {
-    days: [...days].sort(([a], [b]) => a.localeCompare(b)).map(([date, tokens]) => ({ date, tokens })),
-    models: [...models].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([model]) => model),
-    recent: days.size ? recent : null,
-  };
+  return [...days].sort(([a], [b]) => a.localeCompare(b)).map(([date, tokens]) => ({ date, tokens }));
 }

@@ -547,18 +547,6 @@
       "tokens": 31347495
     }
   ],
-  "capturedAt": "2026-12-10T05:27:28.855Z",
-  "quota": {
-    "observedAt": "2026-12-10T05:27:15.845Z",
-    "plan": "prolite",
-    "windows": [
-      {
-        "minutes": 10080,
-        "usedPercent": 25,
-        "resetsAt": "2026-12-12T23:44:45.000Z"
-      }
-    ]
-  },
   "claude": {
     "days": [
       {
@@ -569,14 +557,6 @@
         "date": "2026-12-10",
         "tokens": 1012454
       }
-    ],
-    "models": [
-      "claude-opus-5-5",
-      "claude-haiku-5-5"
-    ],
-    "recent": {
-      "5": 6959867,
-      "168": 6959867
-    }
+    ]
   }
 }

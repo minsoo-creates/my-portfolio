@@ -38,15 +38,14 @@ export default async function tokenActivity(request) {
   let snapshot;
   try {
     const data = JSON.parse(body);
-    if (Array.isArray(data)) {
-      const now = new Date();
-      snapshot = parseTokenActivitySnapshot({
-        asOf: now.toISOString().slice(0, 10), updatedOn: tokenActivityEasternDate(now), days: data,
-      });
-    } else {
-      const combined = parseTokenActivitySnapshot(data);
-      if (combined?.capturedAt) snapshot = combined;
-    }
+    const totals = Array.isArray(data) ? { days: data } : data;
+    const now = new Date();
+    snapshot = parseTokenActivitySnapshot({
+      asOf: now.toISOString().slice(0, 10),
+      updatedOn: tokenActivityEasternDate(now),
+      days: totals?.days,
+      claude: totals?.claude,
+    });
   } catch {
     return new Response(null, { status: 400, headers });
   }

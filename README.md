@@ -115,16 +115,14 @@ documented in [the purchase feed guide](integrations/purchases/README.md).
 
 Run `npm run usage:refresh` on the Mac to update the bundled snapshot in
 `src/data/tokenUsage.json`. Keep the account signed in to the Codex CLI.
-Codex daily totals come from the CLI account API. Quota windows, reset times,
-and the plan tier come from the latest local Codex rollout with quota data.
-Claude Code uses deduplicated local session logs. Its totals include input,
-output, cache reads, and cache writes. The 5-hour and 7-day token totals are
-rolling windows ending at the snapshot time. The Claude logs do not provide
-quota percentages.
+Codex daily totals come from the CLI account API. Claude Code totals come from
+deduplicated local session logs and include input, output, cache reads, and
+cache writes.
 
 The homepage uses the bundled snapshot and switches to the Netlify Blobs feed
 when it carries a newer or matching snapshot. Set the same randomly generated
 `TOKEN_ACTIVITY_SYNC_KEY` in the Mac's private `.env` file and the production
 Netlify project's Functions environment. Once deployed, `npm run usage:sync`
-uploads both providers' aggregates to Netlify Blobs. Logs and authentication
-remain on the Mac.
+uploads only each provider's dates and daily token totals to Netlify Blobs.
+Netlify sets the snapshot date when it accepts an upload. Logs and account
+credentials remain on the Mac.
