@@ -1,5 +1,5 @@
 import { createReadStream } from "node:fs";
-import { readdir } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 
@@ -32,6 +32,53 @@ async function* logEntries(path, markers) {
       // The process writing a log can still be appending its final line.
     }
   }
+}
+
+export async function readCodexDailyTotals(root, dates) {
+  if (!dates.size) return new Map();
+
+  const earliest = [...dates].sort()[0];
+  // Eastern midnight is later than UTC midnight. This cutoff keeps files that
+  // could contain activity on the first missing day, including older sessions.
+  const cutoff = Date.parse(earliest + "T00:00:00Z");
+  const totals = new Map();
+  const seenEvents = new Set();
+  for (const folder of ["sessions", "archived_sessions"]) {
+    const directory = join(root, folder);
+    for await (const path of logFiles(directory, (name) => /^rollout-.*\.jsonl$/.test(name))) {
+      try {
+        if ((await stat(path)).mtimeMs < cutoff) continue;
+        let previousTotal = null;
+        for await (const row of logEntries(path, ['"token_count"', '"total_token_usage"'])) {
+          if (row?.type !== "event_msg" || row.payload?.type !== "token_count") continue;
+          const time = Date.parse(row.timestamp);
+          const info = row.payload.info;
+          const total = info?.total_token_usage?.total_tokens;
+          const last = info?.last_token_usage?.total_tokens;
+          if (!Number.isFinite(time) || !Number.isSafeInteger(total) || total < 0) continue;
+          if (previousTotal !== null && total <= previousTotal) continue;
+
+          // A resumed rollout can start with tokens from earlier turns.
+          const firstIncrement = Number.isSafeInteger(last) && last >= 0 ? Math.min(last, total) : total;
+          const increment = previousTotal === null ? firstIncrement : total - previousTotal;
+          previousTotal = total;
+          if (!increment) continue;
+
+          const date = tokenActivityEasternDate(new Date(time));
+          if (!dates.has(date)) continue;
+          // Archived copies and forked logs can contain the original event.
+          const eventKey = JSON.stringify([time, total, last ?? null]);
+          if (seenEvents.has(eventKey)) continue;
+          seenEvents.add(eventKey);
+          totals.set(date, (totals.get(date) ?? 0) + increment);
+        }
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+        // An active rollout may move to the archive while files are scanned.
+      }
+    }
+  }
+  return totals;
 }
 
 export async function readClaudeDailyTotals(root, now) {

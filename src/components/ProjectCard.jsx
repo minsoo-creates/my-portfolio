@@ -1,9 +1,12 @@
 import { Maximize2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { firstRunCaseStudy } from "../data/firstRunCaseStudy";
 import { ghostDieDieNote } from "../data/ghostDieDieNote";
+import { GLASS_PRESS_HOLD_MS } from "../lib/glassPress";
 import { useLocale } from "../lib/locale";
 import { DetailDialog } from "./DetailDialog";
+import { FirstRunCaseStudy } from "./FirstRunCaseStudy";
 
 const projects = [
   {
@@ -30,6 +33,12 @@ const projects = [
     demoUrl: "https://ghostdiedie.surf/",
     videoUrl: "https://youtu.be/Ay273uz5BpE",
     notePath: ghostDieDieNote.path,
+  },
+  {
+    id: "firstrun",
+    title: "FirstRun",
+    ko: { title: "FirstRun" },
+    image: "/images/umd logo.svg",
   },
   {
     id: "routen",
@@ -69,36 +78,59 @@ const projects = [
   },
 ];
 
-/** @param {{ projectId: "ghostdiedie" | "routen" | "portfolio" }} props */
+/** @param {{ projectId: "ghostdiedie" | "firstrun" | "routen" | "portfolio" }} props */
 // eslint-disable-next-line react/prop-types -- The project ID is typed above.
 export const ProjectCard = ({ projectId }) => {
   const { copy: { projects: copy }, locale } = useLocale();
   const [open, setOpen] = useState(false);
+  const openTimer = useRef();
   const project = projects.find(({ id }) => id === projectId);
   const { id, image, award, tags, demoUrl, videoUrl, githubUrl, notePath } = project;
   const { title, highlights } = locale === "ko" ? project.ko : project;
-  const hasCover = id === "ghostdiedie";
+  const isFirstRun = id === "firstrun";
+  const hasCover = id === "ghostdiedie" || isFirstRun;
+  const projectType = isFirstRun ? firstRunCaseStudy[locale].projectType : null;
+  const subtitle = projectType ? `INST 104 · ${projectType}` : award;
+  const tileVariant = hasCover ? "project-tile-cover" : `project-tile-${id}`;
+
+  useEffect(() => () => window.clearTimeout(openTimer.current), []);
+
+  function openProject(event) {
+    event.currentTarget.focus({ preventScroll: true });
+    if (!isFirstRun || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOpen(true);
+      return;
+    }
+
+    window.clearTimeout(openTimer.current);
+    openTimer.current = window.setTimeout(() => setOpen(true), GLASS_PRESS_HOLD_MS);
+  }
 
   return (
     <>
       <button
         type="button"
-        className={hasCover ? "panel project-tile project-tile-cover" : "panel project-tile"}
+        className={`panel project-tile ${tileVariant}${isFirstRun ? " project-tile-firstrun" : ""}`}
         id={`project-${id}`}
         aria-haspopup="dialog"
-        onClick={(event) => {
-          event.currentTarget.focus({ preventScroll: true });
-          setOpen(true);
-        }}
+        onClick={openProject}
       >
         {hasCover ? (
           <>
             <span className="panel-heading">
-              <span id="projects" className="panel-title">{title}</span>
+              <span id={isFirstRun ? undefined : "projects"} className="panel-title">{title}</span>
             </span>
-            {award && <span className="project-award">{award}</span>}
-            <span className="project-cover-art" style={{ "--project-image": `url("${image}")` }} aria-hidden="true">
-              <img className="project-cover-logo" src={image} alt="" loading="lazy" />
+            {subtitle && (
+              <span className="project-award">
+                {projectType ? <>INST 104<span className="firstrun-cover-type"> · {projectType}</span></> : subtitle}
+              </span>
+            )}
+            <span
+              className="project-cover-art"
+              style={isFirstRun ? undefined : { "--project-image": `url("${image}")` }}
+              aria-hidden="true"
+            >
+              <img className={isFirstRun ? "firstrun-cover-logo" : "project-cover-logo"} src={image} alt="" loading="lazy" />
             </span>
           </>
         ) : (
@@ -108,7 +140,7 @@ export const ProjectCard = ({ projectId }) => {
                 <span className="panel-title">{title}</span>
                 <Maximize2 className="widget-icon" aria-hidden="true" />
               </span>
-              {award && <span className="project-award">{award}</span>}
+              {subtitle && <span className="project-award">{subtitle}</span>}
             </span>
             <img className="project-art" src={image} alt="" loading="lazy" />
           </>
@@ -119,21 +151,25 @@ export const ProjectCard = ({ projectId }) => {
           title={title}
           closeLabel={copy.close}
           onClose={() => setOpen(false)}
-          subtitle={award && <p className="project-award">{award}</p>}
+          subtitle={subtitle && <p className="project-award">{subtitle}</p>}
         >
-          <ul className="detail-description detail-highlights">
-            {highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-          </ul>
-          <img className="detail-media project-art" src={image} alt="" />
-          <ul className="project-tags" aria-label={copy.technologies}>
-            {tags.map((tag) => <li key={tag}>{tag}</li>)}
-          </ul>
-          <div className="project-links">
-            {demoUrl && <a href={demoUrl} target="_blank" rel="noreferrer">{copy.play}</a>}
-            {videoUrl && <a href={videoUrl} target="_blank" rel="noreferrer">{copy.video}</a>}
-            {notePath && <Link to={notePath}>{copy.note}</Link>}
-            {githubUrl && <a href={githubUrl} target="_blank" rel="noreferrer">{copy.source}</a>}
-          </div>
+          {isFirstRun ? <FirstRunCaseStudy /> : (
+            <>
+              <ul className="detail-description detail-highlights">
+                {highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+              </ul>
+              <img className="detail-media project-art" src={image} alt="" />
+              <ul className="project-tags" aria-label={copy.technologies}>
+                {tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+              <div className="project-links">
+                {demoUrl && <a href={demoUrl} target="_blank" rel="noreferrer">{copy.play}</a>}
+                {videoUrl && <a href={videoUrl} target="_blank" rel="noreferrer">{copy.video}</a>}
+                {notePath && <Link to={notePath}>{copy.note}</Link>}
+                {githubUrl && <a href={githubUrl} target="_blank" rel="noreferrer">{copy.source}</a>}
+              </div>
+            </>
+          )}
         </DetailDialog>
       )}
     </>

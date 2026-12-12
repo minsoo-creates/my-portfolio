@@ -8,7 +8,6 @@ import { InstagramSection } from "../components/InstagramSection";
 import { MusicSection } from "../components/MusicSection";
 import { PhotographySection } from "../components/PhotographySection";
 import { ProjectCard } from "../components/ProjectCard";
-import { PurchasesSection } from "../components/PurchasesSection";
 import { TokenActivitySection } from "../components/TokenActivitySection";
 import { WebsiteViewsSection } from "../components/WebsiteViewsSection";
 import { WorkExperienceSection } from "../components/WorkExperienceSection";
@@ -84,7 +83,7 @@ export const Home = () => {
       <MusicSection />
       <ContactSection />
       <WebsiteViewsSection data={websiteViews} />
-      <PurchasesSection />
+      <ProjectCard projectId="firstrun" />
     </div>
   );
 };

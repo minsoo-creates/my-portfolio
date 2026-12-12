@@ -115,9 +115,11 @@ documented in [the purchase feed guide](integrations/purchases/README.md).
 
 Run `npm run usage:refresh` on the Mac to update the bundled snapshot in
 `src/data/tokenUsage.json`. Keep the account signed in to the Codex CLI.
-Codex daily totals come from the CLI account API. Claude Code totals come from
-deduplicated local session logs and include input, output, cache reads, and
-cache writes.
+Codex daily totals come from the CLI account API. For completed Eastern Time
+dates with no official total yet, the Mac estimates usage from local Codex
+rollouts. The next sync replaces a local estimate when the API returns that
+date. Claude Code totals come from deduplicated local session logs and include
+input, output, cache reads, and cache writes.
 
 The homepage uses the bundled snapshot and switches to the Netlify Blobs feed
 when it carries a newer or matching snapshot. Set the same randomly generated
