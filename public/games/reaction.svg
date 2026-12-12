@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 152">
+<defs>
+<linearGradient id="side" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#6e589b"/><stop offset="50%" stop-color="#b09fdc"/><stop offset="100%" stop-color="#614696"/></linearGradient>
+<linearGradient id="base" x1="0" x2="0.6" y1="0" y2="1"><stop offset="0%" stop-color="#fff8ff"/><stop offset="100%" stop-color="#cbc3f7"/></linearGradient>
+<linearGradient id="button" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#7b4ac2"/><stop offset="50%" stop-color="#b077ff"/><stop offset="100%" stop-color="#7740b6"/></linearGradient>
+<linearGradient id="top" x1="0" x2="0.6" y1="0" y2="1"><stop offset="0%" stop-color="#e2bdff"/><stop offset="100%" stop-color="#b379ff"/></linearGradient>
+<linearGradient id="boltFace" x1="0" x2="0.6" y1="0" y2="1"><stop offset="0%" stop-color="#fffba5"/><stop offset="50%" stop-color="#ffcc30"/><stop offset="100%" stop-color="#ffad19"/></linearGradient>
+
+</defs>
+
+<path d="M24 100V111C24 154 156 154 156 111V100" fill="url(#side)"/>
+<ellipse cx="90" cy="100" rx="66" ry="32" fill="url(#base)" stroke="#ece3ff" stroke-width="2"/>
+<ellipse cx="90" cy="97" rx="52" ry="25" fill="#60449c"/>
+<path d="M44 81V96C44 124 136 124 136 96V82" fill="url(#button)"/>
+<ellipse cx="90" cy="81" rx="46" ry="23" fill="url(#top)" stroke="#e5d3ff" stroke-width="2"/>
+<path d="M53 81Q58 71 79 69" stroke="#fff" opacity=".68" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path id="bolt" d="M91 12L65 51Q63 56 69 57L87 58L78 84Q76 92 84 86L120 43Q124 38 116 37L100 36L114 13Q116 8 110 8H98Q93 8 91 12Z" fill="#ce7617" stroke="#ce7617" stroke-width="3.5" stroke-linejoin="round"/>
+<path transform="translate(0 -4)" d="M91 12L65 51Q63 56 69 57L87 58L78 84Q76 92 84 86L120 43Q124 38 116 37L100 36L114 13Q116 8 110 8H98Q93 8 91 12Z" fill="url(#boltFace)" stroke="#fff5b9" stroke-width="2.5"/>
+<path d="M42 57L29 54M53 39L46 28M136 57L150 49" stroke="#a778e2" stroke-width="5" stroke-linecap="round"/>
+<path fill="#fff" transform="translate(130 20) scale(0.8)" d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11"/>
+</svg>

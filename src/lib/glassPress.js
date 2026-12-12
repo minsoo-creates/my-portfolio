@@ -1,7 +1,7 @@
 const glassControls = [
   ".site-button:not([data-glass-host])", ".icon-button", ".experience-item",
   ".theme-toggle", ".site-nav a", ".language-options button", ".contact-socials a",
-  ".project-links a", ".home-overview > :is(a, button).panel",
+  ".game-card", ".project-links a", ".home-overview > :is(a, button).panel",
 ].join(", ");
 
 export const GLASS_PRESS_HOLD_MS = 150;

@@ -27,8 +27,10 @@ export const copyByLocale = {
       home: "Home",
       coursework: "Coursework",
       reflection: "Daily Reflection",
+      games: "Mini Games",
       darkMode: "Dark mode",
     },
+    gamesIntro: "One phone, 2–8 friends. Who’s buying coffee?",
     coursework: {
       heading: "Coursework",
       intro: "What I studied in computer science, mathematics, and statistics at the University of Maryland.",
@@ -177,8 +179,10 @@ export const copyByLocale = {
       home: "홈",
       coursework: "수강 과목",
       reflection: "하루 회고",
+      games: "미니 게임",
       darkMode: "다크 모드",
     },
+    gamesIntro: "휴대폰 한 대로 2~8명이 함께 즐겨요. 오늘 커피는 누가 쏠까요?",
     coursework: {
       heading: "수강 과목",
       intro: "메릴랜드대학교에서 공부한 컴퓨터과학, 수학, 통계학 과목과 배운 내용을 정리했습니다.",

@@ -1,4 +1,4 @@
-import { BookOpen, Check, House, Languages, NotebookPen } from "lucide-react";
+import { BookOpen, Check, Gamepad2, House, Languages, NotebookPen } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
 import { ScreenMode } from "./ScreenMode";
@@ -41,6 +41,7 @@ export const Navbar = () => {
           <NavLink to="/" end><House aria-hidden="true" />{nav.home}</NavLink>
           <NavLink to="/coursework" end><BookOpen aria-hidden="true" />{nav.coursework}</NavLink>
           <NavLink to="/daily-reflection" end><NotebookPen aria-hidden="true" />{nav.reflection}</NavLink>
+          <NavLink to="/mini-games" end><Gamepad2 aria-hidden="true" />{nav.games}</NavLink>
         </nav>
         <div className="header-controls">
           <details

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 162">
+<defs>
+<linearGradient id="glass" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#1c957e"/><stop offset="25%" stop-color="#60e6be"/><stop offset="50%" stop-color="#25c396"/><stop offset="75%" stop-color="#0e9d7d"/><stop offset="100%" stop-color="#087468"/></linearGradient>
+<linearGradient id="label" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#f6b345"/><stop offset="33%" stop-color="#fff2aa"/><stop offset="67%" stop-color="#ffe480"/><stop offset="100%" stop-color="#e8a243"/></linearGradient>
+<linearGradient id="cap" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#df5039"/><stop offset="33%" stop-color="#ffa88a"/><stop offset="67%" stop-color="#f16c53"/><stop offset="100%" stop-color="#c3443a"/></linearGradient>
+
+</defs>
+
+<path d="M23 9H49L50 39C50 53 66 55 66 74V145Q66 156 54 156H18Q6 156 6 145V74C6 55 22 53 22 39Z" fill="url(#glass)" stroke="#1b997d" stroke-width="2"/>
+<path d="M25 46Q24 53 17 60Q11 66 11 77V135Q11 146 16 147" stroke="#d1fff1" opacity=".73" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M58 67Q61 71 61 81V141Q61 149 52 149H22" fill="none" stroke="#0d6b63" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+<path d="M27 22V34" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<path d="M6 82Q36 88 66 82V128Q36 133 6 128Z" fill="url(#label)"/>
+<circle cx="36" cy="106" r="19" fill="#168972"/><circle cx="36" cy="104" r="19" fill="#20b488" stroke="#fff7da" stroke-width="2.5"/>
+<path d="M0 -26 Q2 -26 4 -22 L10 -11 L23 -9 Q29 -8 25 -3 L15 7 L17 20 Q18 26 12 23 L0 17 L-13 23 Q-18 25 -17 20 L-15 7 L-25 -3 Q-30 -9 -23 -9 L-10 -11 L-4 -22 Q-2 -26 0 -26Z" transform="translate(36 104) scale(.49)" fill="#fff8db"/>
+<rect x="19" y="5" width="34" height="12" rx="4" fill="url(#cap)" stroke="#c15741" stroke-width="1.5"/>
+<path d="M23 6H46" stroke="#ffd3b2" stroke-width="3" stroke-linecap="round"/>
+<rect x="18" y="17" width="36" height="5" rx="2.5" fill="url(#glass)"/>
+<g fill="#a6ffdd"><circle cx="24" cy="74" r="2.5"/><circle cx="32" cy="65" r="3.5"/><circle cx="43" cy="55" r="2"/></g>
+</svg>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Navigate, Outlet, Route, Routes, matchPath, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
@@ -11,6 +11,7 @@ import { DailyReflection } from "./pages/DailyReflection";
 import { GhostDieDieNote } from "./pages/GhostDieDieNote";
 import { Home } from "./pages/Home";
 
+const MiniGames = lazy(() => import("./pages/MiniGames"));
 const websiteViewsEndpoint = "/.netlify/functions/website-views";
 
 function PortfolioLayout() {
@@ -25,6 +26,7 @@ function PortfolioLayout() {
   const page = [
     { path: ghostDieDieNote.path, title: note.title, description: note.description },
     { path: "/daily-reflection", title: copy.nav.reflection, description: copy.reflection.intro },
+    { path: "/mini-games", title: copy.nav.games, description: copy.gamesIntro },
     { path: "/coursework", title: copy.nav.coursework, description: copy.coursework.intro },
   ].find(({ path }) => matchPath(path, pathname));
   const title = page ? `${page.title} | ${copy.name}` : copy.pageTitle;
@@ -115,6 +117,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="coursework" element={<Coursework />} />
           <Route path="daily-reflection" element={<DailyReflection />} />
+          <Route path="mini-games" element={<Suspense fallback={null}><MiniGames /></Suspense>} />
           <Route path={ghostDieDieNote.path} element={<GhostDieDieNote />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

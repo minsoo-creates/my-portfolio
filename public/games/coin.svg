@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 158 158">
+<defs>
+<linearGradient id="edge" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#d18925"/><stop offset="33%" stop-color="#f2ab3a"/><stop offset="67%" stop-color="#ffdd73"/><stop offset="100%" stop-color="#d58119"/></linearGradient>
+<linearGradient id="rim" x1="0" x2="0.6" y1="0" y2="1"><stop offset="0%" stop-color="#fff6b0"/><stop offset="33%" stop-color="#ffc14a"/><stop offset="67%" stop-color="#fff199"/><stop offset="100%" stop-color="#ffba32"/></linearGradient>
+<radialGradient id="center" cx="33%" cy="22%" r="78%"><stop offset="0%" stop-color="#ffd864"/><stop offset="50%" stop-color="#f3a332"/><stop offset="100%" stop-color="#ffb635"/></radialGradient>
+
+</defs>
+
+<circle cx="79" cy="83" r="69" fill="url(#edge)"/>
+<circle cx="79" cy="83" r="66" stroke="#c07823" stroke-dasharray="2 5" stroke-width="5" fill="none" opacity=".65"/>
+<circle cx="79" cy="76" r="68" fill="url(#rim)" stroke="#ffe7a3" stroke-width="2"/>
+<circle cx="79" cy="76" r="56" fill="url(#center)" stroke="#d78d2b" stroke-width="3"/>
+<path d="M25 80A54 54 0 0 0 130 90M23 43A64 64 0 0 1 91 13" fill="none" stroke="#fff6cc" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(79 76) scale(1.45)">
+<path id="symbol" d="M0 -26 Q2 -26 4 -22 L10 -11 L23 -9 Q29 -8 25 -3 L15 7 L17 20 Q18 26 12 23 L0 17 L-13 23 Q-18 25 -17 20 L-15 7 L-25 -3 Q-30 -9 -23 -9 L-10 -11 L-4 -22 Q-2 -26 0 -26Z" fill="#c67b25" stroke="#cc8421" stroke-width="1.8"/>
+<use href="#symbol" y="-2.5" fill="url(#rim)" style="fill:url(#rim)"/>
+<path d="M0 -26 Q2 -26 4 -22 L10 -11 L23 -9 Q29 -8 25 -3 L15 7 L17 20 Q18 26 12 23 L0 17 L-13 23 Q-18 25 -17 20 L-15 7 L-25 -3 Q-30 -9 -23 -9 L-10 -11 L-4 -22 Q-2 -26 0 -26Z" transform="translate(0 -2)" fill="url(#rim)" stroke="#fff4c4" stroke-width="1.8"/>
+</g>
+<path fill="#fff" transform="translate(30 30) scale(1.45)" d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11"/><path fill="#fff" transform="translate(134 102) scale(0.9)" d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11"/>
+</svg>

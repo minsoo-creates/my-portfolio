@@ -2083,7 +2083,20 @@ html:has(.detail-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 @media (max-width: 460px) {
-  .site-nav a { gap: 0.25rem; padding-inline: 0.25rem; font-size: 0.75rem; }
+  .site-nav { justify-content: space-between; gap: 0; }
+  .site-nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: 44px;
+    padding-inline: 0.2rem;
+    font-size: 0.72rem;
+  }
+  .site-nav svg { width: 15px; height: 15px; }
+}
+
+@media (max-width: 299px) {
+  .site-nav a { padding-inline: 0; font-size: .67rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

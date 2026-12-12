@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 152">
+<defs>
+<radialGradient id="coral" cx="33%" cy="22%" r="78%"><stop offset="0%" stop-color="#ffd1c5"/><stop offset="33%" stop-color="#ff8184"/><stop offset="67%" stop-color="#f8596a"/><stop offset="100%" stop-color="#d93566"/></radialGradient>
+<radialGradient id="blue" cx="33%" cy="22%" r="78%"><stop offset="0%" stop-color="#d8f9ff"/><stop offset="33%" stop-color="#75dafe"/><stop offset="67%" stop-color="#319fe9"/><stop offset="100%" stop-color="#2777c8"/></radialGradient>
+<radialGradient id="gold" cx="33%" cy="22%" r="78%"><stop offset="0%" stop-color="#fff5b3"/><stop offset="33%" stop-color="#ffdb75"/><stop offset="67%" stop-color="#f9b741"/><stop offset="100%" stop-color="#ee8e2e"/></radialGradient>
+
+</defs>
+
+<path d="M54 94Q63 120 86 132Q99 115 120 93M90 75Q99 107 86 132L95 147M87 132L75 143" fill="none" stroke="#a47782" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(42 60) rotate(-19) scale(1.06)">
+<path d="M0 30L-5 40Q0 43 5 40Z" fill="url(#gold)"/>
+<path d="M-30 -4C-30 -48 30 -48 30 -4C30 11 14 34 0 34 C-14 34 -30 11 -30 -4Z" fill="url(#gold)"/>
+<path d="M-20 -8Q-19 -21 -9 -24" fill="none" stroke="#fff" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+<ellipse cx="14" cy="13" rx="4" ry="9" transform="rotate(28 14 13)" fill="#fff" opacity=".21"/></g>
+<g transform="translate(132 59) rotate(22) scale(1.06)">
+<path d="M0 30L-5 40Q0 43 5 40Z" fill="url(#blue)"/>
+<path d="M-30 -4C-30 -48 30 -48 30 -4C30 11 14 34 0 34 C-14 34 -30 11 -30 -4Z" fill="url(#blue)"/>
+<path d="M-20 -8Q-19 -21 -9 -24" fill="none" stroke="#fff" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+<ellipse cx="14" cy="13" rx="4" ry="9" transform="rotate(28 14 13)" fill="#fff" opacity=".21"/></g>
+<g transform="translate(87 44) rotate(-6) scale(1.17)">
+<path d="M0 30L-5 40Q0 43 5 40Z" fill="url(#coral)"/>
+<path d="M-30 -4C-30 -48 30 -48 30 -4C30 11 14 34 0 34 C-14 34 -30 11 -30 -4Z" fill="url(#coral)"/>
+<path d="M-20 -8Q-19 -21 -9 -24" fill="none" stroke="#fff" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+<ellipse cx="14" cy="13" rx="4" ry="9" transform="rotate(28 14 13)" fill="#fff" opacity=".21"/></g>
+<path d="M87 131Q59 108 66 133Q73 142 87 132Q113 145 105 123Q98 116 87 131" fill="#e95472"/>
+<path fill="#fff" transform="translate(39 15) scale(1)" d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11"/><path fill="#fff" transform="translate(148 111) scale(0.7)" d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11"/>
+</svg>
